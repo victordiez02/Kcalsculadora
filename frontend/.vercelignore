@@ -1,0 +1,22 @@
+# Lo que Vercel no necesita para construir la web.
+
+# Tests
+*.test.ts
+*.test.tsx
+src/test/
+vitest.config.ts
+
+# Lint, formato y CLI de shadcn
+eslint.config.js
+.prettierrc.json
+components.json
+
+# Dependencias, salidas y secretos locales
+# (las variables de entorno se configuran en Vercel)
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+.env
+.env.*
+*.local

@@ -1,0 +1,15 @@
+# Lo que Vercel no necesita para construir ni servir la API.
+# Las dependencias salen de pyproject.toml y la versión de Python de .python-version.
+
+# Tests
+tests/
+
+# Entorno local, cachés y secretos
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.env
+.env.*
