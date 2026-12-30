@@ -141,7 +141,7 @@ on every branch. Vercel only releases to production when both test jobs pass.
 | Layer | Technologies |
 |---------|---------|
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS |
-| Backend | Python 3.11, FastAPI, Pydantic |
+| Backend | Python 3.13, FastAPI, Pydantic |
 | Validation | Pydantic |
 | Deployment | Static Hosting + FastAPI Backend |
 
