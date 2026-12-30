@@ -11,7 +11,7 @@ from ..core.ganancia import duracion_minima, ganancia_muscular_semanal
 from ..core.get import calcular_get
 from ..core.grasa import estimar_grasa, masa_magra
 from ..core.imc import calcular_imc, categoria_imc
-from ..core.macros import calcular_macros
+from ..core.macros import calcular_macros, peso_referencia
 from ..core.peso_objetivo import calcular_peso_objetivo
 from ..core.semanas import calcular_semanas
 from ..core.tmb import calcular_tmb
@@ -78,7 +78,8 @@ def calorias(data: CaloriasInput) -> CaloriasOutput:
 
 @router.post("/macros", response_model=Macros)
 def macros(data: MacrosInput) -> Macros:
-    return calcular_macros(data.peso, data.calorias, data.objetivo, data.sexo)
+    peso = peso_referencia(data.peso, data.altura) if data.altura else data.peso
+    return calcular_macros(peso, data.calorias, data.objetivo, data.sexo)
 
 
 @router.post("/peso-objetivo", response_model=PesoObjetivoOutput)

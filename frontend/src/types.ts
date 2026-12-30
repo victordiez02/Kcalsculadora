@@ -74,6 +74,7 @@ export interface Detalle {
   grasa_edad_efectiva: number;
   grasa_ajuste_nivel: number;
   grasa_sin_acotar: number;
+  peso_referencia: number;
   proteina_g_kg: number;
   grasa_g_kg: number;
   kcal_por_g_proteina: number;

@@ -78,18 +78,22 @@ AJUSTE_AGRESIVIDAD_VOL_SUPERAVIT: Final = {
 }
 
 # --- Macronutrientes (g/kg) ---
-# Evidencia reciente (Helms, Aragon, Phillips, Refalo 2024):
-# - Hombre: ~1.6 g/kg de proteína cubre la respuesta máxima de síntesis.
-# - Mujer en déficit o recomposición: ligeramente más proteína (~1.8 g/kg)
-#   ayuda a preservar masa magra, sobre todo en fase lútea.
+# - Volumen: 1.6-2.2 g/kg de proteína (Iraki et al. 2019).
+# - Definición: 2.3-3.1 g/kg de masa magra (Helms et al. 2014), que equivale a
+#   unos 2 g/kg de peso total.
 # - Mujer: mínimo de ~1.0 g/kg de grasa para no comprometer eje hormonal.
-PROTEINA_DEF_G_KG: Final = {"M": 1.6, "F": 1.8}
+PROTEINA_DEF_G_KG: Final = {"M": 2.0, "F": 2.0}
 PROTEINA_VOL_G_KG: Final = {"M": 1.6, "F": 1.6}
 PROTEINA_MANT_G_KG: Final = {"M": 1.6, "F": 1.8}
 
 GRASA_DEF_G_KG: Final = {"M": 0.8, "F": 1.0}
 GRASA_VOL_G_KG: Final = {"M": 1.0, "F": 1.0}
 GRASA_MANT_G_KG: Final = {"M": 0.9, "F": 1.0}
+
+# Con sobrepeso, los g/kg se aplican sobre el peso ajustado:
+# peso ideal + 0.25 * (peso - peso ideal), con el peso ideal en IMC 25.
+IMC_PESO_IDEAL: Final = 25
+FACTOR_PESO_AJUSTADO: Final = 0.25
 
 # --- Recomposición corporal (objetivo "mant") ---
 # Sesgo calórico por enfoque elegido por el usuario.

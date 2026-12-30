@@ -48,6 +48,7 @@ def ajuste_recomendado(
     peso: float,
     peso_objetivo: float,
     sexo: Sexo,
+    peso_macros: float | None = None,
 ) -> AjusteRecomendado | None:
     sin_cambio_de_peso = peso_objetivo == peso
     if objetivo == "mant" or sin_cambio_de_peso or semanas is None or semanas >= semanas_min:
@@ -74,7 +75,7 @@ def ajuste_recomendado(
         nuevas_kcal = calorias_recomendadas - ajuste_dia
         motivo = "Volumen demasiado agresivo: se suaviza el superávit."
 
-    nuevos_macros = calcular_macros(peso, nuevas_kcal, objetivo, sexo)
+    nuevos_macros = calcular_macros(peso_macros or peso, nuevas_kcal, objetivo, sexo)
     g_semana = abs(peso - peso_objetivo) / semanas_min * 1000 if semanas_min > 0 else 0
     return AjusteRecomendado(
         calorias=round(nuevas_kcal, 0),

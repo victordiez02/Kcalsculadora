@@ -289,16 +289,18 @@ export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetiv
           <Block n="11" title="Macronutrientes">
             <p className="text-sm text-ink/80 mb-2">
               Los <strong>g/kg de proteína y grasa dependen del sexo</strong>: en mujeres se sube la
-              proteína en déficit/recomposición y se mantiene un mínimo de grasa para preservar el
-              eje hormonal. Los carbohidratos cubren las calorías restantes ({d.kcal_por_g_proteina}{" "}
+              proteína en recomposición y se mantiene un mínimo de grasa para preservar el eje
+              hormonal. Los carbohidratos cubren las calorías restantes ({d.kcal_por_g_proteina}{" "}
               kcal/g proteína, {d.kcal_por_g_grasa} kcal/g grasa, {d.kcal_por_g_carbo} kcal/g
               carbohidrato).
+              {d.peso_referencia !== peso &&
+                ` Con un IMC superior a 25 se usa el peso ajustado (peso ideal + 25% del exceso): ${d.peso_referencia} kg.`}
             </p>
             <Formula>
-              Proteínas = peso × {d.proteina_g_kg} g/kg = {peso} × {d.proteina_g_kg} ={" "}
+              Proteínas = peso × {d.proteina_g_kg} g/kg = {d.peso_referencia} × {d.proteina_g_kg} ={" "}
               <strong>{data.macros.proteinas} g/día</strong> ({kcalProt} kcal)
               <br />
-              Grasas = peso × {d.grasa_g_kg} g/kg = {peso} × {d.grasa_g_kg} ={" "}
+              Grasas = peso × {d.grasa_g_kg} g/kg = {d.peso_referencia} × {d.grasa_g_kg} ={" "}
               <strong>{data.macros.grasas} g/día</strong> ({kcalGra} kcal)
               <br />
               Carbohidratos = (calorías − kcal_prot − kcal_gra) / {d.kcal_por_g_carbo}

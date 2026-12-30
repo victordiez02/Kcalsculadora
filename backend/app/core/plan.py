@@ -17,7 +17,7 @@ from .ganancia import duracion_minima, ganancia_muscular_semanal
 from .get import calcular_get
 from .grasa import estimar_grasa, grasa_deurenberg, masa_magra
 from .imc import calcular_imc, categoria_imc
-from .macros import calcular_macros, macros_g_kg
+from .macros import calcular_macros, macros_g_kg, peso_referencia
 from .peso_objetivo import calcular_peso_objetivo
 from .semanas import ajuste_recomendado, calcular_semanas
 from .tmb import calcular_tmb
@@ -103,7 +103,8 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
     calorias = calorias_recomendadas(
         data.objetivo, data.nivel, data.agresividad, get_kcal, enfoque_recomp=data.enfoque_recomp
     )
-    macros = calcular_macros(data.peso, calorias, data.objetivo, data.sexo)
+    peso_macros = peso_referencia(data.peso, data.altura)
+    macros = calcular_macros(peso_macros, calorias, data.objetivo, data.sexo)
 
     semanas = calcular_semanas(
         data.objetivo, data.agresividad, data.peso, peso_obj, calorias, get_kcal
@@ -123,6 +124,7 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
         data.peso,
         peso_obj,
         data.sexo,
+        peso_macros,
     )
     ganancia_total = _ganancia_total_periodo(ganancia_sem, semanas, semanas_min)
     perdida_grasa_kg = _perdida_grasa(data.objetivo, data.sexo, data.peso, peso_obj, grasa, enfoque)
@@ -209,6 +211,7 @@ def _construir_detalle(
         grasa_edad_efectiva=min(data.edad, constants.GRASA_AJUSTE_EDAD_LIMITE),
         grasa_ajuste_nivel=constants.GRASA_AJUSTE_NIVEL[data.nivel],
         grasa_sin_acotar=grasa_deurenberg(data.peso, data.altura, data.edad, data.sexo, data.nivel),
+        peso_referencia=round(peso_referencia(data.peso, data.altura), 1),
         proteina_g_kg=proteina_g_kg,
         grasa_g_kg=grasa_g_kg,
         kcal_por_g_proteina=constants.KCAL_POR_G_PROTEINA,

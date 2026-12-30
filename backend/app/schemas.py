@@ -113,6 +113,7 @@ class Detalle(BaseModel):
     grasa_ajuste_nivel: float
     grasa_sin_acotar: float
     # Macros
+    peso_referencia: float
     proteina_g_kg: float
     grasa_g_kg: float
     kcal_por_g_proteina: int
@@ -231,6 +232,9 @@ class CaloriasOutput(BaseModel):
 
 class MacrosInput(BaseModel):
     peso: float = Field(..., gt=0)
+    altura: float | None = Field(
+        None, gt=0, description="cm. Si se indica, con IMC > 25 se usa el peso ajustado."
+    )
     calorias: float = Field(..., gt=0)
     objetivo: Objetivo
     sexo: Sexo

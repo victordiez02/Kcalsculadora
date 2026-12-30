@@ -22,6 +22,15 @@ def macros_g_kg(objetivo: Objetivo, sexo: Sexo) -> tuple[float, float]:
     return _PROTEINA_G_KG[objetivo][sexo], _GRASA_G_KG[objetivo][sexo]
 
 
+def peso_referencia(peso: float, altura_cm: float) -> float:
+    """Peso sobre el que se aplican los g/kg. Con IMC > 25 es el peso ajustado,
+    para que la grasa sobrante no dispare la proteína y las grasas."""
+    ideal = constants.IMC_PESO_IDEAL * (altura_cm / 100) ** 2
+    if peso <= ideal:
+        return peso
+    return ideal + constants.FACTOR_PESO_AJUSTADO * (peso - ideal)
+
+
 def calcular_macros(
     peso: float,
     calorias: float,
