@@ -70,30 +70,18 @@ que monta FastAPI).
 
 ## Desarrollo local
 
-Necesitas Python 3.10+, Node 18+ y pnpm 9+ (`corepack enable`).
+Necesitas Python 3.10+, Node 18+, pnpm 9+ (`corepack enable`) y GNU Make.
 
-**Backend**
-
-```bash
-cd backend
-python3 -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements-dev.txt
-uvicorn app.main:app --reload --port 8000
-```
-
-**Frontend** (en otra terminal)
+Todos los comandos se lanzan desde la raíz del proyecto:
 
 ```bash
-cd frontend
-pnpm install
-pnpm dev
+make entorno   # instala y sincroniza las dependencias de back y front
+make back      # API en http://localhost:8000 (Swagger en /docs)
+make front     # web en http://localhost:5173 (en otra terminal)
 ```
 
-El dev server de Vite hace proxy de `/api/*` al backend en `:8000`, así que
-con los dos arrancados ya funciona end-to-end. La app queda en
-<http://localhost:5173> y la API en <http://localhost:8000> (Swagger en
-`/docs`).
+`make front` usa el proxy de Vite contra el backend local, aunque `frontend/.env`
+apunte a producción. Para usar otra API: `make front API_URL=https://...`.
 
 ## Build
 
@@ -108,12 +96,18 @@ se levanta con `uvicorn` (o detrás de gunicorn con workers uvicorn). Hay que
 ajustar el origen permitido por CORS en
 [`backend/app/main.py`](backend/app/main.py) al dominio real del front.
 
-## Lint
+## Calidad del código
 
 ```bash
-cd backend  && ruff check . && ruff format --check .
-cd frontend && pnpm lint        # --max-warnings=0
+make test      # pytest + Vitest
+make lint      # ruff, Pyright, ESLint, Prettier y tipos de TypeScript
+make format    # ruff format + Prettier
 ```
+
+Los tres admiten `back` o `front` para ejecutar solo una parte, p. ej. `make test front`.
+
+GitHub Actions ejecuta dos pipelines ([backend](.github/workflows/backend.yml) y
+[frontend](.github/workflows/frontend.yml)) con tests, formato y tipos.
 
 ## Licencia
 

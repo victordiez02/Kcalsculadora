@@ -88,8 +88,8 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
     grasa_es_estimada = data.grasa is None
     grasa = (
         estimar_grasa(data.peso, data.altura, data.edad, data.sexo, data.nivel)
-        if grasa_es_estimada
-        else float(data.grasa)
+        if data.grasa is None
+        else data.grasa
     )
     enfoque = data.enfoque_recomp or "equilibrio"
 

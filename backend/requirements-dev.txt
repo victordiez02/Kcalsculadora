@@ -1,0 +1,6 @@
+# Dependencias de desarrollo: tests, formato, lint y tipos.
+-r requirements.txt
+httpx>=0.28,<0.30
+pyright==1.1.414
+pytest>=9,<10
+ruff>=0.12,<0.13

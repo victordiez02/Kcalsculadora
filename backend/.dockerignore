@@ -22,3 +22,5 @@ ENV/
 
 .DS_Store
 Thumbs.db
+tests/
+requirements-dev.txt

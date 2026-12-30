@@ -33,3 +33,14 @@ ignore = [
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+# Pyright es el motor de Pylance.
+[tool.pyright]
+include = ["app", "tests"]
+pythonVersion = "3.10"
+typeCheckingMode = "standard"

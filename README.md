@@ -92,27 +92,19 @@ Requirements:
 
 - Python 3.10+
 - Node.js 18+
-- pnpm 9+
+- pnpm 9+ (`corepack enable`)
+- GNU Make
 
-### Backend
-
-```bash
-cd backend
-python3 -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements-dev.txt
-uvicorn app.main:app --reload --port 8000
-```
-
-### Frontend
+All commands run from the project root:
 
 ```bash
-cd frontend
-pnpm install
-pnpm dev
+make entorno   # install and sync backend and frontend dependencies
+make back      # API at http://localhost:8000
+make front     # web app at http://localhost:5173 (in another terminal)
 ```
 
-The Vite development server proxies API requests to the FastAPI backend, allowing the application to run end-to-end in a local environment.
+`make front` uses the Vite proxy against the local backend, even if `frontend/.env` points to
+production. To use another API: `make front API_URL=https://...`.
 
 ---
 
@@ -131,9 +123,15 @@ The frontend generates a static build that can be deployed on any static hosting
 ## Code Quality
 
 ```bash
-cd backend  && ruff check . && ruff format --check .
-cd frontend && pnpm lint
+make test      # pytest + Vitest
+make lint      # ruff, Pyright, ESLint, Prettier and TypeScript checks
+make format    # ruff format + Prettier
 ```
+
+Each of these accepts `back` or `front` to run only one side, e.g. `make test front`.
+
+GitHub Actions runs two pipelines ([backend](.github/workflows/backend.yml) and
+[frontend](.github/workflows/frontend.yml)) with tests, formatting and type checks.
 
 ---
 
