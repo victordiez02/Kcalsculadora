@@ -39,10 +39,11 @@ Calcula, a partir de peso, altura, edad, sexo, nivel y objetivo:
 - TMB con Mifflin–St Jeor y GET ajustado por actividad
   (multiplicadores de Mifflin para principiante/intermedio, Helms para avanzado).
 - Calorías y macros según objetivo y agresividad del plan.
-- Peso objetivo teniendo en cuenta la masa magra y la ganancia muscular
-  esperable por nivel/edad.
-- Semanas estimadas de etapa, con un ajuste suavizado cuando queda por debajo
-  del mínimo recomendado.
+- Duración, peso final y composición de la etapa a partir del balance
+  energético (7700 kcal/kg). Las definiciones se dividen en etapas de hasta
+  16 semanas o un 10 % del peso.
+- Límites de seguridad: sin déficit por debajo de la TMB ni de 1200/1500 kcal
+  (mujer/hombre), en menores de edad ni con bajo peso.
 - Avisos cuando la combinación no tiene mucho sentido (p. ej. volumen
   partiendo de grasa alta o definición con grasa muy baja).
 

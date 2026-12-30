@@ -37,8 +37,8 @@ Given a user's weight, height, age, sex, training level and objective, the appli
 - Body fat percentage using the Deurenberg equation (including an adjusted variant for users over 36 years old).
 - Basal Metabolic Rate (Mifflin-St Jeor) and Total Daily Energy Expenditure adjusted by activity level.
 - Daily calorie and macronutrient targets.
-- Target body weight based on lean body mass and expected muscle gain potential.
-- Estimated duration of the planned phase.
+- Phase duration, final weight and body composition from the energy balance (7700 kcal/kg). Cuts are split into phases of up to 16 weeks or 10% of body weight.
+- Safety limits: no deficit below BMR or 1200/1500 kcal (women/men), for minors, or when underweight.
 - Contextual warnings when the selected objective may not be appropriate for the user's body composition.
 
 All formulas, constants and thresholds are centralized in:
