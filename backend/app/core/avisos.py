@@ -33,7 +33,7 @@ def avisos(objetivo: Objetivo, sexo: Sexo, grasa_pct: float) -> list[Aviso]:
             )
         )
 
-    if objetivo == "def" and grasa_pct < constants.GRASA_DEF_LIMITE_ADVERTENCIA[sexo]:
+    if objetivo == "def" and grasa_pct <= constants.GRASA_META_DEF[sexo]:
         out.append(
             Aviso(
                 nivel="danger",

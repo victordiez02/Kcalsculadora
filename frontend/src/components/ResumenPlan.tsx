@@ -8,7 +8,6 @@ interface Props {
 
 export function ResumenPlan({ data, pesoActual }: Props) {
   const { ajuste_recomendado: ar } = data;
-  const sinCambio = data.detalle.peso_objetivo_sin_cambio;
   return (
     <Card className="p-6 relative">
       <span className="absolute -top-3 left-5 bg-sand px-3 font-mono text-[10px] uppercase tracking-[0.25em] text-ink/60">
@@ -17,17 +16,15 @@ export function ResumenPlan({ data, pesoActual }: Props) {
 
       <div className="grid grid-cols-2 gap-6 mb-5">
         <Stat
-          label="Peso objetivo"
+          label="Peso al terminar"
           value={`${data.peso_objetivo} kg`}
           hint={`actual: ${pesoActual} kg`}
         />
         <Stat
           label="Duración estimada"
-          value={
-            data.semanas_necesarias != null && !sinCambio ? `${data.semanas_necesarias} sem` : "—"
-          }
+          value={data.semanas_necesarias != null ? `${data.semanas_necesarias} sem` : "—"}
           hint={
-            sinCambio
+            data.semanas_necesarias == null
               ? "sin cambio de peso previsto"
               : `mínimo recomendado: ${data.semanas_minimas} sem`
           }
@@ -49,15 +46,22 @@ export function ResumenPlan({ data, pesoActual }: Props) {
             hint="estimada en el periodo"
           />
         )}
+        {data.ganancia_grasa_kg > 0 && (
+          <Stat
+            label="Grasa ganada"
+            value={`${data.ganancia_grasa_kg} kg`}
+            hint="estimada en el periodo"
+          />
+        )}
       </div>
 
-      {data.semanas_necesarias != null && data.semanas_necesarias > 0 && (
+      {data.semanas_necesarias != null && (
         <p className="text-sm leading-relaxed text-ink/80 border-t-2 border-ink/10 pt-4">
           Se planifica un cambio de{" "}
           <strong>{Math.abs(pesoActual - data.peso_objetivo).toFixed(1)} kg</strong> en{" "}
           <strong>{data.semanas_necesarias} semanas</strong> (
-          {Math.round((Math.abs(pesoActual - data.peso_objetivo) * 1000) / data.semanas_necesarias)}{" "}
-          g/semana), con el <strong>{data.grasa_objetivo}% de grasa corporal</strong> como meta.
+          {Math.round(Math.abs(data.detalle.cambio_semanal_kg) * 1000)} g/semana), hasta un{" "}
+          <strong>{data.grasa_objetivo}% de grasa corporal</strong>.
         </p>
       )}
 

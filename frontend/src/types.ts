@@ -54,6 +54,7 @@ export interface CalculoOutput {
   tipo_ajuste: "reducir" | "aumentar" | "mantener";
   ganancia_muscular_kg: number;
   perdida_grasa_kg: number;
+  ganancia_grasa_kg: number;
   grasa_objetivo: number;
   avisos: Aviso[];
   ajuste_recomendado: AjusteRecomendado | null;
@@ -87,16 +88,17 @@ export interface Detalle {
   recomp_pct_get: number | null;
   recomp_ajuste_max: number | null;
   recomp_ganancia_factor: number | null;
-  recomp_perdida_grasa_factor: number | null;
   ganancia_base_mensual: number;
   ganancia_aj_agresividad: number;
   ganancia_aj_actividad: number;
   ganancia_factor_sexo: number;
   ganancia_factor_edad: number;
   ganancia_semanal_kg: number;
-  ganancia_proyectada_kg: number;
-  peso_objetivo_sin_cambio: boolean;
+  semanas_por_mes: number;
   kcal_por_kg_grasa: number;
-  suavizado_semanas: number;
-  ajuste_duracion: number | null;
+  cambio_semanal_kg: number;
+  grasa_meta: number | null;
+  kg_hasta_meta: number | null;
+  perdida_max_etapa: number;
+  semanas_max_def: number;
 }

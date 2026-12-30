@@ -20,7 +20,7 @@ const signed = (n: number) => (n >= 0 ? `+ ${fmt(n)}` : `− ${fmt(Math.abs(n))}
 export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetivo }: Props) {
   const d = data.detalle;
   const sexoLabel = sexo === "M" ? "hombre" : "mujer";
-  const grasaMeta = data.grasa_objetivo;
+  const ritmo = Math.abs(d.cambio_semanal_kg);
   const alturaM = altura / 100;
   const kcalProt = Math.round(data.macros.proteinas * d.kcal_por_g_proteina);
   const kcalGra = Math.round(data.macros.grasas * d.kcal_por_g_grasa);
@@ -193,9 +193,10 @@ export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetiv
 
           <Block n="7" title="Ganancia muscular semanal">
             <Formula>
-              kg/sem = (base/4) × aj_agresividad × aj_actividad × f_sexo × f_edad
-              <br />= ({d.ganancia_base_mensual} kg/mes ÷ 4) × {d.ganancia_aj_agresividad} ×{" "}
-              {d.ganancia_aj_actividad} × {d.ganancia_factor_sexo} (
+              kg/sem = (base / {d.semanas_por_mes} semanas/mes) × aj_agresividad × aj_actividad ×
+              f_sexo × f_edad
+              <br />= ({d.ganancia_base_mensual} kg/mes ÷ {d.semanas_por_mes}) ×{" "}
+              {d.ganancia_aj_agresividad} × {d.ganancia_aj_actividad} × {d.ganancia_factor_sexo} (
               {sexo === "M" ? "hombre" : "mujer"}) × {d.ganancia_factor_edad.toFixed(2)} ({edad}{" "}
               años) = <strong>{d.ganancia_semanal_kg} kg/semana</strong>
               {d.recomp_ganancia_factor != null && (
@@ -204,86 +205,68 @@ export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetiv
             </Formula>
           </Block>
 
-          <Block n="8" title="Peso objetivo">
-            <p className="text-sm text-ink/80 mb-2">
-              Se proyecta la masa magra esperada tras la duración mínima recomendada (
-              {data.semanas_minimas} semanas) sobre el % de grasa objetivo para tu sexo (
-              {sexo === "M" ? "hombre" : "mujer"}: {grasaMeta}%).
-            </p>
-            {d.peso_objetivo_sin_cambio ? (
+          {data.semanas_necesarias == null ? (
+            <Block n="8" title="Proyección de la etapa">
               <Formula>
-                Tu % de grasa ({data.grasa_estimada}%) ya está en la meta o fuera del rango adecuado
-                para este objetivo: se mantiene tu peso actual,{" "}
+                No hay cambio de peso que planificar: mantienes tus{" "}
                 <strong>{data.peso_objetivo} kg</strong>.
               </Formula>
-            ) : (
-              <Formula>
-                peso objetivo = (masa magra + ganancia muscular) / (1 − grasa objetivo / 100)
-                <br />= ({data.masa_magra} + {d.ganancia_proyectada_kg}) / (1 − {grasaMeta}/100)
-                <br />= {(data.masa_magra + d.ganancia_proyectada_kg).toFixed(2)} /{" "}
-                {(1 - grasaMeta / 100).toFixed(3)} = <strong>{data.peso_objetivo} kg</strong>
-              </Formula>
-            )}
-          </Block>
-
-          {data.semanas_necesarias != null && !d.peso_objetivo_sin_cambio && (
-            <Block n="9" title="Duración estimada">
-              {objetivo === "mant" ? (
-                <Formula>
-                  En recomposición el balance calórico es ~0; se fija la duración mínima
-                  recomendada: <strong>{data.semanas_minimas} semanas</strong>.
-                </Formula>
-              ) : (
-                <>
-                  <p className="text-sm text-ink/80 mb-2">
-                    Constantes: <strong>{d.kcal_por_kg_grasa} kcal/kg</strong> (equivalente
-                    energético de 1 kg de tejido) y suavizado ×{d.suavizado_semanas} (la fisiología
-                    no responde linealmente). Se aplica un ajuste por agresividad de ×
-                    {d.ajuste_duracion ?? 1}.
-                  </p>
+            </Block>
+          ) : (
+            <>
+              <Block n="8" title="Duración">
+                {objetivo === "def" && d.grasa_meta != null && d.kg_hasta_meta != null ? (
+                  <>
+                    <p className="text-sm text-ink/80 mb-2">
+                      Se define hasta el {d.grasa_meta}% de grasa ({sexoLabel}), en etapas de como
+                      mucho un {d.perdida_max_etapa * 100}% del peso y {d.semanas_max_def} semanas.
+                    </p>
+                    <Formula>
+                      kg hasta la meta = peso − masa magra / (1 − {d.grasa_meta}/100)
+                      <br />= {peso} − {data.masa_magra} / {(1 - d.grasa_meta / 100).toFixed(2)} ={" "}
+                      {d.kg_hasta_meta} kg
+                      <br />
+                      ritmo = déficit × 7 / {d.kcal_por_kg_grasa} = {data.ajuste_calorico} × 7 /{" "}
+                      {d.kcal_por_kg_grasa} = {ritmo} kg/semana
+                      <br />
+                      semanas = kg / ritmo, con los topes ={" "}
+                      <strong>{data.semanas_necesarias}</strong>
+                    </Formula>
+                  </>
+                ) : (
                   <Formula>
-                    Δ peso = |{peso} − {data.peso_objetivo}| ={" "}
-                    {Math.abs(peso - data.peso_objetivo).toFixed(2)} kg
-                    <br />Δ kcal/día = |{data.get} − {data.calorias_recomendadas}| ={" "}
-                    {Math.round(data.ajuste_calorico)} kcal
-                    <br />
-                    semanas = (Δ peso × {d.kcal_por_kg_grasa}) / (Δ kcal × 7 × {d.suavizado_semanas}
-                    ) × {d.ajuste_duracion ?? 1}
-                    <br />= <strong>{data.semanas_necesarias} semanas</strong> · mínimo recomendado:{" "}
-                    {data.semanas_minimas}
+                    Duración recomendada para tu objetivo y nivel:{" "}
+                    <strong>{data.semanas_necesarias} semanas</strong>.
                   </Formula>
-                </>
-              )}
-            </Block>
-          )}
+                )}
+              </Block>
 
-          {(data.ganancia_muscular_kg > 0 || data.perdida_grasa_kg > 0) && (
-            <Block n="10" title="Cambios estimados de composición">
-              <Formula>
-                {data.ganancia_muscular_kg > 0 && (
-                  <>
-                    Ganancia muscular ≈ kg/sem × semanas (ponderado) ={" "}
-                    <strong>{data.ganancia_muscular_kg} kg</strong>
-                    <br />
-                  </>
-                )}
-                {data.perdida_grasa_kg > 0 && objetivo === "def" && (
-                  <>
-                    Pérdida de grasa ≈ peso − peso objetivo ={" "}
-                    <strong>{data.perdida_grasa_kg} kg</strong>
-                  </>
-                )}
-                {data.perdida_grasa_kg > 0 &&
-                  objetivo === "mant" &&
-                  d.recomp_perdida_grasa_factor != null && (
-                    <>
-                      Pérdida de grasa ≈ (Δ grasa / 100) × peso × factor enfoque
-                      <br />= (({data.grasa_estimada} − {grasaMeta}) / 100) × {peso} ×{" "}
-                      {d.recomp_perdida_grasa_factor} = <strong>{data.perdida_grasa_kg} kg</strong>
-                    </>
-                  )}
-              </Formula>
-            </Block>
+              <Block n="9" title="Peso al terminar">
+                <Formula>
+                  peso final = peso ± ajuste diario × 7 × semanas / {d.kcal_por_kg_grasa}
+                  <br />= {peso} {d.cambio_semanal_kg < 0 ? "−" : "+"} {data.ajuste_calorico} × 7 ×{" "}
+                  {data.semanas_necesarias} / {d.kcal_por_kg_grasa} ={" "}
+                  <strong>{data.peso_objetivo} kg</strong>
+                </Formula>
+              </Block>
+
+              <Block n="10" title="Cambios de composición">
+                <Formula>
+                  Músculo = kg/sem × semanas = <strong>+{data.ganancia_muscular_kg} kg</strong>
+                  {objetivo === "vol" && " (como mucho, el peso ganado)"}
+                  <br />
+                  Grasa = cambio de peso − músculo ={" "}
+                  <strong>
+                    {data.perdida_grasa_kg > 0
+                      ? `−${data.perdida_grasa_kg}`
+                      : `+${data.ganancia_grasa_kg}`}{" "}
+                    kg
+                  </strong>
+                  <br />
+                  Grasa corporal al terminar ≈ <strong>{data.grasa_objetivo}%</strong>
+                </Formula>
+              </Block>
+            </>
           )}
 
           <Block n="11" title="Macronutrientes">

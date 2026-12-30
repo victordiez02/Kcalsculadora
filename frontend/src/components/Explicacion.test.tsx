@@ -56,7 +56,7 @@ describe("Explicacion", () => {
     const { container } = renderExplicacion(data, "mant");
 
     expect(container).toHaveTextContent("Calorías = GET =");
-    expect(container).toHaveTextContent("se fija la duración mínima");
+    expect(container).toHaveTextContent("Duración recomendada para tu objetivo");
   });
 
   it("muestra el déficit de una recomposición enfocada a grasa", () => {
@@ -77,24 +77,23 @@ describe("Explicacion", () => {
     expect(container).toHaveTextContent("2545.9 − 250 = 2296 kcal/día");
   });
 
-  it("los números del peso objetivo cuadran con el resultado", () => {
+  it("explica la duración y el peso final a partir del déficit", () => {
     const { container } = renderExplicacion(base, "def");
 
-    // 53.2 / 0.9 = 59.11
-    expect(container).toHaveTextContent("= 53.20 / 0.900 = 59.11 kg");
+    expect(container).toHaveTextContent("= 70 − 52.5 / 0.88 = 10.34 kg");
+    expect(container).toHaveTextContent("= 70 − 367 × 7 × 16 / 7700 = 64.66 kg");
+    expect(container).toHaveTextContent("Grasa = cambio de peso − músculo = −6.37 kg");
   });
 
-  it("no muestra una fórmula que no se ha aplicado si el peso no cambia", () => {
-    const data = crearResultado({
-      peso_objetivo: 70,
-      semanas_necesarias: 0,
-      detalle: { ...base.detalle, peso_objetivo_sin_cambio: true },
-    });
+  it("no muestra una proyección si no hay etapa que planificar", () => {
+    const data = crearResultado({ peso_objetivo: 70, semanas_necesarias: null });
 
     const { container } = renderExplicacion(data, "def");
 
-    expect(container).toHaveTextContent("se mantiene tu peso actual, 70 kg");
-    expect(container).not.toHaveTextContent("Duración estimada");
+    expect(container).toHaveTextContent(
+      "No hay cambio de peso que planificar: mantienes tus 70 kg",
+    );
+    expect(container).not.toHaveTextContent("Peso al terminar");
   });
 
   it("no muestra la fórmula de grasa si la ha introducido el usuario", () => {

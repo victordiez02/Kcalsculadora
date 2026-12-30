@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from .. import constants
 from ..core.avisos import avisos as fn_avisos
 from ..core.calorias import calorias_recomendadas, tipo_ajuste
 from ..core.ganancia import duracion_minima, ganancia_muscular_semanal
@@ -12,8 +11,7 @@ from ..core.get import calcular_get
 from ..core.grasa import estimar_grasa, masa_magra
 from ..core.imc import calcular_imc, categoria_imc
 from ..core.macros import calcular_macros, peso_referencia
-from ..core.peso_objetivo import calcular_peso_objetivo
-from ..core.semanas import calcular_semanas
+from ..core.proyeccion import proyectar
 from ..core.tmb import calcular_tmb
 from ..schemas import (
     Agresividad,
@@ -30,10 +28,8 @@ from ..schemas import (
     MacrosInput,
     Nivel,
     Objetivo,
-    PesoObjetivoInput,
-    PesoObjetivoOutput,
-    SemanasInput,
-    SemanasOutput,
+    ProyeccionInput,
+    ProyeccionOutput,
     Sexo,
     TmbInput,
     TmbOutput,
@@ -82,33 +78,28 @@ def macros(data: MacrosInput) -> Macros:
     return calcular_macros(peso, data.calorias, data.objetivo, data.sexo)
 
 
-@router.post("/peso-objetivo", response_model=PesoObjetivoOutput)
-def peso_objetivo(data: PesoObjetivoInput) -> PesoObjetivoOutput:
-    po = calcular_peso_objetivo(
-        data.peso,
-        data.masa_magra,
-        data.incremento_masa_magra,
+@router.post("/proyeccion", response_model=ProyeccionOutput | None)
+def proyeccion(data: ProyeccionInput) -> ProyeccionOutput | None:
+    """Duración, peso y composición al final de la etapa. Devuelve null si no
+    hay cambio de peso que planificar."""
+    p = proyectar(
         data.objetivo,
         data.sexo,
-        data.grasa,
-    )
-    return PesoObjetivoOutput(
-        peso_objetivo=round(po, 2),
-        grasa_objetivo=constants.GRASA_OBJ_POR_OBJETIVO[data.objetivo][data.sexo],
-    )
-
-
-@router.post("/semanas", response_model=SemanasOutput)
-def semanas(data: SemanasInput) -> SemanasOutput:
-    s = calcular_semanas(
-        data.objetivo,
-        data.agresividad,
         data.peso,
-        data.peso_objetivo,
-        data.calorias_recomendadas,
-        data.get,
+        data.grasa,
+        data.ajuste_kcal,
+        data.ganancia_semanal,
+        data.semanas,
     )
-    return SemanasOutput(semanas_necesarias=round(s, 1) if s is not None else None)
+    if p is None:
+        return None
+    return ProyeccionOutput(
+        semanas=round(p.semanas, 1),
+        peso_final=round(p.peso_final, 2),
+        musculo_kg=round(p.musculo, 2),
+        grasa_kg=round(p.grasa, 2),
+        grasa_pct=round(p.grasa_pct, 1),
+    )
 
 
 @router.get("/duracion-minima")

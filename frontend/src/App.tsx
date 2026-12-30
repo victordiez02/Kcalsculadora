@@ -540,11 +540,11 @@ export default function App() {
                     badge={resultado.grasa_es_estimada ? "estimada" : undefined}
                   />
                   <StatBox
-                    label="Peso objetivo"
+                    label="Peso al terminar"
                     value={`${resultado.peso_objetivo}`}
                     unit="kg"
-                    hint={`meta: ${resultado.grasa_objetivo}% grasa`}
-                    tooltip="Peso al que llegarías con tu masa magra, más el músculo que se espera ganar, en el % de grasa objetivo."
+                    hint={`con un ${resultado.grasa_objetivo}% de grasa`}
+                    tooltip="Peso previsto al final de la etapa, según tu déficit o superávit y su duración."
                   />
                   <StatBox
                     label="IMC"

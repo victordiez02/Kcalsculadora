@@ -30,7 +30,7 @@ def ganancia_muscular_semanal(
         aj_agr = 1.0
         aj_act = constants.ajuste_actividad_def(actividad)
 
-    semanal = (base / 4) * aj_agr * aj_act
+    semanal = (base / constants.SEMANAS_POR_MES) * aj_agr * aj_act
     factor_sexo = (
         constants.FACTOR_GANANCIA_SEXO_HOMBRE
         if sexo == "M"

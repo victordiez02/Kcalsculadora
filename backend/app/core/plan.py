@@ -3,14 +3,7 @@
 from __future__ import annotations
 
 from .. import constants
-from ..schemas import (
-    CalculoInput,
-    CalculoOutput,
-    Detalle,
-    Nivel,
-    Objetivo,
-    Sexo,
-)
+from ..schemas import Aviso, CalculoInput, CalculoOutput, Detalle, Nivel, Objetivo
 from .avisos import avisos
 from .calorias import calorias_recomendadas, tipo_ajuste
 from .ganancia import duracion_minima, ganancia_muscular_semanal
@@ -18,21 +11,8 @@ from .get import calcular_get
 from .grasa import estimar_grasa, grasa_deurenberg, masa_magra
 from .imc import calcular_imc, categoria_imc
 from .macros import calcular_macros, macros_g_kg, peso_referencia
-from .peso_objetivo import calcular_peso_objetivo
-from .semanas import ajuste_recomendado, calcular_semanas
+from .proyeccion import Proyeccion, ajuste_recomendado, kg_hasta_meta, proyectar
 from .tmb import calcular_tmb
-
-
-def _ganancia_total_periodo(ganancia_sem: float, semanas: float | None, semanas_min: int) -> float:
-    """Pondera la ganancia muscular del periodo:
-    +30 % por semana sobre el mínimo, o reducción proporcional (hasta 50 %)
-    si el plan dura menos."""
-    # 0 semanas es un valor válido (no hay cambio de peso previsto).
-    semanas_eff = semanas if semanas is not None else semanas_min
-    diff = semanas_eff - semanas_min
-    if diff > 0:
-        return ganancia_sem * (semanas_eff + diff * 0.3)
-    return ganancia_sem * semanas_eff * max(0.0, 1 + diff / semanas_min * 0.5)
 
 
 def _params_ganancia(
@@ -59,22 +39,6 @@ def _params_ganancia(
     )
 
 
-def _perdida_grasa(
-    objetivo: Objetivo,
-    sexo: Sexo,
-    peso: float,
-    peso_obj: float,
-    grasa_pct: float,
-    enfoque: str,
-) -> float:
-    if objetivo == "def":
-        return max(0.0, peso - peso_obj)
-    if objetivo == "mant":
-        delta = grasa_pct - constants.GRASA_OBJ_MANT[sexo]
-        return max(0.0, delta / 100 * peso * constants.RECOMP_PERDIDA_GRASA_FACTOR[enfoque])
-    return 0.0
-
-
 def construir_plan(data: CalculoInput) -> CalculoOutput:
     grasa_es_estimada = data.grasa is None
     grasa = (
@@ -96,47 +60,27 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
         ganancia_sem *= constants.RECOMP_GANANCIA_FACTOR[enfoque]
 
     semanas_min = duracion_minima(data.objetivo, data.nivel, grasa, data.sexo)
-    ganancia_proyectada = ganancia_sem * semanas_min
-    peso_obj = calcular_peso_objetivo(
-        data.peso, mm, ganancia_proyectada, data.objetivo, data.sexo, grasa
-    )
     calorias = calorias_recomendadas(
         data.objetivo, data.nivel, data.agresividad, get_kcal, enfoque_recomp=data.enfoque_recomp
     )
     peso_macros = peso_referencia(data.peso, data.altura)
     macros = calcular_macros(peso_macros, calorias, data.objetivo, data.sexo)
 
-    semanas = calcular_semanas(
-        data.objetivo, data.agresividad, data.peso, peso_obj, calorias, get_kcal
+    ajuste_kcal = calorias - get_kcal
+    proyeccion = proyectar(
+        data.objetivo, data.sexo, data.peso, grasa, ajuste_kcal, ganancia_sem, semanas_min
     )
-    if data.objetivo == "mant":
-        # En recomposición el balance calórico es ~0: la duración se fija
-        # por la mínima recomendada (proceso lento por naturaleza).
-        semanas = float(semanas_min)
-
-    ajuste = ajuste_recomendado(
-        data.objetivo,
-        data.agresividad,
-        semanas,
-        semanas_min,
-        calorias,
-        get_kcal,
-        data.peso,
-        peso_obj,
-        data.sexo,
-        peso_macros,
-    )
-    ganancia_total = _ganancia_total_periodo(ganancia_sem, semanas, semanas_min)
-    perdida_grasa_kg = _perdida_grasa(data.objetivo, data.sexo, data.peso, peso_obj, grasa, enfoque)
-    grasa_obj = constants.GRASA_OBJ_POR_OBJETIVO[data.objetivo][data.sexo]
-
-    detalle = _construir_detalle(
-        data,
-        ganancia_sem,
-        enfoque,
-        ganancia_proyectada=ganancia_proyectada,
-        peso_sin_cambio=peso_obj == data.peso,
-    )
+    lista_avisos = avisos(data.objetivo, data.sexo, grasa)
+    if proyeccion and proyeccion.parcial:
+        lista_avisos.append(
+            Aviso(
+                nivel="info",
+                mensaje=(
+                    "Este plan es solo una primera etapa. Al terminarla, pasa unas semanas "
+                    "comiendo tu GET y vuelve a calcular para seguir."
+                ),
+            )
+        )
 
     return CalculoOutput(
         imc=round(imc, 2),
@@ -146,30 +90,32 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
         masa_magra=round(mm, 2),
         grasa_estimada=round(grasa, 1),
         grasa_es_estimada=grasa_es_estimada,
-        peso_objetivo=round(peso_obj, 2),
+        peso_objetivo=round(proyeccion.peso_final if proyeccion else data.peso, 2),
         calorias_recomendadas=round(calorias, 0),
         macros=macros,
-        semanas_necesarias=round(semanas, 1) if semanas is not None else None,
+        semanas_necesarias=round(proyeccion.semanas, 1) if proyeccion else None,
         semanas_minimas=semanas_min,
-        ajuste_calorico=round(abs(calorias - get_kcal), 0),
+        ajuste_calorico=round(abs(ajuste_kcal), 0),
         tipo_ajuste=tipo_ajuste(calorias, get_kcal),
-        ganancia_muscular_kg=round(max(0.0, ganancia_total), 2),
-        perdida_grasa_kg=round(perdida_grasa_kg, 2),
-        grasa_objetivo=grasa_obj,
-        avisos=avisos(data.objetivo, data.sexo, grasa),
-        ajuste_recomendado=ajuste,
+        ganancia_muscular_kg=round(proyeccion.musculo if proyeccion else 0, 2),
+        perdida_grasa_kg=round(max(0.0, -proyeccion.grasa) if proyeccion else 0, 2),
+        ganancia_grasa_kg=round(max(0.0, proyeccion.grasa) if proyeccion else 0, 2),
+        grasa_objetivo=round(proyeccion.grasa_pct if proyeccion else grasa, 1),
+        avisos=lista_avisos,
+        ajuste_recomendado=ajuste_recomendado(
+            data.objetivo, data.sexo, proyeccion, semanas_min, get_kcal, ajuste_kcal, peso_macros
+        ),
         factor_actividad=data.actividad,
-        detalle=detalle,
+        detalle=_construir_detalle(data, grasa, ganancia_sem, enfoque, proyeccion),
     )
 
 
 def _construir_detalle(
     data: CalculoInput,
+    grasa: float,
     ganancia_sem: float,
     enfoque: str,
-    *,
-    ganancia_proyectada: float,
-    peso_sin_cambio: bool,
+    proyeccion: Proyeccion | None,
 ) -> Detalle:
     """Valores intermedios para la explicación paso a paso del frontend."""
     agr_val = constants.AGRESIVIDAD[data.agresividad]
@@ -183,20 +129,15 @@ def _construir_detalle(
     superavit_factor: float | None = None
     recomp_pct_get: float | None = None
     recomp_ganancia_factor: float | None = None
-    recomp_perdida_grasa_factor: float | None = None
-    ajuste_dur: float | None = None
 
     if data.objetivo == "def":
         deficit_rango = list(constants.DEFICIT_POR_NIVEL[data.nivel])
-        ajuste_dur = constants.AJUSTE_DURACION_DEF[agr_val]
     elif data.objetivo == "vol":
         superavit_rango = list(constants.SUPERAVIT_POR_NIVEL[data.nivel])
         superavit_factor = constants.AJUSTE_AGRESIVIDAD_VOL_SUPERAVIT[agr_val]
-        ajuste_dur = constants.AJUSTE_DURACION_VOL[agr_val]
     else:
         recomp_pct_get = constants.RECOMP_AJUSTE_PCT_GET[enfoque]
         recomp_ganancia_factor = constants.RECOMP_GANANCIA_FACTOR[enfoque]
-        recomp_perdida_grasa_factor = constants.RECOMP_PERDIDA_GRASA_FACTOR[enfoque]
 
     return Detalle(
         tmb_coef_peso=constants.TMB_PESO,
@@ -224,7 +165,6 @@ def _construir_detalle(
         recomp_pct_get=recomp_pct_get,
         recomp_ajuste_max=constants.RECOMP_AJUSTE_MAX_KCAL if data.objetivo == "mant" else None,
         recomp_ganancia_factor=recomp_ganancia_factor,
-        recomp_perdida_grasa_factor=recomp_perdida_grasa_factor,
         ganancia_base_mensual=base_mensual,
         ganancia_aj_agresividad=aj_agr,
         ganancia_aj_actividad=aj_act,
@@ -235,9 +175,13 @@ def _construir_detalle(
         ),
         ganancia_factor_edad=constants.multiplicador_ganancia_edad(data.edad),
         ganancia_semanal_kg=round(ganancia_sem, 4),
-        ganancia_proyectada_kg=round(ganancia_proyectada, 2),
-        peso_objetivo_sin_cambio=peso_sin_cambio,
+        semanas_por_mes=constants.SEMANAS_POR_MES,
         kcal_por_kg_grasa=constants.KCAL_POR_KG_GRASA,
-        suavizado_semanas=constants.SUAVIZADO_SEMANAS,
-        ajuste_duracion=ajuste_dur,
+        cambio_semanal_kg=round(proyeccion.cambio_semanal, 3) if proyeccion else 0,
+        grasa_meta=constants.GRASA_META_DEF[data.sexo] if data.objetivo == "def" else None,
+        kg_hasta_meta=(
+            round(kg_hasta_meta(data.peso, grasa, data.sexo), 2) if data.objetivo == "def" else None
+        ),
+        perdida_max_etapa=constants.PERDIDA_MAX_ETAPA,
+        semanas_max_def=constants.DURACION_MAX_DEF,
     )

@@ -103,12 +103,6 @@ RECOMP_AJUSTE_PCT_GET: Final = {
     "grasa": -0.10,  # déficit suave
 }
 RECOMP_AJUSTE_MAX_KCAL: Final = 250
-# Factor de realismo aplicado a la grasa potencialmente perdida.
-RECOMP_PERDIDA_GRASA_FACTOR: Final = {
-    "musculo": 0.15,
-    "equilibrio": 0.35,
-    "grasa": 0.55,
-}
 # Multiplicador sobre la ganancia muscular semanal según enfoque.
 RECOMP_GANANCIA_FACTOR: Final = {
     "musculo": 1.2,
@@ -124,23 +118,7 @@ KCAL_POR_G_CARBO: Final = 4
 
 # --- Cálculo de semanas ---
 KCAL_POR_KG_GRASA: Final = 7700
-SUAVIZADO_SEMANAS: Final = 1.5
-
-AJUSTE_DURACION_DEF: Final = {
-    0.25: 1.00,
-    0.4: 0.97,
-    0.6: 0.95,
-    0.8: 0.93,
-    1.0: 0.90,
-}
-
-AJUSTE_DURACION_VOL: Final = {
-    0.25: 1.08,
-    0.4: 1.05,
-    0.6: 1.02,
-    0.8: 0.98,
-    1.0: 0.95,
-}
+SEMANAS_POR_MES: Final = 4.35
 
 # --- Ganancia muscular base (kg/mes) ---
 GANANCIA_MENSUAL_VOL: Final = {
@@ -200,26 +178,19 @@ FACTOR_GANANCIA_SEXO_MUJER: Final = 0.8
 
 # --- Duración mínima recomendada (semanas) ---
 DURACION_MIN_DEF: Final = {"principiante": 10, "intermedio": 9, "avanzado": 8}
+# Tope de una etapa de definición: 16 semanas o un 10 % del peso (NHLBI)
+DURACION_MAX_DEF: Final = 16
+PERDIDA_MAX_ETAPA: Final = 0.10
+# Duración recomendada de un volumen
 DURACION_MIN_VOL: Final = {"principiante": 16, "intermedio": 14, "avanzado": 12}
 
 # Extensión adicional de volumen si grasa es baja
 EXTENSION_VOL_GRASA_BAJA_SEMANAS: Final = 2
 
-# --- Umbrales de % grasa por objetivo y sexo ---
-GRASA_OBJ_DEF: Final = {"M": 10, "F": 16}
-GRASA_OBJ_MANT: Final = {"M": 14, "F": 22}
-GRASA_OBJ_VOL: Final = {"M": 19, "F": 25}  # 19 es el por_grasa_vol original
-
-# Acceso unificado: GRASA_OBJ_POR_OBJETIVO[objetivo][sexo]
-GRASA_OBJ_POR_OBJETIVO: Final = {
-    "def": GRASA_OBJ_DEF,
-    "vol": GRASA_OBJ_VOL,
-    "mant": GRASA_OBJ_MANT,
-}
-
-# Umbrales para advertencias
+# --- Umbrales de % grasa por sexo ---
+# Meta de una definición: rango atlético (ACE: 6-13 % hombres, 14-20 % mujeres)
+GRASA_META_DEF: Final = {"M": 12, "F": 20}
 GRASA_VOL_LIMITE_ADVERTENCIA: Final = {"M": 16, "F": 25}
-GRASA_DEF_LIMITE_ADVERTENCIA: Final = {"M": 10, "F": 16}
 GRASA_BAJA_VOL: Final = {"M": 12, "F": 20}
 GRASA_RECOMENDAR_DEF: Final = {"M": 16.5, "F": 23.5}
 GRASA_RECOMENDAR_VOL: Final = {"M": 12, "F": 20}
@@ -241,19 +212,6 @@ LIMITES = {
     "edad": (14, 100),
     "grasa": (5, 50),
     "actividad": (1.2, 1.95),
-}
-
-# --- Ajuste calórico para alargar etapas demasiado cortas ---
-AJUSTE_KCAL_BASE_DIA: Final = 50
-AJUSTE_KCAL_POR_SEMANA_EXTRA: Final = 30
-AJUSTE_KCAL_MAX_SEMANAS_EXTRA: Final = 5
-
-AJUSTE_KCAL_POR_AGRESIVIDAD: Final = {
-    0.25: 30,
-    0.4: 15,
-    0.6: 0,
-    0.8: -15,
-    1.0: -30,
 }
 
 

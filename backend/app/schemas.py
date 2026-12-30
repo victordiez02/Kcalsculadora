@@ -128,7 +128,6 @@ class Detalle(BaseModel):
     recomp_pct_get: float | None = None
     recomp_ajuste_max: float | None = None
     recomp_ganancia_factor: float | None = None
-    recomp_perdida_grasa_factor: float | None = None
     # Ganancia muscular semanal
     ganancia_base_mensual: float
     ganancia_aj_agresividad: float
@@ -136,13 +135,14 @@ class Detalle(BaseModel):
     ganancia_factor_sexo: float
     ganancia_factor_edad: float
     ganancia_semanal_kg: float
-    # Peso objetivo: músculo ganado en la duración mínima de la etapa
-    ganancia_proyectada_kg: float
-    peso_objetivo_sin_cambio: bool
-    # Semanas necesarias
+    semanas_por_mes: float
+    # Proyección de la etapa
     kcal_por_kg_grasa: int
-    suavizado_semanas: float
-    ajuste_duracion: float | None = None
+    cambio_semanal_kg: float
+    grasa_meta: float | None = None
+    kg_hasta_meta: float | None = None
+    perdida_max_etapa: float
+    semanas_max_def: int
 
 
 class CalculoOutput(BaseModel):
@@ -162,6 +162,8 @@ class CalculoOutput(BaseModel):
     tipo_ajuste: TipoAjuste
     ganancia_muscular_kg: float
     perdida_grasa_kg: float
+    ganancia_grasa_kg: float
+    # % de grasa previsto al terminar la etapa
     grasa_objetivo: float
     avisos: list[Aviso]
     ajuste_recomendado: AjusteRecomendado | None = None
@@ -240,28 +242,19 @@ class MacrosInput(BaseModel):
     sexo: Sexo
 
 
-class PesoObjetivoInput(BaseModel):
-    peso: float
-    masa_magra: float
-    incremento_masa_magra: float = 0
+class ProyeccionInput(BaseModel):
     objetivo: Objetivo
     sexo: Sexo
-    grasa: float
+    peso: float = Field(..., gt=0)
+    grasa: float = Field(..., gt=0, lt=100)
+    ajuste_kcal: float = Field(..., description="kcal/día respecto al GET. Negativo si es déficit.")
+    ganancia_semanal: float = Field(0, ge=0, description="Músculo ganado, en kg/semana")
+    semanas: int = Field(12, gt=0, description="Duración. En definición se calcula.")
 
 
-class PesoObjetivoOutput(BaseModel):
-    peso_objetivo: float
-    grasa_objetivo: float
-
-
-class SemanasInput(BaseModel):
-    objetivo: Objetivo
-    agresividad: Agresividad = "moderada"
-    peso: float
-    peso_objetivo: float
-    calorias_recomendadas: float
-    get: float
-
-
-class SemanasOutput(BaseModel):
-    semanas_necesarias: float | None
+class ProyeccionOutput(BaseModel):
+    semanas: float
+    peso_final: float
+    musculo_kg: float
+    grasa_kg: float
+    grasa_pct: float

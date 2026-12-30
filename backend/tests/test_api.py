@@ -86,20 +86,21 @@ def test_plan_indica_los_campos_que_faltan():
             {"proteinas": 140, "grasas": 56, "carbohidratos": 234},
         ),
         (
-            "peso-objetivo",
-            {"peso": 72, "masa_magra": 57, "objetivo": "def", "sexo": "M", "grasa": 20},
-            {"peso_objetivo": 63.33, "grasa_objetivo": 10},
+            "proyeccion",
+            {"objetivo": "vol", "sexo": "M", "peso": 70, "grasa": 15, "ajuste_kcal": 330}
+            | {"ganancia_semanal": 0.2, "semanas": 10},
+            {
+                "semanas": 10,
+                "peso_final": 73,
+                "musculo_kg": 2,
+                "grasa_kg": 1,
+                "grasa_pct": 15.8,
+            },
         ),
         (
-            "semanas",
-            {
-                "objetivo": "def",
-                "peso": 75,
-                "peso_objetivo": 70,
-                "calorias_recomendadas": 2000,
-                "get": 2500,
-            },
-            {"semanas_necesarias": 7.0},
+            "proyeccion",
+            {"objetivo": "def", "sexo": "M", "peso": 70, "grasa": 10, "ajuste_kcal": -400},
+            None,
         ),
     ],
 )
@@ -130,7 +131,7 @@ def test_ganancia_muscular_semanal():
 
     respuesta = client.get("/calc/ganancia-muscular-semanal", params=parametros)
 
-    assert respuesta.json() == {"kg_por_semana": 0.25}
+    assert respuesta.json() == {"kg_por_semana": 0.2299}
 
 
 def test_avisos():
