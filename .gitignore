@@ -1,28 +1,15 @@
-node_modules
-dist
-.vite
+# Frontend
+node_modules/
+dist/
+.vite/
 *.local
-.env
 
-# TypeScript build artifacts (no debe haber .js dentro de src/)
-src/**/*.js
-src/**/*.js.map
-src/**/*.d.ts
-!src/vite-env.d.ts
-
-__pycache__/
-*.pyc
+# Backend
 .venv/
-.env
-.pytest_cache/
-
-.venv/
-.env
 __pycache__/
-*.pyc
 .pytest_cache/
 .ruff_cache/
-backend-diet/app/rag/chroma/
+*.egg-info/
 
-skills-lock.json
-.claude
+.env
+.claude/

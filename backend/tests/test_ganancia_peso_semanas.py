@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from app import constants as C
+from app import constants
 from app.core.ganancia import duracion_minima, ganancia_muscular_semanal
 from app.core.peso_objetivo import calcular_peso_objetivo
 from app.core.semanas import ajuste_recomendado, calcular_semanas
@@ -25,7 +25,7 @@ def test_ganancia_muscular_semanal(objetivo, sexo, esperado):
     [(17, 0.8), (30, 1.0), (35, 0.9), (45, 0.8), (55, 0.6), (65, 0.45), (90, 0.3)],
 )
 def test_factor_de_ganancia_por_edad(edad, factor):
-    assert C.multiplicador_ganancia_edad(edad) == pytest.approx(factor)
+    assert constants.multiplicador_ganancia_edad(edad) == pytest.approx(factor)
 
 
 @pytest.mark.parametrize(

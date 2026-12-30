@@ -50,7 +50,7 @@ def test_recomposicion(enfoque, get_kcal, esperado):
     [("M", 112, 56, 262), ("F", 126, 70, 216.5)],
 )
 def test_macros_en_definicion(sexo, proteinas, grasas, carbohidratos):
-    macros = calcular_macros(70, 65, 2000, "def", sexo)
+    macros = calcular_macros(70, 2000, "def", sexo)
 
     assert macros.proteinas == proteinas
     assert macros.grasas == grasas
@@ -58,4 +58,4 @@ def test_macros_en_definicion(sexo, proteinas, grasas, carbohidratos):
 
 
 def test_los_carbohidratos_nunca_son_negativos():
-    assert calcular_macros(100, 90, 500, "def", "M").carbohidratos == 0
+    assert calcular_macros(100, 500, "def", "M").carbohidratos == 0

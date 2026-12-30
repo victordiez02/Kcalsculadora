@@ -68,7 +68,7 @@ def test_plan_indica_los_campos_que_faltan():
         ),
         (
             "macros",
-            {"peso": 70, "peso_objetivo": 65, "calorias": 2000, "objetivo": "def", "sexo": "M"},
+            {"peso": 70, "calorias": 2000, "objetivo": "def", "sexo": "M"},
             {"proteinas": 112, "grasas": 56, "carbohidratos": 262},
         ),
         (

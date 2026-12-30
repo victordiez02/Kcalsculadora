@@ -1,12 +1,25 @@
+# Única fuente de dependencias: Vercel instala `dependencies`; en local y en CI
+# se añade el grupo `dev`.
 [project]
 name = "kcalsculadora-backend"
 version = "2.0.0"
-requires-python = ">=3.10"
+requires-python = ">=3.13"
+dependencies = [
+  "fastapi>=0.116,<0.117",
+  "pydantic>=2.11,<2.12",
+]
+
+[dependency-groups]
+dev = [
+  "httpx>=0.28,<0.30",
+  "pyright==1.1.414",
+  "pytest>=9,<10",
+  "ruff>=0.12,<0.13",
+  "uvicorn[standard]>=0.35,<0.36",
+]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
-extend-exclude = [".venv", "__pycache__"]
 
 [tool.ruff.lint]
 select = [
@@ -21,26 +34,12 @@ select = [
   "N",   # naming
   "C4",  # comprehensions
 ]
-ignore = [
-  "E501",  # line too long (formatter se encarga)
-  "B008",  # FastAPI Depends en argumentos
-  "N812",  # permitimos `import constants as C` (convención del proyecto)
-]
-
-[tool.ruff.lint.per-file-ignores]
-"app/schemas.py" = ["N803"]
-
-[tool.ruff.format]
-quote-style = "double"
-indent-style = "space"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
 addopts = "-q"
 
 # Pyright es el motor de Pylance.
 [tool.pyright]
 include = ["app", "tests"]
-pythonVersion = "3.10"
 typeCheckingMode = "standard"

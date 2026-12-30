@@ -74,9 +74,6 @@ def test_los_macros_suman_las_calorias(objetivo):
     assert kcal == pytest.approx(plan.calorias_recomendadas, abs=2)
 
 
-# Fallo conocido: con muy poca grasa el peso objetivo es el actual (0 semanas),
-# pero aun así se propone "suavizar el déficit". `strict` avisará al corregirlo.
-@pytest.mark.xfail(strict=True, reason="propone suavizar un déficit sin peso que perder")
 def test_sin_peso_que_perder_no_se_propone_ajuste():
     plan = construir_plan(crear_entrada(objetivo="def", grasa=8))
 

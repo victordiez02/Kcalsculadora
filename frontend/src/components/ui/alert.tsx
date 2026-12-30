@@ -33,5 +33,4 @@ const AlertDescription = React.forwardRef<
 ));
 AlertDescription.displayName = "AlertDescription";
 
-// eslint-disable-next-line react-refresh/only-export-components
-export { Alert, AlertDescription, alertVariants };
+export { Alert, AlertDescription };

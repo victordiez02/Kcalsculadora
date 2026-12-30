@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://kcalsculadora.vercel.app/"><img src="https://img.shields.io/badge/Open%20App-e46c44?style=for-the-badge" alt="Open App"></a>
   &nbsp;
-  <a href="https://kcalsculadora-backend-762078704585.europe-west1.run.app/docs"><img src="https://img.shields.io/badge/API%20Docs-1f2937?style=for-the-badge" alt="API Docs"></a>
+  <a href="https://kcalsculadora-backend.vercel.app/docs"><img src="https://img.shields.io/badge/API%20Docs-1f2937?style=for-the-badge" alt="API Docs"></a>
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
   <img src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white" />
   <img src="https://img.shields.io/badge/Tailwind-3-38BDF8?logo=tailwindcss&logoColor=white" />
   <img src="https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white" />
 </p>
 
 ---
@@ -90,8 +90,8 @@ FastAPI automatically exposes interactive API documentation through Swagger UI a
 
 Requirements:
 
-- Python 3.10+
-- Node.js 18+
+- Python 3.13
+- Node.js 24
 - pnpm 9+ (`corepack enable`)
 - GNU Make
 
@@ -103,20 +103,20 @@ make back      # API at http://localhost:8000
 make front     # web app at http://localhost:5173 (in another terminal)
 ```
 
-`make front` uses the Vite proxy against the local backend, even if `frontend/.env` points to
-production. To use another API: `make front API_URL=https://...`.
+The Vite dev server proxies `/api/*` to the local backend, so no `.env` file is needed.
 
 ---
 
-## Build
+## Deployment
 
-```bash
-cd frontend
-pnpm build
-pnpm preview
-```
+Two Vercel projects from this repository:
 
-The frontend generates a static build that can be deployed on any static hosting provider. The backend can be deployed using Uvicorn or behind Gunicorn with Uvicorn workers.
+| Project  | Root directory | Environment variable                                 |
+| -------- | -------------- | ---------------------------------------------------- |
+| Frontend | `frontend/`    | `VITE_API_URL`: public URL of the API                |
+| Backend  | `backend/`     | `ALLOWED_ORIGINS`: web origins, separated by commas |
+
+Vercel installs the backend dependencies from `backend/pyproject.toml`.
 
 ---
 

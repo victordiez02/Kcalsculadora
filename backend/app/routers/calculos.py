@@ -6,7 +6,7 @@ from typing import Literal
 
 from fastapi import APIRouter
 
-from .. import constants as C
+from .. import constants
 from ..core.avisos import avisos as fn_avisos
 from ..core.calorias import calorias_recomendadas
 from ..core.ganancia import duracion_minima, ganancia_muscular_semanal
@@ -90,7 +90,7 @@ def calorias(data: CaloriasInput) -> CaloriasOutput:
 
 @router.post("/macros", response_model=Macros)
 def macros(data: MacrosInput) -> Macros:
-    return calcular_macros(data.peso, data.peso_objetivo, data.calorias, data.objetivo, data.sexo)
+    return calcular_macros(data.peso, data.calorias, data.objetivo, data.sexo)
 
 
 @router.post("/peso-objetivo", response_model=PesoObjetivoOutput)
@@ -105,7 +105,7 @@ def peso_objetivo(data: PesoObjetivoInput) -> PesoObjetivoOutput:
     )
     return PesoObjetivoOutput(
         peso_objetivo=round(po, 2),
-        grasa_objetivo=C.GRASA_OBJ_POR_OBJETIVO[data.objetivo][data.sexo],
+        grasa_objetivo=constants.GRASA_OBJ_POR_OBJETIVO[data.objetivo][data.sexo],
     )
 
 

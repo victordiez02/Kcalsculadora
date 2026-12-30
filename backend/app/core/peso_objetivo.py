@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .. import constants as C
+from .. import constants
 from ..schemas import Objetivo, Sexo
 
 
@@ -16,10 +16,10 @@ def calcular_peso_objetivo(
 ) -> float:
     # Si el % graso está fuera del rango razonable para el objetivo,
     # se devuelve el peso actual sin cambios.
-    if objetivo == "def" and grasa_pct < C.GRASA_DEF_LIMITE_ADVERTENCIA[sexo]:
+    if objetivo == "def" and grasa_pct < constants.GRASA_DEF_LIMITE_ADVERTENCIA[sexo]:
         return peso
-    if objetivo == "vol" and grasa_pct > C.GRASA_OBJ_VOL[sexo]:
+    if objetivo == "vol" and grasa_pct > constants.GRASA_OBJ_VOL[sexo]:
         return peso
 
-    grasa_meta = C.GRASA_OBJ_POR_OBJETIVO[objetivo][sexo] / 100
+    grasa_meta = constants.GRASA_OBJ_POR_OBJETIVO[objetivo][sexo] / 100
     return (masa_magra + incremento_masa_magra) / (1 - grasa_meta)

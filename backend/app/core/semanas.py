@@ -3,7 +3,7 @@ si el plan resulta más corto que el mínimo recomendado."""
 
 from __future__ import annotations
 
-from .. import constants as C
+from .. import constants
 from ..schemas import (
     Agresividad,
     AjusteRecomendado,
@@ -27,13 +27,15 @@ def calcular_semanas(
     if delta_kcal == 0:
         return None
 
-    agr_val = C.AGRESIVIDAD[agresividad]
+    agr_val = constants.AGRESIVIDAD[agresividad]
     cambio_peso = abs(peso_objetivo - peso)
-    kcal_totales = cambio_peso * C.KCAL_POR_KG_GRASA
+    kcal_totales = cambio_peso * constants.KCAL_POR_KG_GRASA
     ajuste_dur = (
-        C.AJUSTE_DURACION_DEF[agr_val] if objetivo == "def" else C.AJUSTE_DURACION_VOL[agr_val]
+        constants.AJUSTE_DURACION_DEF[agr_val]
+        if objetivo == "def"
+        else constants.AJUSTE_DURACION_VOL[agr_val]
     )
-    return (kcal_totales / delta_kcal / (7 * C.SUAVIZADO_SEMANAS)) * ajuste_dur
+    return (kcal_totales / delta_kcal / (7 * constants.SUAVIZADO_SEMANAS)) * ajuste_dur
 
 
 def ajuste_recomendado(
@@ -47,16 +49,19 @@ def ajuste_recomendado(
     peso_objetivo: float,
     sexo: Sexo,
 ) -> AjusteRecomendado | None:
-    if objetivo == "mant" or semanas is None or semanas >= semanas_min:
+    sin_cambio_de_peso = peso_objetivo == peso
+    if objetivo == "mant" or sin_cambio_de_peso or semanas is None or semanas >= semanas_min:
         return None
 
-    agr_val = C.AGRESIVIDAD[agresividad]
+    agr_val = constants.AGRESIVIDAD[agresividad]
     diferencia = semanas_min - semanas
     bonus = (
-        min(max(diferencia - 1, 0), C.AJUSTE_KCAL_MAX_SEMANAS_EXTRA)
-        * C.AJUSTE_KCAL_POR_SEMANA_EXTRA
+        min(max(diferencia - 1, 0), constants.AJUSTE_KCAL_MAX_SEMANAS_EXTRA)
+        * constants.AJUSTE_KCAL_POR_SEMANA_EXTRA
     )
-    ajuste_dia = C.AJUSTE_KCAL_BASE_DIA + bonus + C.AJUSTE_KCAL_POR_AGRESIVIDAD[agr_val]
+    ajuste_dia = (
+        constants.AJUSTE_KCAL_BASE_DIA + bonus + constants.AJUSTE_KCAL_POR_AGRESIVIDAD[agr_val]
+    )
 
     if objetivo == "def":
         nuevas_kcal = calorias_recomendadas + ajuste_dia
@@ -65,7 +70,7 @@ def ajuste_recomendado(
         nuevas_kcal = calorias_recomendadas - ajuste_dia
         motivo = "Volumen demasiado agresivo: se suaviza el superávit."
 
-    nuevos_macros = calcular_macros(peso, peso_objetivo, nuevas_kcal, objetivo, sexo)
+    nuevos_macros = calcular_macros(peso, nuevas_kcal, objetivo, sexo)
     g_semana = abs(peso - peso_objetivo) / semanas_min * 1000 if semanas_min > 0 else 0
     return AjusteRecomendado(
         calorias=round(nuevas_kcal, 0),

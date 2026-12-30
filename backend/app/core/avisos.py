@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .. import constants as C
+from .. import constants
 from ..schemas import Aviso, Objetivo, Sexo
 
 
@@ -21,7 +21,7 @@ def avisos(objetivo: Objetivo, sexo: Sexo, grasa_pct: float) -> list[Aviso]:
             )
         )
 
-    if objetivo == "vol" and grasa_pct > C.GRASA_VOL_LIMITE_ADVERTENCIA[sexo]:
+    if objetivo == "vol" and grasa_pct > constants.GRASA_VOL_LIMITE_ADVERTENCIA[sexo]:
         out.append(
             Aviso(
                 nivel="warning",
@@ -32,7 +32,7 @@ def avisos(objetivo: Objetivo, sexo: Sexo, grasa_pct: float) -> list[Aviso]:
             )
         )
 
-    if objetivo == "def" and grasa_pct < C.GRASA_DEF_LIMITE_ADVERTENCIA[sexo]:
+    if objetivo == "def" and grasa_pct < constants.GRASA_DEF_LIMITE_ADVERTENCIA[sexo]:
         out.append(
             Aviso(
                 nivel="danger",
@@ -43,7 +43,7 @@ def avisos(objetivo: Objetivo, sexo: Sexo, grasa_pct: float) -> list[Aviso]:
             )
         )
 
-    if grasa_pct >= C.GRASA_RECOMENDAR_DEF[sexo]:
+    if grasa_pct >= constants.GRASA_RECOMENDAR_DEF[sexo]:
         out.append(
             Aviso(
                 nivel="info",
@@ -52,7 +52,7 @@ def avisos(objetivo: Objetivo, sexo: Sexo, grasa_pct: float) -> list[Aviso]:
                 ),
             )
         )
-    elif grasa_pct <= C.GRASA_RECOMENDAR_VOL[sexo]:
+    elif grasa_pct <= constants.GRASA_RECOMENDAR_VOL[sexo]:
         out.append(
             Aviso(
                 nivel="info",

@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.requests import Request
 
-from . import constants as C
+from . import constants
 from .routers.calculos import router as router_calculos
 from .routers.plan import router as router_plan
 
@@ -55,10 +55,10 @@ def config() -> dict:
     """Catálogos parametrizables (factores y límites) para que el frontend
     no duplique constantes numéricas."""
     return {
-        "actividad_mifflin": C.ACTIVIDAD_MIFFLIN,
-        "actividad_helms": C.ACTIVIDAD_HELMS,
-        "agresividad": C.AGRESIVIDAD,
-        "limites": C.LIMITES,
+        "actividad_mifflin": constants.ACTIVIDAD_MIFFLIN,
+        "actividad_helms": constants.ACTIVIDAD_HELMS,
+        "agresividad": constants.AGRESIVIDAD,
+        "limites": constants.LIMITES,
     }
 
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from .. import constants as C
+from .. import constants
 from ..schemas import (
     CalculoInput,
     CalculoOutput,
@@ -26,7 +26,7 @@ from .tmb import calcular_tmb
 
 
 def _ganancia_total_periodo(ganancia_sem: float, semanas: float | None, semanas_min: int) -> float:
-    """Pondera la ganancia muscular del periodo siguiendo el Shiny original:
+    """Pondera la ganancia muscular del periodo:
     +30 % por semana sobre el mínimo, o reducción proporcional (hasta 50 %)
     si el plan dura menos."""
     semanas_eff = semanas or semanas_min
@@ -50,21 +50,21 @@ def _params_ganancia(
     """(ganancia_base_mensual, aj_agresividad, aj_actividad)."""
     if objetivo == "vol":
         return (
-            C.GANANCIA_MENSUAL_VOL[nivel],
-            C.AJUSTE_GANANCIA_VOL_AGRESIVIDAD[agr_val],
-            C.ajuste_actividad_vol(actividad),
+            constants.GANANCIA_MENSUAL_VOL[nivel],
+            constants.AJUSTE_GANANCIA_VOL_AGRESIVIDAD[agr_val],
+            constants.ajuste_actividad_vol(actividad),
         )
     if objetivo == "def":
         return (
-            C.GANANCIA_MENSUAL_DEF[nivel],
-            C.AJUSTE_GANANCIA_DEF_AGRESIVIDAD[agr_val],
-            C.ajuste_actividad_def(actividad),
+            constants.GANANCIA_MENSUAL_DEF[nivel],
+            constants.AJUSTE_GANANCIA_DEF_AGRESIVIDAD[agr_val],
+            constants.ajuste_actividad_def(actividad),
         )
     # mant: curva de definición sin penalización por agresividad
     return (
-        C.GANANCIA_MENSUAL_DEF[nivel],
+        constants.GANANCIA_MENSUAL_DEF[nivel],
         1.0,
-        C.ajuste_actividad_def(actividad),
+        constants.ajuste_actividad_def(actividad),
     )
 
 
@@ -79,8 +79,8 @@ def _perdida_grasa(
     if objetivo == "def":
         return max(0.0, peso - peso_obj)
     if objetivo == "mant":
-        delta = grasa_pct - C.GRASA_OBJ_MANT[sexo]
-        return max(0.0, delta / 100 * peso * C.RECOMP_PERDIDA_GRASA_FACTOR[enfoque])
+        delta = grasa_pct - constants.GRASA_OBJ_MANT[sexo]
+        return max(0.0, delta / 100 * peso * constants.RECOMP_PERDIDA_GRASA_FACTOR[enfoque])
     return 0.0
 
 
@@ -102,7 +102,7 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
         data.objetivo, data.nivel, data.agresividad, data.actividad, data.sexo, data.edad
     )
     if data.objetivo == "mant":
-        ganancia_sem *= C.RECOMP_GANANCIA_FACTOR[enfoque]
+        ganancia_sem *= constants.RECOMP_GANANCIA_FACTOR[enfoque]
 
     semanas_min = duracion_minima(data.objetivo, data.nivel, grasa, data.sexo)
     peso_obj = calcular_peso_objetivo(
@@ -111,7 +111,7 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
     calorias = calorias_recomendadas(
         data.objetivo, data.nivel, data.agresividad, get_kcal, enfoque_recomp=data.enfoque_recomp
     )
-    macros = calcular_macros(data.peso, peso_obj, calorias, data.objetivo, data.sexo)
+    macros = calcular_macros(data.peso, calorias, data.objetivo, data.sexo)
 
     semanas = calcular_semanas(
         data.objetivo, data.agresividad, data.peso, peso_obj, calorias, get_kcal
@@ -134,7 +134,7 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
     )
     ganancia_total = _ganancia_total_periodo(ganancia_sem, semanas, semanas_min)
     perdida_grasa_kg = _perdida_grasa(data.objetivo, data.sexo, data.peso, peso_obj, grasa, enfoque)
-    grasa_obj = C.GRASA_OBJ_POR_OBJETIVO[data.objetivo][data.sexo]
+    grasa_obj = constants.GRASA_OBJ_POR_OBJETIVO[data.objetivo][data.sexo]
 
     detalle = _construir_detalle(data, grasa, ganancia_sem, enfoque)
 
@@ -167,7 +167,7 @@ def _construir_detalle(
     data: CalculoInput, grasa: float, ganancia_sem: float, enfoque: str
 ) -> Detalle:
     """Valores intermedios para la explicación paso a paso del frontend."""
-    agr_val = C.AGRESIVIDAD[data.agresividad]
+    agr_val = constants.AGRESIVIDAD[data.agresividad]
     proteina_g_kg, grasa_g_kg = macros_g_kg(data.objetivo, data.sexo)
     base_mensual, aj_agr, aj_act = _params_ganancia(
         data.objetivo, data.nivel, data.actividad, agr_val
@@ -182,51 +182,53 @@ def _construir_detalle(
     ajuste_dur: float | None = None
 
     if data.objetivo == "def":
-        deficit_rango = list(C.DEFICIT_POR_NIVEL[data.nivel])
-        ajuste_dur = C.AJUSTE_DURACION_DEF[agr_val]
+        deficit_rango = list(constants.DEFICIT_POR_NIVEL[data.nivel])
+        ajuste_dur = constants.AJUSTE_DURACION_DEF[agr_val]
     elif data.objetivo == "vol":
-        superavit_rango = list(C.SUPERAVIT_POR_NIVEL[data.nivel])
-        superavit_factor = C.AJUSTE_AGRESIVIDAD_VOL_SUPERAVIT[agr_val]
-        ajuste_dur = C.AJUSTE_DURACION_VOL[agr_val]
+        superavit_rango = list(constants.SUPERAVIT_POR_NIVEL[data.nivel])
+        superavit_factor = constants.AJUSTE_AGRESIVIDAD_VOL_SUPERAVIT[agr_val]
+        ajuste_dur = constants.AJUSTE_DURACION_VOL[agr_val]
     else:
-        recomp_pct_get = C.RECOMP_AJUSTE_PCT_GET[enfoque]
-        recomp_ganancia_factor = C.RECOMP_GANANCIA_FACTOR[enfoque]
-        recomp_perdida_grasa_factor = C.RECOMP_PERDIDA_GRASA_FACTOR[enfoque]
+        recomp_pct_get = constants.RECOMP_AJUSTE_PCT_GET[enfoque]
+        recomp_ganancia_factor = constants.RECOMP_GANANCIA_FACTOR[enfoque]
+        recomp_perdida_grasa_factor = constants.RECOMP_PERDIDA_GRASA_FACTOR[enfoque]
 
     return Detalle(
-        tmb_coef_peso=C.TMB_PESO,
-        tmb_coef_altura=C.TMB_ALTURA,
-        tmb_coef_edad=C.TMB_EDAD,
-        tmb_offset=C.TMB_OFFSET_HOMBRE if data.sexo == "M" else C.TMB_OFFSET_MUJER,
-        grasa_coef_imc=C.GRASA_IMC_COEF,
-        grasa_coef_edad=C.GRASA_EDAD_COEF,
-        grasa_coef_sexo=C.GRASA_SEXO_COEF,
-        grasa_const=C.GRASA_CONST,
+        tmb_coef_peso=constants.TMB_PESO,
+        tmb_coef_altura=constants.TMB_ALTURA,
+        tmb_coef_edad=constants.TMB_EDAD,
+        tmb_offset=constants.TMB_OFFSET_HOMBRE if data.sexo == "M" else constants.TMB_OFFSET_MUJER,
+        grasa_coef_imc=constants.GRASA_IMC_COEF,
+        grasa_coef_edad=constants.GRASA_EDAD_COEF,
+        grasa_coef_sexo=constants.GRASA_SEXO_COEF,
+        grasa_const=constants.GRASA_CONST,
         grasa_sexo_val=1 if data.sexo == "M" else 0,
-        grasa_edad_efectiva=min(data.edad, C.GRASA_AJUSTE_EDAD_LIMITE),
-        grasa_ajuste_nivel=C.GRASA_AJUSTE_NIVEL[data.nivel],
+        grasa_edad_efectiva=min(data.edad, constants.GRASA_AJUSTE_EDAD_LIMITE),
+        grasa_ajuste_nivel=constants.GRASA_AJUSTE_NIVEL[data.nivel],
         proteina_g_kg=proteina_g_kg,
         grasa_g_kg=grasa_g_kg,
-        kcal_por_g_proteina=C.KCAL_POR_G_PROTEINA,
-        kcal_por_g_grasa=C.KCAL_POR_G_GRASA,
-        kcal_por_g_carbo=C.KCAL_POR_G_CARBO,
+        kcal_por_g_proteina=constants.KCAL_POR_G_PROTEINA,
+        kcal_por_g_grasa=constants.KCAL_POR_G_GRASA,
+        kcal_por_g_carbo=constants.KCAL_POR_G_CARBO,
         agresividad_valor=None if data.objetivo == "mant" else agr_val,
         deficit_rango=deficit_rango,
         superavit_rango=superavit_rango,
         superavit_factor=superavit_factor,
         recomp_pct_get=recomp_pct_get,
-        recomp_ajuste_max=C.RECOMP_AJUSTE_MAX_KCAL if data.objetivo == "mant" else None,
+        recomp_ajuste_max=constants.RECOMP_AJUSTE_MAX_KCAL if data.objetivo == "mant" else None,
         recomp_ganancia_factor=recomp_ganancia_factor,
         recomp_perdida_grasa_factor=recomp_perdida_grasa_factor,
         ganancia_base_mensual=base_mensual,
         ganancia_aj_agresividad=aj_agr,
         ganancia_aj_actividad=aj_act,
         ganancia_factor_sexo=(
-            C.FACTOR_GANANCIA_SEXO_HOMBRE if data.sexo == "M" else C.FACTOR_GANANCIA_SEXO_MUJER
+            constants.FACTOR_GANANCIA_SEXO_HOMBRE
+            if data.sexo == "M"
+            else constants.FACTOR_GANANCIA_SEXO_MUJER
         ),
-        ganancia_factor_edad=C.multiplicador_ganancia_edad(data.edad),
+        ganancia_factor_edad=constants.multiplicador_ganancia_edad(data.edad),
         ganancia_semanal_kg=round(ganancia_sem, 4),
-        kcal_por_kg_grasa=C.KCAL_POR_KG_GRASA,
-        suavizado_semanas=C.SUAVIZADO_SEMANAS,
+        kcal_por_kg_grasa=constants.KCAL_POR_KG_GRASA,
+        suavizado_semanas=constants.SUAVIZADO_SEMANAS,
         ajuste_duracion=ajuste_dur,
     )

@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://kcalsculadora.vercel.app/"><img src="https://img.shields.io/badge/Abrir%20app-e46c44?style=for-the-badge" alt="Abrir app"></a>
   &nbsp;
-  <a href="https://kcalsculadora-backend-762078704585.europe-west1.run.app/docs"><img src="https://img.shields.io/badge/API%20docs-1f2937?style=for-the-badge" alt="API docs"></a>
+  <a href="https://kcalsculadora-backend.vercel.app/docs"><img src="https://img.shields.io/badge/API%20docs-1f2937?style=for-the-badge" alt="API docs"></a>
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
   <img src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white" />
   <img src="https://img.shields.io/badge/Tailwind-3-38BDF8?logo=tailwindcss&logoColor=white" />
   <img src="https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white" />
 </p>
 
 ---
@@ -70,7 +70,7 @@ que monta FastAPI).
 
 ## Desarrollo local
 
-Necesitas Python 3.10+, Node 18+, pnpm 9+ (`corepack enable`) y GNU Make.
+Necesitas Python 3.13, Node 24, pnpm 9+ (`corepack enable`) y GNU Make.
 
 Todos los comandos se lanzan desde la raíz del proyecto:
 
@@ -80,21 +80,18 @@ make back      # API en http://localhost:8000 (Swagger en /docs)
 make front     # web en http://localhost:5173 (en otra terminal)
 ```
 
-`make front` usa el proxy de Vite contra el backend local, aunque `frontend/.env`
-apunte a producción. Para usar otra API: `make front API_URL=https://...`.
+El servidor de Vite reenvía `/api/*` al backend local, así que no hace falta ningún `.env`.
 
-## Build
+## Despliegue
 
-```bash
-cd frontend
-pnpm build      # dist/
-pnpm preview    # sirve dist/ en :4173
-```
+Dos proyectos de Vercel sobre este repositorio:
 
-`frontend/dist/` se puede servir desde cualquier hosting estático. El backend
-se levanta con `uvicorn` (o detrás de gunicorn con workers uvicorn). Hay que
-ajustar el origen permitido por CORS en
-[`backend/app/main.py`](backend/app/main.py) al dominio real del front.
+| Proyecto | Directorio raíz | Variable de entorno                               |
+| -------- | --------------- | ------------------------------------------------- |
+| Frontend | `frontend/`     | `VITE_API_URL`: URL pública de la API             |
+| Backend  | `backend/`      | `ALLOWED_ORIGINS`: orígenes web, separados por comas |
+
+Vercel instala las dependencias del backend desde `backend/pyproject.toml`.
 
 ## Calidad del código
 

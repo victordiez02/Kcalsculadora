@@ -6,9 +6,9 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 
 export default tseslint.config(
-  { ignores: ["dist", "node_modules", "vite.config.ts", "*.config.js"] },
+  { ignores: ["dist"] },
   {
-    files: ["**/*.{ts,tsx}"],
+    files: ["**/*.{js,ts,tsx}"],
     languageOptions: {
       ecmaVersion: 2022,
       globals: globals.browser,
@@ -43,4 +43,6 @@ export default tseslint.config(
       eqeqeq: ["error", "smart"],
     },
   },
+  // Los ficheros de configuración se ejecutan en Node.
+  { files: ["*.config.{js,ts}"], languageOptions: { globals: globals.node } },
 );

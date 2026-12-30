@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .. import constants as C
+from .. import constants
 
 
 def calcular_imc(peso: float, altura_cm: float) -> float:
@@ -10,7 +10,7 @@ def calcular_imc(peso: float, altura_cm: float) -> float:
 
 
 def categoria_imc(imc: float) -> str:
-    for tope, nombre in C.IMC_CATEGORIAS:
+    for tope, nombre in constants.IMC_CATEGORIAS:
         if imc < tope:
             return nombre
-    return C.IMC_CATEGORIAS[-1][1]
+    return constants.IMC_CATEGORIAS[-1][1]

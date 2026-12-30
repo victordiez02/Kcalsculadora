@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-export type Theme = "light" | "dark";
+type Theme = "light" | "dark";
 
 const STORAGE_KEY = "kcals:theme:v1";
 
@@ -30,5 +30,5 @@ export function useTheme() {
 
   const toggle = useCallback(() => setTheme((t) => (t === "dark" ? "light" : "dark")), []);
 
-  return { theme, setTheme, toggle };
+  return { theme, toggle };
 }

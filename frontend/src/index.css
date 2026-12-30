@@ -5,11 +5,9 @@
 :root {
   color-scheme: light;
   --sand: 234 224 207;
-  --sand-dark: 220 208 188;
   --ink: 58 49 40;
   --surface: 248 240 225;
   --ember: 210 94 52;
-  --moss: 96 142 108;
   --ochre: 200 158 88;
   --clay: 184 88 64;
   --sky: 92 140 172;
@@ -22,11 +20,9 @@
 .dark {
   color-scheme: dark;
   --sand: 36 30 24;
-  --sand-dark: 28 23 18;
   --ink: 240 230 215;
   --surface: 58 49 40;
   --ember: 226 110 64;
-  --moss: 124 172 138;
   --ochre: 226 184 116;
   --clay: 204 110 88;
   --sky: 128 172 200;
@@ -84,10 +80,6 @@ button,
 [role="button"] {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-}
-
-@layer components {
-  /* Componentes UI viven en src/components/ui (shadcn). Aquí solo utilidades globales si hicieran falta. */
 }
 
 /* Scrollbar discreto (adaptado a tema) */

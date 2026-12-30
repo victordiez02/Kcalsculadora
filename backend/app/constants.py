@@ -22,8 +22,6 @@ GRASA_SEXO_COEF: Final = 10.8
 GRASA_CONST: Final = 5.4
 # Edad efectiva máxima para evitar que el término de edad crezca sin límite
 GRASA_AJUSTE_EDAD_LIMITE: Final = 36
-GRASA_AJUSTE_HOMBRE: Final = 13.0
-GRASA_AJUSTE_MUJER: Final = 2.0
 # Ajuste negativo (pp) según nivel de entrenamiento (personas entrenadas tienen menos grasa real)
 GRASA_AJUSTE_NIVEL: Final = {
     "principiante": 0.0,

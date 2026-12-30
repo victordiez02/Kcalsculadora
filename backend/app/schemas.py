@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
-from . import constants as C
+from . import constants
 
 Sexo = Literal["M", "F"]
 Nivel = Literal["principiante", "intermedio", "avanzado"]
@@ -16,7 +16,7 @@ EnfoqueRecomp = Literal["musculo", "equilibrio", "grasa"]
 
 
 def _check_rango(campo: str, valor: float, unidad: str) -> float:
-    lo, hi = C.LIMITES[campo]
+    lo, hi = constants.LIMITES[campo]
     if not lo <= valor <= hi:
         raise ValueError(f"El {campo} debe estar entre {lo} y {hi} {unidad}.")
     return valor
@@ -78,31 +78,6 @@ class AjusteRecomendado(BaseModel):
     motivo: str
 
 
-class CalculoOutput(BaseModel):
-    imc: float
-    imc_categoria: str
-    tmb: float
-    get: float
-    masa_magra: float
-    grasa_estimada: float
-    grasa_es_estimada: bool
-    peso_objetivo: float
-    calorias_recomendadas: float
-    macros: Macros
-    semanas_necesarias: float | None
-    semanas_minimas: int
-    ajuste_calorico: float
-    tipo_ajuste: Literal["reducir", "aumentar", "mantener"]
-    ganancia_muscular_kg: float
-    perdida_grasa_kg: float
-    grasa_objetivo: float
-    avisos: list[Aviso]
-    ajuste_recomendado: AjusteRecomendado | None = None
-    # Datos crudos útiles para el frontend
-    factor_actividad: float
-    detalle: Detalle
-
-
 class Detalle(BaseModel):
     """Valores intermedios usados en cada fórmula. Permite al frontend
     mostrar el cálculo paso a paso con números explícitos."""
@@ -149,7 +124,29 @@ class Detalle(BaseModel):
     ajuste_duracion: float | None = None
 
 
-CalculoOutput.model_rebuild()
+class CalculoOutput(BaseModel):
+    imc: float
+    imc_categoria: str
+    tmb: float
+    get: float
+    masa_magra: float
+    grasa_estimada: float
+    grasa_es_estimada: bool
+    peso_objetivo: float
+    calorias_recomendadas: float
+    macros: Macros
+    semanas_necesarias: float | None
+    semanas_minimas: int
+    ajuste_calorico: float
+    tipo_ajuste: Literal["reducir", "aumentar", "mantener"]
+    ganancia_muscular_kg: float
+    perdida_grasa_kg: float
+    grasa_objetivo: float
+    avisos: list[Aviso]
+    ajuste_recomendado: AjusteRecomendado | None = None
+    # Datos crudos útiles para el frontend
+    factor_actividad: float
+    detalle: Detalle
 
 
 # ---- Schemas de los endpoints atómicos ----
@@ -214,7 +211,6 @@ class CaloriasOutput(BaseModel):
 
 class MacrosInput(BaseModel):
     peso: float = Field(..., gt=0)
-    peso_objetivo: float = Field(..., gt=0)
     calorias: float = Field(..., gt=0)
     objetivo: Objetivo
     sexo: Sexo
