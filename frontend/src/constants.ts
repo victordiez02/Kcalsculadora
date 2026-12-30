@@ -10,9 +10,9 @@ export const SEXOS = [
 ] as const;
 
 export const NIVELES = [
-  { id: "principiante", label: "Principiante", hint: "menos de 6 meses" },
-  { id: "intermedio", label: "Intermedio", hint: "6 meses · 2 años" },
-  { id: "avanzado", label: "Avanzado", hint: "más de 2 años" },
+  { id: "principiante", label: "Principiante", hint: "menos de 1 año" },
+  { id: "intermedio", label: "Intermedio", hint: "1 a 5 años" },
+  { id: "avanzado", label: "Avanzado", hint: "más de 5 años" },
 ] as const;
 
 export const OBJETIVOS = [
