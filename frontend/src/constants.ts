@@ -28,12 +28,20 @@ export const ENFOQUES_RECOMP = [
 ] as const;
 
 export const AGRESIVIDADES = [
-  { id: "muy_baja", label: "muy baja", dot: "◌", nota: "~250 g/sem" },
-  { id: "baja", label: "baja", dot: "○", nota: "~400 g/sem" },
-  { id: "moderada", label: "moderada", dot: "◐", nota: "~500 g/sem" },
-  { id: "alta", label: "alta", dot: "●", nota: "~600 g/sem" },
-  { id: "muy_alta", label: "muy alta", dot: "◉", nota: "~650 g/sem" },
+  { id: "muy_baja", label: "muy baja", dot: "◌" },
+  { id: "baja", label: "baja", dot: "○" },
+  { id: "moderada", label: "moderada", dot: "◐" },
+  { id: "alta", label: "alta", dot: "●" },
+  { id: "muy_alta", label: "muy alta", dot: "◉" },
 ] as const;
+
+/** Déficit y superávit en % del GET (mínimo y máximo), como en el backend. */
+export const DEFICIT_PCT = [10, 25] as const;
+export const SUPERAVIT_PCT = {
+  principiante: [10, 20],
+  intermedio: [5, 15],
+  avanzado: [5, 10],
+} as const;
 
 export const ACTIVIDADES_MIFFLIN = [
   { value: 1.2, label: "Sedentario", hint: "poco o nada de ejercicio" },

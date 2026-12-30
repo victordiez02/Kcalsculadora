@@ -41,6 +41,7 @@ def proyectar(
     ajuste_kcal: float,
     ganancia_semanal: float,
     semanas_recomendadas: int,
+    peso_minimo: float = 0,
 ) -> Proyeccion | None:
     """Devuelve None si no hay etapa que planificar (toca mantener el peso)."""
     if objetivo != "mant" and ajuste_kcal == 0:
@@ -50,8 +51,8 @@ def proyectar(
     semanas = float(semanas_recomendadas)
     parcial = False
     if objetivo == "def":
-        hasta_meta = kg_hasta_meta(peso, grasa_pct, sexo)
-        if hasta_meta == 0:
+        hasta_meta = min(kg_hasta_meta(peso, grasa_pct, sexo), peso - peso_minimo)
+        if hasta_meta <= 0:
             return None
         kg = min(hasta_meta, constants.PERDIDA_MAX_ETAPA * peso)
         semanas = min(kg / abs(cambio_semanal), constants.DURACION_MAX_DEF)

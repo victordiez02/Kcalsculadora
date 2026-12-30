@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .. import constants
-from ..schemas import Agresividad, EnfoqueRecomp, Nivel, Objetivo, TipoAjuste
+from ..schemas import Agresividad, EnfoqueRecomp, Nivel, Objetivo, Sexo, TipoAjuste
 
 
 def calorias_recomendadas(
@@ -22,18 +22,22 @@ def calorias_recomendadas(
         )
         return get_kcal + ajuste
 
-    agr_val = constants.AGRESIVIDAD[agresividad]
-    # Mapeo lineal de agresividad [0.25, 1] -> [lo, hi]
-    factor_lineal = (agr_val - 0.25) / 0.75
-
+    ritmo = constants.AGRESIVIDAD[agresividad]
     if objetivo == "def":
-        lo, hi = constants.DEFICIT_POR_NIVEL[nivel]
-        return get_kcal - (lo + (hi - lo) * factor_lineal)
+        lo, hi = constants.DEFICIT_PCT_GET
+        return get_kcal * (1 - (lo + (hi - lo) * ritmo))
+    lo, hi = constants.SUPERAVIT_PCT_GET[nivel]
+    return get_kcal * (1 + (lo + (hi - lo) * ritmo))
 
-    # vol — usa una curva ya tabulada en vez del mapeo lineal
-    lo, hi = constants.SUPERAVIT_POR_NIVEL[nivel]
-    factor = constants.AJUSTE_AGRESIVIDAD_VOL_SUPERAVIT[agr_val]
-    return get_kcal + lo + (hi - lo) * factor
+
+def kcal_minimas(tmb: float, sexo: Sexo) -> float:
+    return max(tmb, constants.KCAL_MINIMAS[sexo])
+
+
+def limitar_deficit(calorias: float, get_kcal: float, tmb: float, sexo: Sexo) -> float:
+    """Recorta el déficit para no bajar del mínimo seguro. Si el propio GET ya
+    está por debajo de ese mínimo, no deja déficit."""
+    return max(calorias, min(get_kcal, kcal_minimas(tmb, sexo)))
 
 
 def tipo_ajuste(calorias: float, get_kcal: float) -> TipoAjuste:

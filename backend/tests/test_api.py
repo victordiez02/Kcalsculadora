@@ -27,7 +27,7 @@ def test_plan(persona):
     respuesta = client.post("/plan", json={**persona, "objetivo": "def", "grasa": 25})
 
     assert respuesta.status_code == 200
-    assert respuesta.json()["calorias_recomendadas"] == 2179
+    assert respuesta.json()["calorias_recomendadas"] == 2100
 
 
 @pytest.mark.parametrize(
@@ -73,7 +73,7 @@ def test_plan_indica_los_campos_que_faltan():
         (
             "calorias",
             {"objetivo": "def", "nivel": "principiante", "agresividad": "muy_alta", "get": 2500},
-            {"calorias_recomendadas": 2000, "ajuste_calorico": 500, "tipo_ajuste": "reducir"},
+            {"calorias_recomendadas": 1875, "ajuste_calorico": 625, "tipo_ajuste": "reducir"},
         ),
         (
             "calorias",
@@ -138,7 +138,7 @@ def test_avisos():
     respuesta = client.get("/calc/avisos", params={"objetivo": "def", "sexo": "M", "grasa": 8})
 
     niveles = [a["nivel"] for a in respuesta.json()["avisos"]]
-    assert niveles == ["danger", "info"]
+    assert niveles == ["danger"]
 
 
 @pytest.mark.parametrize(

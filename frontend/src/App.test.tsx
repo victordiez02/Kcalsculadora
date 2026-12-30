@@ -49,7 +49,7 @@ describe("App", () => {
       enfoque_recomp: "equilibrio",
     });
     expect(await screen.findByText("calorías recomendadas")).toBeInTheDocument();
-    expect(screen.getByText("2179")).toBeInTheDocument();
+    expect(screen.getByText("2100")).toBeInTheDocument();
     expect(screen.queryByText("Listos para calcular")).not.toBeInTheDocument();
   });
 
@@ -90,6 +90,16 @@ describe("App", () => {
     await usuario.click(screen.getByRole("radio", { name: "Volumen" }));
 
     expect(await screen.findByRole("slider", { name: "Ritmo del cambio" })).toBeInTheDocument();
+  });
+
+  it("el ritmo indica el % del GET que se aplica", async () => {
+    const { usuario } = montar();
+
+    await usuario.click(screen.getByRole("radio", { name: "Definición" }));
+    expect(await screen.findByText("−17.5% de tu gasto")).toBeInTheDocument();
+
+    await usuario.click(screen.getByRole("radio", { name: "Volumen" }));
+    expect(await screen.findByText("+15% de tu gasto")).toBeInTheDocument();
   });
 
   it.each([

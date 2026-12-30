@@ -21,11 +21,13 @@ import {
   ACTIVIDADES_HELMS,
   ACTIVIDADES_MIFFLIN,
   AGRESIVIDADES,
+  DEFICIT_PCT,
   ENFOQUES_RECOMP,
   LIMITES,
   NIVELES,
   OBJETIVOS,
   SEXOS,
+  SUPERAVIT_PCT,
 } from "@/constants";
 import type {
   Agresividad,
@@ -325,7 +327,7 @@ export default function App() {
           </div>
 
           <div className="mb-4">
-            <LabelWithHelp tooltip="Determina la tabla de actividad, el déficit o superávit, la ganancia muscular esperable y la corrección del % de grasa estimado.">
+            <LabelWithHelp tooltip="Determina la tabla de actividad, el superávit, la ganancia muscular esperable y la corrección del % de grasa estimado.">
               Nivel de entrenamiento
             </LabelWithHelp>
             <Segmented
@@ -410,6 +412,8 @@ export default function App() {
                   <AgresividadSlider
                     value={form.agresividad}
                     onChange={(v) => set("agresividad", v)}
+                    objetivo={form.objetivo}
+                    nivel={form.nivel}
                   />
                 </div>
               </motion.div>
@@ -870,9 +874,13 @@ function InfoIcon({ tooltip }: { tooltip: string }) {
 function AgresividadSlider({
   value,
   onChange,
+  objetivo,
+  nivel,
 }: {
   value: Agresividad;
   onChange: (v: Agresividad) => void;
+  objetivo: Objetivo;
+  nivel: Nivel;
 }) {
   const idx = Math.max(
     0,
@@ -880,11 +888,13 @@ function AgresividadSlider({
   );
   const max = AGRESIVIDADES.length - 1;
   const current = AGRESIVIDADES[idx];
+  const [min, tope] = objetivo === "vol" ? SUPERAVIT_PCT[nivel] : DEFICIT_PCT;
+  const pct = Number((min + ((tope - min) * idx) / max).toFixed(1));
   return (
     <div className="border-2 border-ink bg-sand/40 p-4">
       <div className="flex items-baseline justify-between mb-3">
         <span className="font-mono text-sm uppercase tracking-wider text-ink">{current.label}</span>
-        <span className="font-mono text-xs text-ink/60">{current.nota}</span>
+        <span className="font-mono text-xs text-ink/60">{`${objetivo === "vol" ? "+" : "−"}${pct}% de tu gasto`}</span>
       </div>
       <input
         type="range"

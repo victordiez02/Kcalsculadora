@@ -9,11 +9,11 @@ describe("ResumenPlan", () => {
   it("resume el plan y el ritmo semanal", () => {
     renderUi(<ResumenPlan data={crearResultado()} pesoActual={70} />);
 
-    expect(screen.getByText("64.66 kg")).toBeInTheDocument();
+    expect(screen.getByText("63.52 kg")).toBeInTheDocument();
     expect(screen.getByText("16 sem")).toBeInTheDocument();
-    expect(screen.getByText("−367 kcal")).toBeInTheDocument();
+    expect(screen.getByText("−446 kcal")).toBeInTheDocument();
     expect(screen.getByText("Pérdida de grasa")).toBeInTheDocument();
-    expect(screen.getByText(/g\/semana/)).toHaveTextContent("334 g/semana");
+    expect(screen.getByText(/g\/semana/)).toHaveTextContent("405 g/semana");
     expect(screen.queryByText("Ajuste recomendado")).not.toBeInTheDocument();
   });
 

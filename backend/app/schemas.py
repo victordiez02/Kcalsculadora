@@ -121,9 +121,10 @@ class Detalle(BaseModel):
     kcal_por_g_carbo: int
     # Calorías (def / vol)
     agresividad_valor: float | None = None
-    deficit_rango: list[float] | None = None
-    superavit_rango: list[float] | None = None
-    superavit_factor: float | None = None
+    ajuste_rango: list[float] | None = None  # fracción del GET (min, max)
+    kcal_minimas: float
+    deficit_limitado: bool  # se ha recortado para respetar kcal_minimas
+    en_mantenimiento: bool  # el objetivo no conviene: calorías = GET
     # Recomposición
     recomp_pct_get: float | None = None
     recomp_ajuste_max: float | None = None
@@ -224,6 +225,8 @@ class CaloriasInput(BaseModel):
     agresividad: Agresividad = "moderada"
     get: float = Field(..., gt=0)
     enfoque_recomp: EnfoqueRecomp | None = None
+    tmb: float | None = Field(None, gt=0, description="Con `sexo`, aplica el mínimo de calorías.")
+    sexo: Sexo | None = None
 
 
 class CaloriasOutput(BaseModel):

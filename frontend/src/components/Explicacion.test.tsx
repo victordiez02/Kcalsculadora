@@ -35,9 +35,7 @@ describe("Explicacion", () => {
       tipo_ajuste: "aumentar",
       detalle: {
         ...base.detalle,
-        deficit_rango: null,
-        superavit_rango: [250, 500],
-        superavit_factor: 0.5,
+        ajuste_rango: [0.1, 0.2],
       },
     });
 
@@ -50,7 +48,7 @@ describe("Explicacion", () => {
   it("explica el balance en recomposición", () => {
     const data = crearResultado({
       tipo_ajuste: "mantener",
-      detalle: { ...base.detalle, deficit_rango: null, recomp_pct_get: 0 },
+      detalle: { ...base.detalle, ajuste_rango: null, recomp_pct_get: 0 },
     });
 
     const { container } = renderExplicacion(data, "mant");
@@ -65,7 +63,7 @@ describe("Explicacion", () => {
       ajuste_calorico: 250,
       detalle: {
         ...base.detalle,
-        deficit_rango: null,
+        ajuste_rango: null,
         recomp_pct_get: -0.1,
         recomp_ajuste_max: 250,
       },
@@ -77,12 +75,33 @@ describe("Explicacion", () => {
     expect(container).toHaveTextContent("2545.9 − 250 = 2296 kcal/día");
   });
 
+  it("explica el mínimo de calorías cuando recorta el déficit", () => {
+    const data = crearResultado({
+      calorias_recomendadas: 2200,
+      detalle: { ...base.detalle, kcal_minimas: 2200, deficit_limitado: true },
+    });
+
+    const { container } = renderExplicacion(data, "def");
+
+    expect(container).toHaveTextContent("Mínimo seguro");
+    expect(container).toHaveTextContent("2200 kcal/día");
+  });
+
+  it("no explica un déficit que no se aplica", () => {
+    const data = crearResultado({ detalle: { ...base.detalle, en_mantenimiento: true } });
+
+    const { container } = renderExplicacion(data, "def");
+
+    expect(container).toHaveTextContent("Este objetivo no es recomendable en tu caso");
+    expect(container).not.toHaveTextContent("GET − déficit");
+  });
+
   it("explica la duración y el peso final a partir del déficit", () => {
     const { container } = renderExplicacion(base, "def");
 
     expect(container).toHaveTextContent("= 70 − 52.5 / 0.88 = 10.34 kg");
-    expect(container).toHaveTextContent("= 70 − 367 × 7 × 16 / 7700 = 64.66 kg");
-    expect(container).toHaveTextContent("Grasa = cambio de peso − músculo = −6.37 kg");
+    expect(container).toHaveTextContent("= 70 − 446 × 7 × 16 / 7700 = 63.52 kg");
+    expect(container).toHaveTextContent("Grasa = cambio de peso − músculo = −7.51 kg");
   });
 
   it("no muestra una proyección si no hay etapa que planificar", () => {

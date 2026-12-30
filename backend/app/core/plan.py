@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from .. import constants
-from ..schemas import Aviso, CalculoInput, CalculoOutput, Detalle, Nivel, Objetivo
-from .avisos import avisos
-from .calorias import calorias_recomendadas, tipo_ajuste
+from ..schemas import Agresividad, Aviso, CalculoInput, CalculoOutput, Detalle, Nivel, Objetivo
+from .avisos import avisos, motivo_mantener
+from .calorias import calorias_recomendadas, kcal_minimas, limitar_deficit, tipo_ajuste
 from .ganancia import duracion_minima, ganancia_muscular_semanal
 from .get import calcular_get
 from .grasa import estimar_grasa, grasa_deurenberg, masa_magra
@@ -16,19 +16,19 @@ from .tmb import calcular_tmb
 
 
 def _params_ganancia(
-    objetivo: Objetivo, nivel: Nivel, actividad: float, agr_val: float
+    objetivo: Objetivo, nivel: Nivel, actividad: float, agresividad: Agresividad
 ) -> tuple[float, float, float]:
     """(ganancia_base_mensual, aj_agresividad, aj_actividad)."""
     if objetivo == "vol":
         return (
             constants.GANANCIA_MENSUAL_VOL[nivel],
-            constants.AJUSTE_GANANCIA_VOL_AGRESIVIDAD[agr_val],
+            constants.AJUSTE_GANANCIA_VOL_AGRESIVIDAD[agresividad],
             constants.ajuste_actividad_vol(actividad),
         )
     if objetivo == "def":
         return (
             constants.GANANCIA_MENSUAL_DEF[nivel],
-            constants.AJUSTE_GANANCIA_DEF_AGRESIVIDAD[agr_val],
+            constants.AJUSTE_GANANCIA_DEF_AGRESIVIDAD[agresividad],
             constants.ajuste_actividad_def(actividad),
         )
     # mant: curva de definición sin penalización por agresividad
@@ -46,7 +46,7 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
         if data.grasa is None
         else data.grasa
     )
-    enfoque = data.enfoque_recomp or "equilibrio"
+    enfoque = data.enfoque_recomp
 
     mm = masa_magra(data.peso, grasa)
     tmb = calcular_tmb(data.peso, data.altura, data.edad, data.sexo)
@@ -60,17 +60,40 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
         ganancia_sem *= constants.RECOMP_GANANCIA_FACTOR[enfoque]
 
     semanas_min = duracion_minima(data.objetivo, data.nivel, grasa, data.sexo)
-    calorias = calorias_recomendadas(
+    kcal_pedidas = calorias_recomendadas(
         data.objetivo, data.nivel, data.agresividad, get_kcal, enfoque_recomp=data.enfoque_recomp
     )
+    calorias = limitar_deficit(kcal_pedidas, get_kcal, tmb, data.sexo)
+    limitado = calorias > kcal_pedidas
+    mantener = motivo_mantener(data.objetivo, data.sexo, grasa, data.edad, imc, enfoque)
+    if mantener:
+        calorias = get_kcal
     peso_macros = peso_referencia(data.peso, data.altura)
     macros = calcular_macros(peso_macros, calorias, data.objetivo, data.sexo)
 
     ajuste_kcal = calorias - get_kcal
     proyeccion = proyectar(
-        data.objetivo, data.sexo, data.peso, grasa, ajuste_kcal, ganancia_sem, semanas_min
+        data.objetivo,
+        data.sexo,
+        data.peso,
+        grasa,
+        ajuste_kcal,
+        ganancia_sem,
+        semanas_min,
+        peso_minimo=constants.IMC_MIN_DEFICIT * (data.altura / 100) ** 2,
     )
-    lista_avisos = avisos(data.objetivo, data.sexo, grasa)
+    lista_avisos = avisos(data.objetivo, data.sexo, grasa, data.edad, imc, enfoque)
+    if limitado and not mantener:
+        lista_avisos.append(
+            Aviso(
+                nivel="warning",
+                mensaje=(
+                    "Hemos recortado el déficit para no bajar de un mínimo seguro de "
+                    f"{kcal_minimas(tmb, data.sexo):.0f} kcal. Si quieres ir más rápido, "
+                    "aumenta tu actividad en lugar de comer menos."
+                ),
+            )
+        )
     if proyeccion and proyeccion.parcial:
         lista_avisos.append(
             Aviso(
@@ -106,7 +129,9 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
             data.objetivo, data.sexo, proyeccion, semanas_min, get_kcal, ajuste_kcal, peso_macros
         ),
         factor_actividad=data.actividad,
-        detalle=_construir_detalle(data, grasa, ganancia_sem, enfoque, proyeccion),
+        detalle=_construir_detalle(
+            data, grasa, ganancia_sem, enfoque, proyeccion, tmb, limitado, bool(mantener)
+        ),
     )
 
 
@@ -116,25 +141,24 @@ def _construir_detalle(
     ganancia_sem: float,
     enfoque: str,
     proyeccion: Proyeccion | None,
+    tmb: float,
+    limitado: bool,
+    mantener: bool,
 ) -> Detalle:
     """Valores intermedios para la explicación paso a paso del frontend."""
-    agr_val = constants.AGRESIVIDAD[data.agresividad]
     proteina_g_kg, grasa_g_kg = macros_g_kg(data.objetivo, data.sexo)
     base_mensual, aj_agr, aj_act = _params_ganancia(
-        data.objetivo, data.nivel, data.actividad, agr_val
+        data.objetivo, data.nivel, data.actividad, data.agresividad
     )
 
-    deficit_rango: list[float] | None = None
-    superavit_rango: list[float] | None = None
-    superavit_factor: float | None = None
+    ajuste_rango: list[float] | None = None
     recomp_pct_get: float | None = None
     recomp_ganancia_factor: float | None = None
 
     if data.objetivo == "def":
-        deficit_rango = list(constants.DEFICIT_POR_NIVEL[data.nivel])
+        ajuste_rango = list(constants.DEFICIT_PCT_GET)
     elif data.objetivo == "vol":
-        superavit_rango = list(constants.SUPERAVIT_POR_NIVEL[data.nivel])
-        superavit_factor = constants.AJUSTE_AGRESIVIDAD_VOL_SUPERAVIT[agr_val]
+        ajuste_rango = list(constants.SUPERAVIT_PCT_GET[data.nivel])
     else:
         recomp_pct_get = constants.RECOMP_AJUSTE_PCT_GET[enfoque]
         recomp_ganancia_factor = constants.RECOMP_GANANCIA_FACTOR[enfoque]
@@ -158,10 +182,13 @@ def _construir_detalle(
         kcal_por_g_proteina=constants.KCAL_POR_G_PROTEINA,
         kcal_por_g_grasa=constants.KCAL_POR_G_GRASA,
         kcal_por_g_carbo=constants.KCAL_POR_G_CARBO,
-        agresividad_valor=None if data.objetivo == "mant" else agr_val,
-        deficit_rango=deficit_rango,
-        superavit_rango=superavit_rango,
-        superavit_factor=superavit_factor,
+        agresividad_valor=None
+        if data.objetivo == "mant"
+        else constants.AGRESIVIDAD[data.agresividad],
+        ajuste_rango=ajuste_rango,
+        kcal_minimas=round(kcal_minimas(tmb, data.sexo), 1),
+        deficit_limitado=limitado,
+        en_mantenimiento=mantener,
         recomp_pct_get=recomp_pct_get,
         recomp_ajuste_max=constants.RECOMP_AJUSTE_MAX_KCAL if data.objetivo == "mant" else None,
         recomp_ganancia_factor=recomp_ganancia_factor,

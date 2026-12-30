@@ -20,6 +20,10 @@ const signed = (n: number) => (n >= 0 ? `+ ${fmt(n)}` : `− ${fmt(Math.abs(n))}
 export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetivo }: Props) {
   const d = data.detalle;
   const sexoLabel = sexo === "M" ? "hombre" : "mujer";
+  const [pctMin, pctMax] = d.ajuste_rango ?? [0, 0];
+  const pctAjuste = pctMin + (pctMax - pctMin) * (d.agresividad_valor ?? 0);
+  const ajusteNombre = objetivo === "vol" ? "Superávit" : "Déficit";
+  const signoAjuste = objetivo === "vol" ? "+" : "−";
   const ritmo = Math.abs(d.cambio_semanal_kg);
   const alturaM = altura / 100;
   const kcalProt = Math.round(data.macros.proteinas * d.kcal_por_g_proteina);
@@ -127,41 +131,36 @@ export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetiv
           </Block>
 
           <Block n="6" title="Calorías diarias recomendadas">
-            {objetivo === "def" && d.deficit_rango && d.agresividad_valor != null && (
+            {d.en_mantenimiento && (
+              <Formula>
+                Este objetivo no es recomendable en tu caso (mira el aviso): Calorías = GET ={" "}
+                <strong>{data.calorias_recomendadas} kcal/día</strong>
+              </Formula>
+            )}
+            {!d.en_mantenimiento && d.ajuste_rango && d.agresividad_valor != null && (
               <>
                 <p className="text-sm text-ink/80 mb-2">
-                  Déficit interpolado en [{d.deficit_rango[0]}, {d.deficit_rango[1]}] kcal/día según
-                  agresividad <strong>{d.agresividad_valor}</strong>.
+                  {ajusteNombre} de entre el {fmt(d.ajuste_rango[0] * 100)}% y el{" "}
+                  {fmt(d.ajuste_rango[1] * 100)}% del GET, según el ritmo elegido (de 0 a 1):{" "}
+                  <strong>{d.agresividad_valor}</strong>.
                 </p>
                 <Formula>
-                  déficit = lo + (hi − lo) × (agr − 0.25) / 0.75
-                  <br />= {d.deficit_rango[0]} + ({d.deficit_rango[1]} − {d.deficit_rango[0]}) × (
-                  {d.agresividad_valor} − 0.25) / 0.75 ={" "}
-                  <strong>{Math.round(data.ajuste_calorico)} kcal/día</strong>
+                  % = {fmt(d.ajuste_rango[0] * 100)} + (
+                  {fmt((d.ajuste_rango[1] - d.ajuste_rango[0]) * 100)} × {d.agresividad_valor}) ={" "}
+                  {fmt(pctAjuste * 100)}%
                   <br />
-                  Calorías = GET − déficit = {data.get} − {Math.round(data.ajuste_calorico)} ={" "}
-                  <strong>{data.calorias_recomendadas} kcal/día</strong>
+                  Calorías = GET {signoAjuste} {ajusteNombre.toLowerCase()} = {data.get}{" "}
+                  {signoAjuste} {Math.round(data.get * pctAjuste)}
+                  {!d.deficit_limitado && (
+                    <>
+                      {" "}
+                      = <strong>{data.calorias_recomendadas} kcal/día</strong>
+                    </>
+                  )}
                 </Formula>
               </>
             )}
-            {objetivo === "vol" && d.superavit_rango && d.superavit_factor != null && (
-              <>
-                <p className="text-sm text-ink/80 mb-2">
-                  Superávit interpolado en [{d.superavit_rango[0]}, {d.superavit_rango[1]}] kcal/día
-                  con factor de curva <strong>{d.superavit_factor}</strong> según agresividad.
-                </p>
-                <Formula>
-                  superávit = lo + (hi − lo) × factor
-                  <br />= {d.superavit_rango[0]} + ({d.superavit_rango[1]} − {d.superavit_rango[0]})
-                  × {d.superavit_factor} ={" "}
-                  <strong>{Math.round(data.ajuste_calorico)} kcal/día</strong>
-                  <br />
-                  Calorías = GET + superávit = {data.get} + {Math.round(data.ajuste_calorico)} ={" "}
-                  <strong>{data.calorias_recomendadas} kcal/día</strong>
-                </Formula>
-              </>
-            )}
-            {objetivo === "mant" && d.recomp_pct_get != null && (
+            {objetivo === "mant" && !d.en_mantenimiento && d.recomp_pct_get != null && (
               <>
                 <p className="text-sm text-ink/80 mb-2">
                   Sesgo según enfoque (músculo +5% · equilibrio 0% · grasa −10%), acotado a ±
@@ -188,6 +187,12 @@ export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetiv
                   )}
                 </Formula>
               </>
+            )}
+            {!d.en_mantenimiento && d.deficit_limitado && (
+              <Formula>
+                Mínimo seguro = la mayor entre tu TMB y {sexo === "M" ? 1500 : 1200} kcal ={" "}
+                {d.kcal_minimas} → <strong>{data.calorias_recomendadas} kcal/día</strong>
+              </Formula>
             )}
           </Block>
 
@@ -219,7 +224,8 @@ export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetiv
                   <>
                     <p className="text-sm text-ink/80 mb-2">
                       Se define hasta el {d.grasa_meta}% de grasa ({sexoLabel}), en etapas de como
-                      mucho un {d.perdida_max_etapa * 100}% del peso y {d.semanas_max_def} semanas.
+                      mucho un {d.perdida_max_etapa * 100}% del peso y {d.semanas_max_def} semanas,
+                      y sin bajar de un IMC de 18.5.
                     </p>
                     <Formula>
                       kg hasta la meta = peso − masa magra / (1 − {d.grasa_meta}/100)

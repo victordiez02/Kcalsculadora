@@ -14,14 +14,13 @@ def ganancia_muscular_semanal(
     sexo: Sexo,
     edad: int,
 ) -> float:
-    agr_val = constants.AGRESIVIDAD[agresividad]
     if objetivo == "vol":
         base = constants.GANANCIA_MENSUAL_VOL[nivel]
-        aj_agr = constants.AJUSTE_GANANCIA_VOL_AGRESIVIDAD[agr_val]
+        aj_agr = constants.AJUSTE_GANANCIA_VOL_AGRESIVIDAD[agresividad]
         aj_act = constants.ajuste_actividad_vol(actividad)
     elif objetivo == "def":
         base = constants.GANANCIA_MENSUAL_DEF[nivel]
-        aj_agr = constants.AJUSTE_GANANCIA_DEF_AGRESIVIDAD[agr_val]
+        aj_agr = constants.AJUSTE_GANANCIA_DEF_AGRESIVIDAD[agresividad]
         aj_act = constants.ajuste_actividad_def(actividad)
     else:
         # Recomposición: usa la curva de definición (crecimiento en balance

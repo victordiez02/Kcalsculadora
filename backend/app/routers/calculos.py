@@ -5,7 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter
 
 from ..core.avisos import avisos as fn_avisos
-from ..core.calorias import calorias_recomendadas, tipo_ajuste
+from ..core.calorias import calorias_recomendadas, limitar_deficit, tipo_ajuste
 from ..core.ganancia import duracion_minima, ganancia_muscular_semanal
 from ..core.get import calcular_get
 from ..core.grasa import estimar_grasa, masa_magra
@@ -65,6 +65,8 @@ def calorias(data: CaloriasInput) -> CaloriasOutput:
     kcal = calorias_recomendadas(
         data.objetivo, data.nivel, data.agresividad, data.get, enfoque_recomp=data.enfoque_recomp
     )
+    if data.tmb is not None and data.sexo is not None:
+        kcal = limitar_deficit(kcal, data.get, data.tmb, data.sexo)
     return CaloriasOutput(
         calorias_recomendadas=round(kcal, 0),
         ajuste_calorico=round(abs(kcal - data.get), 0),

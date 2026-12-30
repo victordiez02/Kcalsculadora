@@ -91,3 +91,45 @@ def test_el_aviso_de_proteina_coincide_con_los_macros():
     plan = construir_plan(crear_entrada(objetivo="mant", sexo="F"))
 
     assert f"{plan.detalle.proteina_g_kg} g/kg" in mensajes(plan)
+
+
+@pytest.mark.parametrize(
+    ("cambios", "texto"),
+    [
+        ({"objetivo": "def", "grasa": 11}, "% de grasa ya es bajo"),
+        ({"objetivo": "def", "grasa": 25, "edad": 16}, "menores de 18"),
+        ({"objetivo": "def", "grasa": 25, "peso": 50}, "bajo peso"),
+        ({"objetivo": "mant", "enfoque_recomp": "grasa", "grasa": 25, "edad": 16}, "menores de 18"),
+        ({"objetivo": "vol", "grasa": 25}, "alto para un volumen"),
+    ],
+)
+def test_si_el_objetivo_no_conviene_se_mantienen_las_calorias(cambios, texto):
+    plan = construir_plan(crear_entrada(**cambios))
+
+    assert plan.calorias_recomendadas == round(plan.get)
+    assert plan.tipo_ajuste == "mantener"
+    [aviso] = plan.avisos
+    assert aviso.nivel == "danger"
+    assert texto in aviso.mensaje
+
+
+def test_el_deficit_se_recorta_en_el_minimo_seguro():
+    persona = {"peso": 50, "altura": 155, "edad": 45, "sexo": "F", "actividad": 1.2}
+    plan = construir_plan(crear_entrada(**persona, objetivo="def", agresividad="muy_alta"))
+
+    assert plan.calorias_recomendadas == 1200
+    assert plan.detalle.deficit_limitado
+    assert "mínimo seguro de 1200 kcal" in mensajes(plan)
+
+
+def test_la_definicion_no_termina_en_bajo_peso():
+    plan = construir_plan(crear_entrada(peso=55, sexo="F", grasa=35, objetivo="def"))
+
+    assert plan.peso_objetivo == pytest.approx(18.5 * 1.7**2, abs=0.01)
+
+
+def test_volumen_con_grasa_algo_alta_avisa_pero_se_permite():
+    plan = construir_plan(crear_entrada(sexo="F", grasa=24, objetivo="vol"))
+
+    assert plan.tipo_ajuste == "aumentar"
+    assert [a.nivel for a in plan.avisos] == ["warning"]

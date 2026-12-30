@@ -82,9 +82,10 @@ export interface Detalle {
   kcal_por_g_grasa: number;
   kcal_por_g_carbo: number;
   agresividad_valor: number | null;
-  deficit_rango: [number, number] | null;
-  superavit_rango: [number, number] | null;
-  superavit_factor: number | null;
+  ajuste_rango: [number, number] | null;
+  kcal_minimas: number;
+  deficit_limitado: boolean;
+  en_mantenimiento: boolean;
   recomp_pct_get: number | null;
   recomp_ajuste_max: number | null;
   recomp_ganancia_factor: number | null;

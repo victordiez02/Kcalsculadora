@@ -46,36 +46,30 @@ ACTIVIDAD_HELMS: Final = {
     "muy_activa": 1.95,
 }
 
-# --- Agresividad (id -> valor numérico) ---
+# --- Agresividad: posición dentro del rango de déficit o superávit (0 a 1) ---
 AGRESIVIDAD: Final = {
-    "muy_baja": 0.25,
-    "baja": 0.4,
-    "moderada": 0.6,
-    "alta": 0.8,
+    "muy_baja": 0.0,
+    "baja": 0.25,
+    "moderada": 0.5,
+    "alta": 0.75,
     "muy_alta": 1.0,
 }
 
-# --- Déficit / superávit calórico por nivel (min, max) ---
-DEFICIT_POR_NIVEL: Final = {
-    "principiante": (250, 500),
-    "intermedio": (200, 400),
-    "avanzado": (100, 300),
+# --- Déficit / superávit como fracción del GET (min, max) ---
+# Déficit: equivale a perder hasta un ~1 % del peso por semana (Helms et al. 2014).
+DEFICIT_PCT_GET: Final = (0.10, 0.25)
+# Superávit: 10-20 % y más prudente cuanto más avanzado (Iraki et al. 2019).
+SUPERAVIT_PCT_GET: Final = {
+    "principiante": (0.10, 0.20),
+    "intermedio": (0.05, 0.15),
+    "avanzado": (0.05, 0.10),
 }
 
-SUPERAVIT_POR_NIVEL: Final = {
-    "principiante": (250, 500),
-    "intermedio": (200, 400),
-    "avanzado": (100, 300),
-}
-
-# Curva de agresividad usada en volumen para el superávit
-AJUSTE_AGRESIVIDAD_VOL_SUPERAVIT: Final = {
-    0.25: 0.0,
-    0.4: 0.25,
-    0.6: 0.5,
-    0.8: 0.75,
-    1.0: 1.0,
-}
+# --- Límites de seguridad del déficit ---
+# Nunca se baja de la TMB ni de este mínimo (AHA/ACC/TOS 2013).
+KCAL_MINIMAS: Final = {"M": 1500, "F": 1200}
+EDAD_MIN_DEFICIT: Final = 18
+IMC_MIN_DEFICIT: Final = 18.5
 
 # --- Macronutrientes (g/kg) ---
 # - Volumen: 1.6-2.2 g/kg de proteína (Iraki et al. 2019).
@@ -135,19 +129,19 @@ GANANCIA_MENSUAL_DEF: Final = {
 
 # Ajuste por agresividad sobre la ganancia muscular
 AJUSTE_GANANCIA_VOL_AGRESIVIDAD: Final = {
-    0.25: 0.8,
-    0.4: 0.9,
-    0.6: 1.0,
-    0.8: 1.1,
-    1.0: 1.2,
+    "muy_baja": 0.8,
+    "baja": 0.9,
+    "moderada": 1.0,
+    "alta": 1.1,
+    "muy_alta": 1.2,
 }
 
 AJUSTE_GANANCIA_DEF_AGRESIVIDAD: Final = {
-    0.25: 1.0,
-    0.4: 0.9,
-    0.6: 0.8,
-    0.8: 0.6,
-    1.0: 0.4,
+    "muy_baja": 1.0,
+    "baja": 0.9,
+    "moderada": 0.8,
+    "alta": 0.6,
+    "muy_alta": 0.4,
 }
 
 
@@ -190,7 +184,8 @@ EXTENSION_VOL_GRASA_BAJA_SEMANAS: Final = 2
 # --- Umbrales de % grasa por sexo ---
 # Meta de una definición: rango atlético (ACE: 6-13 % hombres, 14-20 % mujeres)
 GRASA_META_DEF: Final = {"M": 12, "F": 20}
-GRASA_VOL_LIMITE_ADVERTENCIA: Final = {"M": 16, "F": 25}
+# Por encima no se recomienda superávit
+GRASA_MAX_VOL: Final = {"M": 19, "F": 25}
 GRASA_BAJA_VOL: Final = {"M": 12, "F": 20}
 GRASA_RECOMENDAR_DEF: Final = {"M": 16.5, "F": 23.5}
 GRASA_RECOMENDAR_VOL: Final = {"M": 12, "F": 20}
