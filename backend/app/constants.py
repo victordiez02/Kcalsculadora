@@ -66,7 +66,7 @@ SUPERAVIT_PCT_GET: Final = {
 }
 
 # --- Límites de seguridad del déficit ---
-# Nunca se baja de la TMB ni de este mínimo (AHA/ACC/TOS 2013).
+# Nunca se baja de este mínimo de kcal (AHA/ACC/TOS 2013).
 KCAL_MINIMAS: Final = {"M": 1500, "F": 1200}
 EDAD_MIN_DEFICIT: Final = 18
 IMC_MIN_DEFICIT: Final = 18.5

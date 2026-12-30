@@ -83,7 +83,7 @@ describe("Explicacion", () => {
 
     const { container } = renderExplicacion(data, "def");
 
-    expect(container).toHaveTextContent("Mínimo seguro");
+    expect(container).toHaveTextContent("No se baja del mínimo seguro");
     expect(container).toHaveTextContent("2200 kcal/día");
   });
 

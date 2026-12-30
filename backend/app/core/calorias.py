@@ -30,14 +30,10 @@ def calorias_recomendadas(
     return get_kcal * (1 + (lo + (hi - lo) * ritmo))
 
 
-def kcal_minimas(tmb: float, sexo: Sexo) -> float:
-    return max(tmb, constants.KCAL_MINIMAS[sexo])
-
-
-def limitar_deficit(calorias: float, get_kcal: float, tmb: float, sexo: Sexo) -> float:
+def limitar_deficit(calorias: float, get_kcal: float, sexo: Sexo) -> float:
     """Recorta el déficit para no bajar del mínimo seguro. Si el propio GET ya
     está por debajo de ese mínimo, no deja déficit."""
-    return max(calorias, min(get_kcal, kcal_minimas(tmb, sexo)))
+    return max(calorias, min(get_kcal, constants.KCAL_MINIMAS[sexo]))
 
 
 def tipo_ajuste(calorias: float, get_kcal: float) -> TipoAjuste:

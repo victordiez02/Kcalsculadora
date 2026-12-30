@@ -190,8 +190,8 @@ export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetiv
             )}
             {!d.en_mantenimiento && d.deficit_limitado && (
               <Formula>
-                Mínimo seguro = la mayor entre tu TMB y {sexo === "M" ? 1500 : 1200} kcal ={" "}
-                {d.kcal_minimas} → <strong>{data.calorias_recomendadas} kcal/día</strong>
+                No se baja del mínimo seguro ({sexoLabel}): {d.kcal_minimas} kcal →{" "}
+                <strong>{data.calorias_recomendadas} kcal/día</strong>
               </Formula>
             )}
           </Block>

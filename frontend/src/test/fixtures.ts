@@ -58,7 +58,7 @@ export function crearResultado(cambios: Partial<CalculoOutput> = {}): CalculoOut
       kcal_por_g_carbo: 4,
       agresividad_valor: 0.5,
       ajuste_rango: [0.1, 0.25],
-      kcal_minimas: 1642.5,
+      kcal_minimas: 1500,
       deficit_limitado: false,
       en_mantenimiento: false,
       recomp_pct_get: null,

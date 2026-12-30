@@ -225,8 +225,7 @@ class CaloriasInput(BaseModel):
     agresividad: Agresividad = "moderada"
     get: float = Field(..., gt=0)
     enfoque_recomp: EnfoqueRecomp | None = None
-    tmb: float | None = Field(None, gt=0, description="Con `sexo`, aplica el mínimo de calorías.")
-    sexo: Sexo | None = None
+    sexo: Sexo | None = Field(None, description="Si se indica, aplica el mínimo de calorías.")
 
 
 class CaloriasOutput(BaseModel):

@@ -65,8 +65,8 @@ def calorias(data: CaloriasInput) -> CaloriasOutput:
     kcal = calorias_recomendadas(
         data.objetivo, data.nivel, data.agresividad, data.get, enfoque_recomp=data.enfoque_recomp
     )
-    if data.tmb is not None and data.sexo is not None:
-        kcal = limitar_deficit(kcal, data.get, data.tmb, data.sexo)
+    if data.sexo is not None:
+        kcal = limitar_deficit(kcal, data.get, data.sexo)
     return CaloriasOutput(
         calorias_recomendadas=round(kcal, 0),
         ajuste_calorico=round(abs(kcal - data.get), 0),

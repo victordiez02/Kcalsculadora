@@ -5,7 +5,7 @@ from __future__ import annotations
 from .. import constants
 from ..schemas import Agresividad, Aviso, CalculoInput, CalculoOutput, Detalle, Nivel, Objetivo
 from .avisos import avisos, motivo_mantener
-from .calorias import calorias_recomendadas, kcal_minimas, limitar_deficit, tipo_ajuste
+from .calorias import calorias_recomendadas, limitar_deficit, tipo_ajuste
 from .ganancia import duracion_minima, ganancia_muscular_semanal
 from .get import calcular_get
 from .grasa import estimar_grasa, grasa_deurenberg, masa_magra
@@ -63,7 +63,7 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
     kcal_pedidas = calorias_recomendadas(
         data.objetivo, data.nivel, data.agresividad, get_kcal, enfoque_recomp=data.enfoque_recomp
     )
-    calorias = limitar_deficit(kcal_pedidas, get_kcal, tmb, data.sexo)
+    calorias = limitar_deficit(kcal_pedidas, get_kcal, data.sexo)
     limitado = calorias > kcal_pedidas
     mantener = motivo_mantener(data.objetivo, data.sexo, grasa, data.edad, imc, enfoque)
     if mantener:
@@ -89,7 +89,7 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
                 nivel="warning",
                 mensaje=(
                     "Hemos recortado el déficit para no bajar de un mínimo seguro de "
-                    f"{kcal_minimas(tmb, data.sexo):.0f} kcal. Si quieres ir más rápido, "
+                    f"{constants.KCAL_MINIMAS[data.sexo]} kcal. Si quieres ir más rápido, "
                     "aumenta tu actividad en lugar de comer menos."
                 ),
             )
@@ -130,7 +130,7 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
         ),
         factor_actividad=data.actividad,
         detalle=_construir_detalle(
-            data, grasa, ganancia_sem, enfoque, proyeccion, tmb, limitado, bool(mantener)
+            data, grasa, ganancia_sem, enfoque, proyeccion, limitado, bool(mantener)
         ),
     )
 
@@ -141,7 +141,6 @@ def _construir_detalle(
     ganancia_sem: float,
     enfoque: str,
     proyeccion: Proyeccion | None,
-    tmb: float,
     limitado: bool,
     mantener: bool,
 ) -> Detalle:
@@ -186,7 +185,7 @@ def _construir_detalle(
         if data.objetivo == "mant"
         else constants.AGRESIVIDAD[data.agresividad],
         ajuste_rango=ajuste_rango,
-        kcal_minimas=round(kcal_minimas(tmb, data.sexo), 1),
+        kcal_minimas=constants.KCAL_MINIMAS[data.sexo],
         deficit_limitado=limitado,
         en_mantenimiento=mantener,
         recomp_pct_get=recomp_pct_get,

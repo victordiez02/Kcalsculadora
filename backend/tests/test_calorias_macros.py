@@ -29,17 +29,17 @@ def test_deficit_y_superavit(objetivo, nivel, agresividad, diferencia):
 
 
 @pytest.mark.parametrize(
-    ("calorias", "get_kcal", "tmb", "sexo", "esperado"),
+    ("calorias", "get_kcal", "sexo", "esperado"),
     [
-        (2000, 2500, 1600, "M", 2000),
-        (1500, 2000, 1600, "M", 1600),  # no baja de la TMB
-        (1000, 1300, 1000, "F", 1200),  # ni del mínimo por sexo
-        (900, 1100, 950, "F", 1100),  # sin margen no hay déficit
-        (2800, 2500, 1600, "M", 2800),  # no toca el superávit
+        (2000, 2500, "M", 2000),
+        (1400, 1800, "M", 1500),  # no baja del mínimo
+        (1000, 1300, "F", 1200),
+        (900, 1100, "F", 1100),  # sin margen no hay déficit
+        (2800, 2500, "M", 2800),  # no toca el superávit
     ],
 )
-def test_minimo_de_calorias(calorias, get_kcal, tmb, sexo, esperado):
-    assert limitar_deficit(calorias, get_kcal, tmb, sexo) == esperado
+def test_minimo_de_calorias(calorias, get_kcal, sexo, esperado):
+    assert limitar_deficit(calorias, get_kcal, sexo) == esperado
 
 
 @pytest.mark.parametrize(
