@@ -166,7 +166,7 @@ def main() -> None:
     if "--sobrantes" in sys.argv:
         print("\n".join(paquetes_sobrantes()))
         return
-    if sys.version_info < (3, 10):
+    if sys.version_info < (3, 10):  # noqa: UP036
         sys.exit("Se necesita Python 3.10 o superior.")
     try:
         backend()

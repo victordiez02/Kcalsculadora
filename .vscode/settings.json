@@ -1,0 +1,4 @@
+{
+  // index.css usa las directivas @tailwind y @apply de Tailwind.
+  "css.lint.unknownAtRules": "ignore"
+}
