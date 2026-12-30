@@ -59,6 +59,44 @@ describe("Explicacion", () => {
     expect(container).toHaveTextContent("se fija la duración mínima");
   });
 
+  it("muestra el déficit de una recomposición enfocada a grasa", () => {
+    const data = crearResultado({
+      calorias_recomendadas: 2296,
+      ajuste_calorico: 250,
+      detalle: {
+        ...base.detalle,
+        deficit_rango: null,
+        recomp_pct_get: -0.1,
+        recomp_ajuste_max: 250,
+      },
+    });
+
+    const { container } = renderExplicacion(data, "mant");
+
+    expect(container).toHaveTextContent("250 kcal/día (tope)");
+    expect(container).toHaveTextContent("2545.9 − 250 = 2296 kcal/día");
+  });
+
+  it("los números del peso objetivo cuadran con el resultado", () => {
+    const { container } = renderExplicacion(base, "def");
+
+    // 53.2 / 0.9 = 59.11
+    expect(container).toHaveTextContent("= 53.20 / 0.900 = 59.11 kg");
+  });
+
+  it("no muestra una fórmula que no se ha aplicado si el peso no cambia", () => {
+    const data = crearResultado({
+      peso_objetivo: 70,
+      semanas_necesarias: 0,
+      detalle: { ...base.detalle, peso_objetivo_sin_cambio: true },
+    });
+
+    const { container } = renderExplicacion(data, "def");
+
+    expect(container).toHaveTextContent("se mantiene tu peso actual, 70 kg");
+    expect(container).not.toHaveTextContent("Duración estimada");
+  });
+
   it("no muestra la fórmula de grasa si la ha introducido el usuario", () => {
     const { container } = renderExplicacion(base, "def");
 

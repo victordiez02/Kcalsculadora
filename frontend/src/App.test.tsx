@@ -92,6 +92,35 @@ describe("App", () => {
     expect(await screen.findByRole("slider", { name: "Ritmo del cambio" })).toBeInTheDocument();
   });
 
+  it.each([
+    ["Peso", "", "El peso debe estar entre 30 y 200 kg."],
+    ["Altura", "1.75", "La altura debe estar entre 100 y 250 cm."],
+    ["Edad", "25.5", "La edad debe ser un número entero."],
+  ])("no envía el formulario si %s vale «%s»", async (campo, valor, mensaje) => {
+    const { usuario, pulsarCalcular } = montar();
+    const entrada = screen.getByRole("spinbutton", { name: campo });
+
+    await usuario.clear(entrada);
+    if (valor) await usuario.type(entrada, valor);
+    await pulsarCalcular();
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(mensaje);
+    expect(calcular).not.toHaveBeenCalled();
+  });
+
+  it("no estima la grasa a escondidas si se deja vacía", async () => {
+    window.localStorage.setItem(
+      "kcals:form:v2",
+      JSON.stringify({ conoceGrasa: true, grasa: null }),
+    );
+    const { pulsarCalcular } = montar();
+
+    await pulsarCalcular();
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("La grasa corporal debe estar");
+    expect(calcular).not.toHaveBeenCalled();
+  });
+
   it("muestra el error si el cálculo falla", async () => {
     calcular.mockRejectedValue(new Error("peso: fuera de rango"));
     const { pulsarCalcular } = montar();

@@ -8,6 +8,7 @@ interface Props {
 
 export function ResumenPlan({ data, pesoActual }: Props) {
   const { ajuste_recomendado: ar } = data;
+  const sinCambio = data.detalle.peso_objetivo_sin_cambio;
   return (
     <Card className="p-6 relative">
       <span className="absolute -top-3 left-5 bg-sand px-3 font-mono text-[10px] uppercase tracking-[0.25em] text-ink/60">
@@ -22,11 +23,13 @@ export function ResumenPlan({ data, pesoActual }: Props) {
         />
         <Stat
           label="Duración estimada"
-          value={data.semanas_necesarias != null ? `${data.semanas_necesarias} sem` : "—"}
+          value={
+            data.semanas_necesarias != null && !sinCambio ? `${data.semanas_necesarias} sem` : "—"
+          }
           hint={
-            data.semanas_minimas > 0
-              ? `mínimo recomendado: ${data.semanas_minimas} sem`
-              : "sin plazo"
+            sinCambio
+              ? "sin cambio de peso previsto"
+              : `mínimo recomendado: ${data.semanas_minimas} sem`
           }
         />
         <Stat
@@ -54,7 +57,7 @@ export function ResumenPlan({ data, pesoActual }: Props) {
           <strong>{Math.abs(pesoActual - data.peso_objetivo).toFixed(1)} kg</strong> en{" "}
           <strong>{data.semanas_necesarias} semanas</strong> (
           {Math.round((Math.abs(pesoActual - data.peso_objetivo) * 1000) / data.semanas_necesarias)}{" "}
-          g/semana), sin sobrepasar el <strong>{data.grasa_objetivo}% de grasa corporal</strong>.
+          g/semana), con el <strong>{data.grasa_objetivo}% de grasa corporal</strong> como meta.
         </p>
       )}
 

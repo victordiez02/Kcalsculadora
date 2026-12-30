@@ -38,6 +38,20 @@ describe("ResumenPlan", () => {
     expect(screen.queryByText(/g\/semana/)).not.toBeInTheDocument();
   });
 
+  it("no muestra una duración si no hay cambio de peso previsto", () => {
+    const base = crearResultado();
+    const data = crearResultado({
+      peso_objetivo: 70,
+      semanas_necesarias: 0,
+      detalle: { ...base.detalle, peso_objetivo_sin_cambio: true },
+    });
+
+    renderUi(<ResumenPlan data={data} pesoActual={70} />);
+
+    expect(screen.getByText("sin cambio de peso previsto")).toBeInTheDocument();
+    expect(screen.queryByText("0 sem")).not.toBeInTheDocument();
+  });
+
   it("muestra el ajuste recomendado", () => {
     const data = crearResultado({
       ajuste_recomendado: {

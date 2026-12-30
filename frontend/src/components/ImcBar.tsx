@@ -77,14 +77,18 @@ export function ImcBar({ imc, imcObjetivo }: Props) {
         </Tooltip>
       </div>
 
-      <div className="mt-2 flex justify-between font-mono text-[10px] text-ink/50">
-        <span>0</span>
-        <span>18.5</span>
-        <span>25</span>
-        <span>30</span>
-        <span>35</span>
-        <span>40</span>
-        <span>45+</span>
+      <div className="relative mt-2 h-4 font-mono text-[10px] text-ink/50">
+        <span className="absolute left-0">0</span>
+        {IMC_BANDAS.slice(0, -1).map((b) => (
+          <span
+            key={b.tope}
+            className="absolute -translate-x-1/2"
+            style={{ left: `${(b.tope / SCALE_MAX) * 100}%` }}
+          >
+            {b.tope}
+          </span>
+        ))}
+        <span className="absolute right-0">{SCALE_MAX}+</span>
       </div>
 
       {showObjetivo && (

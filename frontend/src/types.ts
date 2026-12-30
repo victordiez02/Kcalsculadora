@@ -73,6 +73,7 @@ export interface Detalle {
   grasa_sexo_val: number;
   grasa_edad_efectiva: number;
   grasa_ajuste_nivel: number;
+  grasa_sin_acotar: number;
   proteina_g_kg: number;
   grasa_g_kg: number;
   kcal_por_g_proteina: number;
@@ -92,6 +93,8 @@ export interface Detalle {
   ganancia_factor_sexo: number;
   ganancia_factor_edad: number;
   ganancia_semanal_kg: number;
+  ganancia_proyectada_kg: number;
+  peso_objetivo_sin_cambio: boolean;
   kcal_por_kg_grasa: number;
   suavizado_semanas: number;
   ajuste_duracion: number | null;

@@ -114,6 +114,25 @@ function saveJSON(key: string, value: unknown) {
   }
 }
 
+/** Devuelve el primer problema del formulario, o null si se puede enviar. */
+function validar(form: Form): string | null {
+  const campos = [
+    { nombre: "El peso", valor: form.peso, limites: LIMITES.peso, unidad: "kg" },
+    { nombre: "La altura", valor: form.altura, limites: LIMITES.altura, unidad: "cm" },
+    { nombre: "La edad", valor: form.edad, limites: LIMITES.edad, unidad: "años" },
+    ...(form.conoceGrasa
+      ? [{ nombre: "La grasa corporal", valor: form.grasa, limites: LIMITES.grasa, unidad: "%" }]
+      : []),
+  ];
+  for (const { nombre, valor, limites, unidad } of campos) {
+    // Un campo vacío es NaN, o null si se ha recuperado de localStorage.
+    if (!Number.isFinite(valor) || valor < limites.min || valor > limites.max) {
+      return `${nombre} debe estar entre ${limites.min} y ${limites.max} ${unidad}.`;
+    }
+  }
+  return Number.isInteger(form.edad) ? null : "La edad debe ser un número entero.";
+}
+
 export default function App() {
   const [form, setForm] = useState<Form>(() => ({
     ...DEFAULTS,
@@ -151,6 +170,11 @@ export default function App() {
   }
 
   const onCalcular = useCallback(async () => {
+    const problema = validar(form);
+    if (problema) {
+      setError(problema);
+      return;
+    }
     setError(null);
     setCargando(true);
     try {
@@ -253,7 +277,7 @@ export default function App() {
               <Segmented
                 value={form.sexo}
                 onChange={(v) => set("sexo", v)}
-                items={SEXOS.map((s) => ({ id: s.id, label: s.label }))}
+                items={SEXOS.map((s) => ({ id: s.id, label: s.label, title: s.label }))}
                 renderItem={(it) =>
                   it.id === "M" ? (
                     <Mars size={18} strokeWidth={2} />
@@ -301,7 +325,7 @@ export default function App() {
           </div>
 
           <div className="mb-4">
-            <LabelWithHelp tooltip="Determina qué tabla de factor de actividad se aplica y los g/kg de proteína por defecto.">
+            <LabelWithHelp tooltip="Determina la tabla de actividad, el déficit o superávit, la ganancia muscular esperable y la corrección del % de grasa estimado.">
               Nivel de entrenamiento
             </LabelWithHelp>
             <Segmented
@@ -429,6 +453,7 @@ export default function App() {
                   variant="ghost"
                   size="sm"
                   onClick={reiniciar}
+                  disabled={cargando}
                   type="button"
                   aria-label="Reiniciar"
                 >
@@ -496,7 +521,7 @@ export default function App() {
                     value={`${resultado.masa_magra}`}
                     unit="kg"
                     hint={`${(100 - (resultado.masa_magra / baseInputs.peso) * 100).toFixed(1)}% grasa actual`}
-                    tooltip="Peso total menos la grasa corporal. Es la masa sobre la que se calculan los macros."
+                    tooltip="Peso total menos la grasa corporal. A partir de ella se calcula el peso objetivo."
                   />
                   <StatBox
                     label="% Grasa"
@@ -509,7 +534,7 @@ export default function App() {
                     }
                     tooltip={
                       resultado.grasa_es_estimada
-                        ? "Estimada por la fórmula de Deurenberg (IMC + edad + sexo). Es orientativa: una medición real (DEXA, BIA fiable) mejora la precisión de macros y peso objetivo."
+                        ? "Estimada por la fórmula de Deurenberg (IMC + edad + sexo). Es orientativa: una medición real (DEXA, BIA fiable) mejora la precisión del peso objetivo y la duración."
                         : "% de grasa que has introducido."
                     }
                     badge={resultado.grasa_es_estimada ? "estimada" : undefined}
@@ -519,7 +544,7 @@ export default function App() {
                     value={`${resultado.peso_objetivo}`}
                     unit="kg"
                     hint={`meta: ${resultado.grasa_objetivo}% grasa`}
-                    tooltip="Peso al que llegarías manteniendo tu masa magra y alcanzando el % de grasa objetivo."
+                    tooltip="Peso al que llegarías con tu masa magra, más el músculo que se espera ganar, en el % de grasa objetivo."
                   />
                   <StatBox
                     label="IMC"

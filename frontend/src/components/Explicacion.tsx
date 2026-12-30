@@ -72,10 +72,9 @@ export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetiv
               <>
                 <p className="text-sm text-ink/80 mb-2">
                   Estimación de Deurenberg con corrección por nivel de entrenamiento. El término de
-                  sexo vale <strong>1 para hombre y 0 para mujer</strong>; la edad se acota a{" "}
-                  {d.grasa_edad_efectiva === edad
-                    ? `${edad}`
-                    : `${d.grasa_edad_efectiva} (acotada)`}
+                  sexo vale <strong>1 para hombre y 0 para mujer</strong>
+                  {d.grasa_edad_efectiva !== edad &&
+                    `; la edad deja de sumar a partir de los ${d.grasa_edad_efectiva} años`}
                   .
                 </p>
                 <Formula>
@@ -84,7 +83,11 @@ export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetiv
                   <br />= {d.grasa_coef_imc}·{data.imc} + {d.grasa_coef_edad}·
                   {d.grasa_edad_efectiva} − {d.grasa_coef_sexo}·{d.grasa_sexo_val} − {d.grasa_const}{" "}
                   − {d.grasa_ajuste_nivel}
-                  <br />= <strong>{data.grasa_estimada}%</strong>
+                  <br />={" "}
+                  {d.grasa_sin_acotar !== data.grasa_estimada && (
+                    <>{d.grasa_sin_acotar}%, fuera del rango realista → se acota a </>
+                  )}
+                  <strong>{data.grasa_estimada}%</strong>
                 </Formula>
               </>
             ) : (
@@ -104,8 +107,7 @@ export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetiv
 
           <Block n="4" title="TMB (Mifflin-St Jeor)">
             <p className="text-sm text-ink/80 mb-2">
-              El término final depende del sexo:{" "}
-              <strong>+{d.tmb_coef_peso === 10 ? "5 si hombre · −161 si mujer" : ""}</strong>. Para
+              El término final depende del sexo: <strong>+5 si hombre · −161 si mujer</strong>. Para
               ti se aplica <strong>{signed(d.tmb_offset)}</strong>.
             </p>
             <Formula>
@@ -166,8 +168,10 @@ export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetiv
                   {d.recomp_ajuste_max} kcal/día.
                 </p>
                 <Formula>
-                  ajuste = GET × %_enfoque = {data.get} × {d.recomp_pct_get} ={" "}
+                  ajuste = GET × %_enfoque = {data.get} × {Math.abs(d.recomp_pct_get)} ={" "}
                   <strong>{Math.round(data.ajuste_calorico)} kcal/día</strong>
+                  {data.get * Math.abs(d.recomp_pct_get) > (d.recomp_ajuste_max ?? Infinity) &&
+                    " (tope)"}
                   <br />
                   {data.tipo_ajuste === "mantener" ? (
                     <>
@@ -189,7 +193,7 @@ export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetiv
 
           <Block n="7" title="Ganancia muscular semanal">
             <Formula>
-              g/sem = (base/4) × aj_agresividad × aj_actividad × f_sexo × f_edad
+              kg/sem = (base/4) × aj_agresividad × aj_actividad × f_sexo × f_edad
               <br />= ({d.ganancia_base_mensual} kg/mes ÷ 4) × {d.ganancia_aj_agresividad} ×{" "}
               {d.ganancia_aj_actividad} × {d.ganancia_factor_sexo} (
               {sexo === "M" ? "hombre" : "mujer"}) × {d.ganancia_factor_edad.toFixed(2)} ({edad}{" "}
@@ -202,18 +206,27 @@ export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetiv
 
           <Block n="8" title="Peso objetivo">
             <p className="text-sm text-ink/80 mb-2">
-              Se proyecta la masa magra esperada al final del periodo sobre el % de grasa objetivo
-              para tu sexo ({sexo === "M" ? "hombre" : "mujer"}: {grasaMeta}%).
+              Se proyecta la masa magra esperada tras la duración mínima recomendada (
+              {data.semanas_minimas} semanas) sobre el % de grasa objetivo para tu sexo (
+              {sexo === "M" ? "hombre" : "mujer"}: {grasaMeta}%).
             </p>
-            <Formula>
-              peso objetivo = (masa magra + ganancia muscular) / (1 − grasa objetivo / 100)
-              <br />= ({data.masa_magra} + {data.ganancia_muscular_kg}) / (1 − {grasaMeta}/100)
-              <br />= {(data.masa_magra + data.ganancia_muscular_kg).toFixed(2)} /{" "}
-              {(1 - grasaMeta / 100).toFixed(3)} = <strong>{data.peso_objetivo} kg</strong>
-            </Formula>
+            {d.peso_objetivo_sin_cambio ? (
+              <Formula>
+                Tu % de grasa ({data.grasa_estimada}%) ya está en la meta o fuera del rango adecuado
+                para este objetivo: se mantiene tu peso actual,{" "}
+                <strong>{data.peso_objetivo} kg</strong>.
+              </Formula>
+            ) : (
+              <Formula>
+                peso objetivo = (masa magra + ganancia muscular) / (1 − grasa objetivo / 100)
+                <br />= ({data.masa_magra} + {d.ganancia_proyectada_kg}) / (1 − {grasaMeta}/100)
+                <br />= {(data.masa_magra + d.ganancia_proyectada_kg).toFixed(2)} /{" "}
+                {(1 - grasaMeta / 100).toFixed(3)} = <strong>{data.peso_objetivo} kg</strong>
+              </Formula>
+            )}
           </Block>
 
-          {data.semanas_necesarias != null && (
+          {data.semanas_necesarias != null && !d.peso_objetivo_sin_cambio && (
             <Block n="9" title="Duración estimada">
               {objetivo === "mant" ? (
                 <Formula>
@@ -249,7 +262,7 @@ export function Explicacion({ data, peso, altura, edad, sexo, actividad, objetiv
               <Formula>
                 {data.ganancia_muscular_kg > 0 && (
                   <>
-                    Ganancia muscular ≈ g/sem × semanas (ponderado) ={" "}
+                    Ganancia muscular ≈ kg/sem × semanas (ponderado) ={" "}
                     <strong>{data.ganancia_muscular_kg} kg</strong>
                     <br />
                   </>
