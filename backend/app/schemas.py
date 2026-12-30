@@ -13,12 +13,23 @@ Nivel = Literal["principiante", "intermedio", "avanzado"]
 Objetivo = Literal["mant", "def", "vol"]
 Agresividad = Literal["muy_baja", "baja", "moderada", "alta", "muy_alta"]
 EnfoqueRecomp = Literal["musculo", "equilibrio", "grasa"]
+TipoAjuste = Literal["reducir", "aumentar", "mantener"]
 
 
-def _check_rango(campo: str, valor: float, unidad: str) -> float:
+_NOMBRES = {
+    "peso": "El peso",
+    "altura": "La altura",
+    "edad": "La edad",
+    "grasa": "La grasa corporal",
+    "actividad": "El factor de actividad",
+}
+
+
+def _check_rango(campo: str, valor: float, unidad: str = "") -> float:
     lo, hi = constants.LIMITES[campo]
     if not lo <= valor <= hi:
-        raise ValueError(f"El {campo} debe estar entre {lo} y {hi} {unidad}.")
+        rango = f"{lo} y {hi} {unidad}".strip()
+        raise ValueError(f"{_NOMBRES[campo]} debe estar entre {rango}.")
     return valor
 
 
@@ -53,6 +64,11 @@ class CalculoInput(BaseModel):
     @classmethod
     def _v_grasa(cls, v: float | None) -> float | None:
         return v if v is None else _check_rango("grasa", v, "%")
+
+    @field_validator("actividad")
+    @classmethod
+    def _v_actividad(cls, v: float) -> float:
+        return _check_rango("actividad", v)
 
 
 class Macros(BaseModel):
@@ -95,6 +111,7 @@ class Detalle(BaseModel):
     grasa_sexo_val: int
     grasa_edad_efectiva: int
     grasa_ajuste_nivel: float
+    grasa_sin_acotar: float
     # Macros
     proteina_g_kg: float
     grasa_g_kg: float
@@ -118,6 +135,9 @@ class Detalle(BaseModel):
     ganancia_factor_sexo: float
     ganancia_factor_edad: float
     ganancia_semanal_kg: float
+    # Peso objetivo: músculo ganado en la duración mínima de la etapa
+    ganancia_proyectada_kg: float
+    peso_objetivo_sin_cambio: bool
     # Semanas necesarias
     kcal_por_kg_grasa: int
     suavizado_semanas: float
@@ -138,7 +158,7 @@ class CalculoOutput(BaseModel):
     semanas_necesarias: float | None
     semanas_minimas: int
     ajuste_calorico: float
-    tipo_ajuste: Literal["reducir", "aumentar", "mantener"]
+    tipo_ajuste: TipoAjuste
     ganancia_muscular_kg: float
     perdida_grasa_kg: float
     grasa_objetivo: float
@@ -206,7 +226,7 @@ class CaloriasInput(BaseModel):
 class CaloriasOutput(BaseModel):
     calorias_recomendadas: float
     ajuste_calorico: float
-    tipo_ajuste: Literal["reducir", "aumentar", "mantener"]
+    tipo_ajuste: TipoAjuste
 
 
 class MacrosInput(BaseModel):

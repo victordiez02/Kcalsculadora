@@ -14,7 +14,8 @@ def avisos(objetivo: Objetivo, sexo: Sexo, grasa_pct: float) -> list[Aviso]:
             Aviso(
                 nivel="info",
                 mensaje=(
-                    "Recomposición: progresa despacio. Con ~1.6 g/kg de proteína al día "
+                    "Recomposición: progresa despacio. Con "
+                    f"~{constants.PROTEINA_MANT_G_KG[sexo]} g/kg de proteína al día "
                     "ya cubres la síntesis muscular; prioriza los carbohidratos para "
                     "tener energía y rendir en cada entreno."
                 ),

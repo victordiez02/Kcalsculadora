@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Literal
-
 from fastapi import APIRouter
 
 from .. import constants
 from ..core.avisos import avisos as fn_avisos
-from ..core.calorias import calorias_recomendadas
+from ..core.calorias import calorias_recomendadas, tipo_ajuste
 from ..core.ganancia import duracion_minima, ganancia_muscular_semanal
 from ..core.get import calcular_get
 from ..core.grasa import estimar_grasa, masa_magra
@@ -43,16 +41,6 @@ from ..schemas import (
 
 router = APIRouter(prefix="/calc", tags=["cálculos atómicos"])
 
-TipoAjuste = Literal["reducir", "aumentar", "mantener"]
-
-
-def _tipo_ajuste(objetivo: Objetivo) -> TipoAjuste:
-    if objetivo == "def":
-        return "reducir"
-    if objetivo == "vol":
-        return "aumentar"
-    return "mantener"
-
 
 @router.post("/grasa", response_model=GrasaOutput)
 def grasa(data: GrasaInput) -> GrasaOutput:
@@ -84,7 +72,7 @@ def calorias(data: CaloriasInput) -> CaloriasOutput:
     return CaloriasOutput(
         calorias_recomendadas=round(kcal, 0),
         ajuste_calorico=round(abs(kcal - data.get), 0),
-        tipo_ajuste=_tipo_ajuste(data.objetivo),
+        tipo_ajuste=tipo_ajuste(kcal, data.get),
     )
 
 

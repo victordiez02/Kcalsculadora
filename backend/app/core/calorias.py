@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .. import constants
-from ..schemas import Agresividad, EnfoqueRecomp, Nivel, Objetivo
+from ..schemas import Agresividad, EnfoqueRecomp, Nivel, Objetivo, TipoAjuste
 
 
 def calorias_recomendadas(
@@ -34,3 +34,13 @@ def calorias_recomendadas(
     lo, hi = constants.SUPERAVIT_POR_NIVEL[nivel]
     factor = constants.AJUSTE_AGRESIVIDAD_VOL_SUPERAVIT[agr_val]
     return get_kcal + lo + (hi - lo) * factor
+
+
+def tipo_ajuste(calorias: float, get_kcal: float) -> TipoAjuste:
+    """Sentido del ajuste. Depende de las calorías y no del objetivo: una
+    recomposición también puede llevar un ligero déficit o superávit."""
+    if calorias < get_kcal:
+        return "reducir"
+    if calorias > get_kcal:
+        return "aumentar"
+    return "mantener"

@@ -62,6 +62,10 @@ def ajuste_recomendado(
     ajuste_dia = (
         constants.AJUSTE_KCAL_BASE_DIA + bonus + constants.AJUSTE_KCAL_POR_AGRESIVIDAD[agr_val]
     )
+    # Tope: el recorte que ya basta para durar el mínimo de semanas. Sin él, un
+    # déficit pequeño podía acabar en superávit (y al revés en volumen).
+    ajuste_max = abs(calorias_recomendadas - get_kcal) * (1 - semanas / semanas_min)
+    ajuste_dia = min(ajuste_dia, ajuste_max)
 
     if objetivo == "def":
         nuevas_kcal = calorias_recomendadas + ajuste_dia

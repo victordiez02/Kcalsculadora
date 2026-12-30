@@ -236,6 +236,7 @@ LIMITES = {
     "altura": (100, 250),
     "edad": (14, 100),
     "grasa": (5, 50),
+    "actividad": (1.2, 1.95),
 }
 
 # --- Ajuste calórico para alargar etapas demasiado cortas ---
@@ -259,7 +260,7 @@ def multiplicador_ganancia_edad(edad: int) -> float:
     if edad <= 30:
         return 1.0
     if edad <= 40:
-        return 1.0 - (edad - 30) * 0.02
+        return 1.0 - (edad - 30) * 0.01
     if edad <= 50:
         return 0.9 - (edad - 40) * 0.02
     if edad <= 60:

@@ -22,4 +22,7 @@ def calcular_peso_objetivo(
         return peso
 
     grasa_meta = constants.GRASA_OBJ_POR_OBJETIVO[objetivo][sexo] / 100
-    return (masa_magra + incremento_masa_magra) / (1 - grasa_meta)
+    objetivo_kg = (masa_magra + incremento_masa_magra) / (1 - grasa_meta)
+    # Muy cerca de la meta, el músculo ganado puede pesar más que la grasa por
+    # perder: una definición nunca debe apuntar por encima del peso actual.
+    return min(peso, objetivo_kg) if objetivo == "def" else objetivo_kg

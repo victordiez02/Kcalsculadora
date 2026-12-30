@@ -32,7 +32,15 @@ def test_plan(persona):
 
 @pytest.mark.parametrize(
     ("campo", "valor"),
-    [("peso", 29), ("peso", 201), ("altura", 99), ("edad", 13), ("grasa", 51)],
+    [
+        ("peso", 29),
+        ("peso", 201),
+        ("altura", 99),
+        ("edad", 13),
+        ("grasa", 51),
+        ("actividad", 0),
+        ("actividad", 5),
+    ],
 )
 def test_plan_rechaza_valores_fuera_de_rango(persona, campo, valor):
     respuesta = client.post("/plan", json={**persona, campo: valor})
@@ -40,6 +48,7 @@ def test_plan_rechaza_valores_fuera_de_rango(persona, campo, valor):
     assert respuesta.status_code == 422
     [error] = respuesta.json()["detalle"]
     assert error["campo"] == campo
+    assert error["error"].startswith(("El ", "La "))
     assert "debe estar entre" in error["error"]
 
 
@@ -65,6 +74,11 @@ def test_plan_indica_los_campos_que_faltan():
             "calorias",
             {"objetivo": "def", "nivel": "principiante", "agresividad": "muy_alta", "get": 2500},
             {"calorias_recomendadas": 2000, "ajuste_calorico": 500, "tipo_ajuste": "reducir"},
+        ),
+        (
+            "calorias",
+            {"objetivo": "mant", "nivel": "principiante", "get": 2000, "enfoque_recomp": "grasa"},
+            {"calorias_recomendadas": 1800, "ajuste_calorico": 200, "tipo_ajuste": "reducir"},
         ),
         (
             "macros",

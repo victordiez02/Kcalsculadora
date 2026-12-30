@@ -79,3 +79,38 @@ def test_sin_peso_que_perder_no_se_propone_ajuste():
 
     assert plan.peso_objetivo == 70
     assert plan.ajuste_recomendado is None
+
+
+@pytest.mark.parametrize(("objetivo", "grasa"), [("def", 8), ("def", 10), ("vol", 25)])
+def test_sin_cambio_de_peso_no_se_promete_musculo(objetivo, grasa):
+    plan = construir_plan(crear_entrada(objetivo=objetivo, grasa=grasa))
+
+    assert plan.semanas_necesarias == 0
+    assert plan.ganancia_muscular_kg == 0
+    assert plan.detalle.peso_objetivo_sin_cambio
+
+
+@pytest.mark.parametrize(
+    ("enfoque", "tipo"),
+    [("musculo", "aumentar"), ("equilibrio", "mantener"), ("grasa", "reducir")],
+)
+def test_la_recomposicion_indica_el_sentido_del_ajuste(enfoque, tipo):
+    plan = construir_plan(crear_entrada(objetivo="mant", enfoque_recomp=enfoque))
+
+    assert plan.tipo_ajuste == tipo
+
+
+@pytest.mark.parametrize("objetivo", ["mant", "def", "vol"])
+def test_el_detalle_permite_reproducir_el_peso_objetivo(objetivo):
+    plan = construir_plan(crear_entrada(objetivo=objetivo, grasa=17))
+
+    magra_final = plan.masa_magra + plan.detalle.ganancia_proyectada_kg
+    assert magra_final / (1 - plan.grasa_objetivo / 100) == pytest.approx(
+        plan.peso_objetivo, abs=0.02
+    )
+
+
+def test_el_aviso_de_proteina_coincide_con_los_macros():
+    plan = construir_plan(crear_entrada(objetivo="mant", sexo="F"))
+
+    assert f"{plan.detalle.proteina_g_kg} g/kg" in mensajes(plan)

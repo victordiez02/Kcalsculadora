@@ -56,5 +56,13 @@ def test_la_edad_deja_de_sumar_grasa_a_partir_de_36():
     assert estimar_grasa(70, 170, 35, "M") < estimar_grasa(70, 170, 36, "M")
 
 
+@pytest.mark.parametrize(
+    ("peso", "altura", "sexo", "esperado"),
+    [(40, 195, "M", 5), (200, 140, "F", 50)],
+)
+def test_la_estimacion_no_da_valores_imposibles(peso, altura, sexo, esperado):
+    assert estimar_grasa(peso, altura, 25, sexo) == esperado
+
+
 def test_masa_magra():
     assert masa_magra(80, 25) == pytest.approx(60)

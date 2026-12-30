@@ -7,13 +7,14 @@ from ..schemas import Nivel, Sexo
 from .imc import calcular_imc
 
 
-def estimar_grasa(
+def grasa_deurenberg(
     peso: float,
     altura_cm: float,
     edad: int,
     sexo: Sexo,
     nivel: Nivel = "principiante",
 ) -> float:
+    """Resultado directo de la fórmula, sin acotar."""
     imc = calcular_imc(peso, altura_cm)
     sexo_val = 1 if sexo == "M" else 0
     # Clamp de edad: se evita que el término crezca sin límite en personas mayores
@@ -27,6 +28,19 @@ def estimar_grasa(
     # Se ajusta por nivel de entrenamiento
     grasa -= constants.GRASA_AJUSTE_NIVEL[nivel]
     return round(grasa, 1)
+
+
+def estimar_grasa(
+    peso: float,
+    altura_cm: float,
+    edad: int,
+    sexo: Sexo,
+    nivel: Nivel = "principiante",
+) -> float:
+    """Con IMC extremos la fórmula da valores imposibles (negativos o de más
+    del 100 %): se acota al mismo rango que se admite como entrada."""
+    minimo, maximo = constants.LIMITES["grasa"]
+    return float(min(max(grasa_deurenberg(peso, altura_cm, edad, sexo, nivel), minimo), maximo))
 
 
 def masa_magra(peso: float, grasa_pct: float) -> float:
