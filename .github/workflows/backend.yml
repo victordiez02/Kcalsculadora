@@ -1,11 +1,10 @@
 name: Backend
 
+# En todas las ramas y sin filtrar por carpeta: Vercel espera estos checks antes
+# de publicar en producción, así que tienen que existir en cada commit.
 on:
   push:
-    branches: [main]
-    paths: ["backend/**", ".github/workflows/backend.yml"]
-  pull_request:
-    paths: ["backend/**", ".github/workflows/backend.yml"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,7 +15,7 @@ defaults:
 
 jobs:
   tests:
-    name: Tests
+    name: Tests backend
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

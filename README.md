@@ -131,7 +131,8 @@ make format    # ruff format + Prettier
 Each of these accepts `back` or `front` to run only one side, e.g. `make test front`.
 
 GitHub Actions runs two pipelines ([backend](.github/workflows/backend.yml) and
-[frontend](.github/workflows/frontend.yml)) with tests, formatting and type checks.
+[frontend](.github/workflows/frontend.yml)) with tests, formatting and type checks
+on every branch. Vercel only releases to production when both test jobs pass.
 
 ---
 
