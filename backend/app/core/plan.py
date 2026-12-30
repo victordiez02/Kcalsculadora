@@ -11,7 +11,7 @@ from .get import calcular_get
 from .grasa import estimar_grasa, grasa_deurenberg, masa_magra
 from .imc import calcular_imc, categoria_imc
 from .macros import calcular_macros, macros_g_kg, peso_referencia
-from .proyeccion import Proyeccion, ajuste_recomendado, kg_hasta_meta, proyectar
+from .proyeccion import Proyeccion, ajuste_recomendado, kg_hasta_meta, limites_definicion, proyectar
 from .tmb import calcular_tmb
 
 
@@ -65,7 +65,9 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
     )
     calorias = limitar_deficit(kcal_pedidas, get_kcal, data.sexo)
     limitado = calorias > kcal_pedidas
-    mantener = motivo_mantener(data.objetivo, data.sexo, grasa, data.edad, imc, enfoque)
+    mantener = motivo_mantener(
+        data.objetivo, data.sexo, grasa, data.edad, imc, enfoque, grasa_es_estimada
+    )
     if mantener:
         calorias = get_kcal
     peso_macros = peso_referencia(data.peso, data.altura)
@@ -81,8 +83,11 @@ def construir_plan(data: CalculoInput) -> CalculoOutput:
         ganancia_sem,
         semanas_min,
         peso_minimo=constants.IMC_MIN_DEFICIT * (data.altura / 100) ** 2,
+        grasa_estimada=grasa_es_estimada,
     )
-    lista_avisos = avisos(data.objetivo, data.sexo, grasa, data.edad, imc, enfoque)
+    lista_avisos = avisos(
+        data.objetivo, data.sexo, grasa, data.edad, imc, enfoque, grasa_es_estimada
+    )
     if limitado and not mantener:
         lista_avisos.append(
             Aviso(
@@ -151,6 +156,12 @@ def _construir_detalle(
     )
 
     ajuste_rango: list[float] | None = None
+    meta, semanas_max = limites_definicion(
+        data.sexo,
+        grasa,
+        data.grasa is None,
+        duracion_minima(data.objetivo, data.nivel, grasa, data.sexo),
+    )
     recomp_pct_get: float | None = None
     recomp_ganancia_factor: float | None = None
 
@@ -204,10 +215,10 @@ def _construir_detalle(
         semanas_por_mes=constants.SEMANAS_POR_MES,
         kcal_por_kg_grasa=constants.KCAL_POR_KG_GRASA,
         cambio_semanal_kg=round(proyeccion.cambio_semanal, 3) if proyeccion else 0,
-        grasa_meta=constants.GRASA_META_DEF[data.sexo] if data.objetivo == "def" else None,
+        grasa_meta=meta if data.objetivo == "def" else None,
         kg_hasta_meta=(
-            round(kg_hasta_meta(data.peso, grasa, data.sexo), 2) if data.objetivo == "def" else None
+            round(kg_hasta_meta(data.peso, grasa, meta), 2) if data.objetivo == "def" else None
         ),
         perdida_max_etapa=constants.PERDIDA_MAX_ETAPA,
-        semanas_max_def=constants.DURACION_MAX_DEF,
+        semanas_max_def=semanas_max,
     )

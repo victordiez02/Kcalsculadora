@@ -133,3 +133,36 @@ def test_volumen_con_grasa_algo_alta_avisa_pero_se_permite():
 
     assert plan.tipo_ajuste == "aumentar"
     assert [a.nivel for a in plan.avisos] == ["warning"]
+
+
+def test_una_grasa_estimada_alta_avisa_pero_no_impide_el_volumen():
+    # 19.1 % estimado, por encima del tope del 19 %.
+    estimada = construir_plan(crear_entrada(objetivo="vol", edad=27))
+    medida = construir_plan(crear_entrada(objetivo="vol", edad=27, grasa=19.1))
+
+    assert estimada.grasa_estimada == 19.1
+    assert estimada.tipo_ajuste == "aumentar"
+    assert [a.nivel for a in estimada.avisos] == ["warning"]
+    assert "Es una estimación" in mensajes(estimada)
+    assert medida.tipo_ajuste == "mantener"
+
+
+def test_una_grasa_estimada_baja_avisa_pero_no_impide_la_definicion():
+    persona = {"objetivo": "def", "nivel": "avanzado", "peso": 64}
+    estimada = construir_plan(crear_entrada(**persona))
+    medida = construir_plan(crear_entrada(**persona, grasa=estimada.grasa_estimada))
+
+    assert estimada.grasa_estimada <= 12
+    assert estimada.tipo_ajuste == "reducir"
+    assert [a.nivel for a in estimada.avisos] == ["warning"]
+    assert estimada.semanas_necesarias is not None
+    assert 0 < estimada.semanas_necesarias <= estimada.semanas_minimas
+    assert estimada.grasa_objetivo > 5
+    assert medida.tipo_ajuste == "mantener"
+
+
+@pytest.mark.parametrize("cambios", [{"edad": 16}, {"peso": 50}])
+def test_la_edad_y_el_bajo_peso_bloquean_aunque_la_grasa_sea_estimada(cambios):
+    plan = construir_plan(crear_entrada(objetivo="def", **cambios))
+
+    assert plan.tipo_ajuste == "mantener"

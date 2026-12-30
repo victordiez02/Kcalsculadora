@@ -49,8 +49,8 @@ def test_duracion_minima(objetivo, grasa, sexo, semanas):
 
 def test_kg_hasta_la_meta_conserva_la_masa_magra():
     # 60 kg magros al 12 % son 68.2 kg.
-    assert kg_hasta_meta(80, 25, "M") == pytest.approx(80 - 60 / 0.88)
-    assert kg_hasta_meta(80, 10, "M") == 0
+    assert kg_hasta_meta(80, 25, 12) == pytest.approx(80 - 60 / 0.88)
+    assert kg_hasta_meta(80, 10, 12) == 0
 
 
 def test_la_definicion_dura_lo_que_marca_el_deficit():
@@ -59,7 +59,7 @@ def test_la_definicion_dura_lo_que_marca_el_deficit():
 
     assert p is not None
     assert p.cambio_semanal == pytest.approx(-0.5)
-    assert p.semanas == pytest.approx(kg_hasta_meta(70, 15, "M") / 0.5)
+    assert p.semanas == pytest.approx(kg_hasta_meta(70, 15, 12) / 0.5)
     assert p.grasa_pct == pytest.approx(12, abs=0.5)
     assert not p.parcial
 

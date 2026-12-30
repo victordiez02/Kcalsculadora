@@ -27,10 +27,19 @@ class Proyeccion:
     parcial: bool = False
 
 
-def kg_hasta_meta(peso: float, grasa_pct: float, sexo: Sexo) -> float:
+def limites_definicion(
+    sexo: Sexo, grasa_pct: float, grasa_estimada: bool, semanas_min: int
+) -> tuple[float, int]:
+    """(meta de % de grasa, semanas máximas). Si una estimación ya está en la meta
+    normal, se permite una etapa corta sin bajar del mínimo del rango atlético."""
+    if grasa_estimada and grasa_pct <= constants.GRASA_META_DEF[sexo]:
+        return constants.GRASA_MIN_DEF[sexo], semanas_min
+    return constants.GRASA_META_DEF[sexo], constants.DURACION_MAX_DEF
+
+
+def kg_hasta_meta(peso: float, grasa_pct: float, meta_pct: float) -> float:
     """Peso que sobra para llegar a la meta de grasa conservando la masa magra."""
-    meta = constants.GRASA_META_DEF[sexo] / 100
-    return max(0.0, peso - masa_magra(peso, grasa_pct) / (1 - meta))
+    return max(0.0, peso - masa_magra(peso, grasa_pct) / (1 - meta_pct / 100))
 
 
 def proyectar(
@@ -42,6 +51,7 @@ def proyectar(
     ganancia_semanal: float,
     semanas_recomendadas: int,
     peso_minimo: float = 0,
+    grasa_estimada: bool = False,
 ) -> Proyeccion | None:
     """Devuelve None si no hay etapa que planificar (toca mantener el peso)."""
     if objetivo != "mant" and ajuste_kcal == 0:
@@ -51,12 +61,18 @@ def proyectar(
     semanas = float(semanas_recomendadas)
     parcial = False
     if objetivo == "def":
-        hasta_meta = min(kg_hasta_meta(peso, grasa_pct, sexo), peso - peso_minimo)
+        meta, semanas_max = limites_definicion(
+            sexo, grasa_pct, grasa_estimada, semanas_recomendadas
+        )
+        hasta_meta = min(kg_hasta_meta(peso, grasa_pct, meta), peso - peso_minimo)
         if hasta_meta <= 0:
             return None
         kg = min(hasta_meta, constants.PERDIDA_MAX_ETAPA * peso)
-        semanas = min(kg / abs(cambio_semanal), constants.DURACION_MAX_DEF)
-        parcial = abs(cambio_semanal) * semanas < hasta_meta - 0.01
+        semanas = min(kg / abs(cambio_semanal), semanas_max)
+        parcial = (
+            grasa_pct > constants.GRASA_META_DEF[sexo]
+            and abs(cambio_semanal) * semanas < hasta_meta - 0.01
+        )
 
     cambio = cambio_semanal * semanas
     musculo = ganancia_semanal * semanas

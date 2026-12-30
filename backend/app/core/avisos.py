@@ -5,6 +5,12 @@ from __future__ import annotations
 from .. import constants
 from ..schemas import Aviso, EnfoqueRecomp, Objetivo, Sexo
 
+AVISO_ESTIMACION = " Es una estimación y puede fallar varios puntos: si puedes, mídelo e indícalo."
+
+
+def _con_deficit(objetivo: Objetivo, enfoque: EnfoqueRecomp) -> bool:
+    return objetivo == "def" or (objetivo == "mant" and enfoque == "grasa")
+
 
 def motivo_mantener(
     objetivo: Objetivo,
@@ -13,17 +19,20 @@ def motivo_mantener(
     edad: int | None = None,
     imc: float | None = None,
     enfoque: EnfoqueRecomp = "equilibrio",
+    grasa_estimada: bool = False,
 ) -> str | None:
     """Motivo por el que no conviene el déficit o superávit pedido, si lo hay.
-    En ese caso el plan se queda en calorías de mantenimiento."""
-    if objetivo == "vol" and grasa_pct > constants.GRASA_MAX_VOL[sexo]:
+    En ese caso el plan se queda en calorías de mantenimiento.
+
+    Un % de grasa estimado puede fallar varios puntos: por sí solo no impide un
+    volumen, y una definición solo si es extremadamente bajo."""
+    if objetivo == "vol" and not grasa_estimada and grasa_pct > constants.GRASA_MAX_VOL[sexo]:
         return (
             "Tu % de grasa es alto para un volumen: te mostramos calorías de mantenimiento. "
             "Considera una fase de definición primero."
         )
 
-    con_deficit = objetivo == "def" or (objetivo == "mant" and enfoque == "grasa")
-    if not con_deficit:
+    if not _con_deficit(objetivo, enfoque):
         return None
     if edad is not None and edad < constants.EDAD_MIN_DEFICIT:
         return (
@@ -35,7 +44,8 @@ def motivo_mantener(
             "Tu IMC indica bajo peso: no conviene un déficit, así que te mostramos calorías "
             "de mantenimiento. Consulta con un profesional sanitario."
         )
-    if grasa_pct <= constants.GRASA_META_DEF[sexo]:
+    limite = constants.GRASA_MIN_DEF if grasa_estimada else constants.GRASA_META_DEF
+    if grasa_pct <= limite[sexo]:
         return (
             "Tu % de grasa ya es bajo para seguir perdiendo: te mostramos calorías de "
             "mantenimiento. Plantea un volumen controlado."
@@ -50,8 +60,9 @@ def avisos(
     edad: int | None = None,
     imc: float | None = None,
     enfoque: EnfoqueRecomp = "equilibrio",
+    grasa_estimada: bool = False,
 ) -> list[Aviso]:
-    motivo = motivo_mantener(objetivo, sexo, grasa_pct, edad, imc, enfoque)
+    motivo = motivo_mantener(objetivo, sexo, grasa_pct, edad, imc, enfoque, grasa_estimada)
     if motivo:
         return [Aviso(nivel="danger", mensaje=motivo)]
 
@@ -75,7 +86,16 @@ def avisos(
                 nivel="warning" if objetivo == "vol" else "info",
                 mensaje=(
                     "Tu % de grasa sugiere una fase de definición antes de plantear un volumen."
+                    + (AVISO_ESTIMACION if grasa_estimada and objetivo == "vol" else "")
                 ),
+            )
+        )
+    elif grasa_pct <= constants.GRASA_META_DEF[sexo] and _con_deficit(objetivo, enfoque):
+        # Solo se llega aquí con un % estimado: con uno real no habría déficit.
+        out.append(
+            Aviso(
+                nivel="warning",
+                mensaje="Tu % de grasa ya parece bajo para seguir perdiendo." + AVISO_ESTIMACION,
             )
         )
     elif grasa_pct <= constants.GRASA_RECOMENDAR_VOL[sexo]:

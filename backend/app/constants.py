@@ -184,6 +184,8 @@ EXTENSION_VOL_GRASA_BAJA_SEMANAS: Final = 2
 # --- Umbrales de % grasa por sexo ---
 # Meta de una definición: rango atlético (ACE: 6-13 % hombres, 14-20 % mujeres)
 GRASA_META_DEF: Final = {"M": 12, "F": 20}
+# Mínimo de ese rango. Es la meta si el % es estimado y ya está bajo la normal
+GRASA_MIN_DEF: Final = {"M": 6, "F": 14}
 # Por encima no se recomienda superávit
 GRASA_MAX_VOL: Final = {"M": 19, "F": 25}
 GRASA_BAJA_VOL: Final = {"M": 12, "F": 20}
