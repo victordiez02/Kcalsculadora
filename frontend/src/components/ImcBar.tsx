@@ -41,7 +41,18 @@ export function ImcBar({ imc, imcObjetivo }: Props) {
         )}
         <Marca valor={imc} etiqueta={`IMC actual ${imc.toFixed(2)}`} tono="bottom-full bg-ink" />
       </div>
-      <p className="mt-4 flex gap-5 text-xs text-ink/75">
+      <div aria-hidden className="relative mt-3 h-3 font-mono text-[10px] leading-none text-ink/75">
+        {IMC_BANDAS.slice(0, -1).map(({ tope }) => (
+          <span
+            key={tope}
+            className="absolute -translate-x-1/2"
+            style={{ left: `${posicion(tope)}%` }}
+          >
+            {decimal(tope)}
+          </span>
+        ))}
+      </div>
+      <p className="mt-2 flex gap-5 text-xs text-ink/75">
         <span className="flex items-center gap-1.5">
           <span className="h-3 w-1.5 bg-ink" /> IMC {decimal(imc)}
         </span>

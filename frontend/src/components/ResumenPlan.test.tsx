@@ -15,7 +15,8 @@ describe("ResumenPlan", () => {
     expect(container).toHaveTextContent("En 16 semanas63,5kg");
     expect(container).toHaveTextContent("Grasa−7,5 kg");
     expect(container).toHaveTextContent("Músculo+1 kg");
-    expect(container).toHaveTextContent("405 g/semana");
+    expect(container).toHaveTextContent("405 g/semanaMínimo 10 semanas");
+    expect(container).toHaveTextContent("Del 25 al 15,7 %");
   });
 
   it("muestra la grasa ganada en volumen", () => {

@@ -43,13 +43,21 @@ export function ResumenPlan({ data, pesoActual }: { data: CalculoOutput; pesoAct
             : data.ganancia_grasa_kg > 0
               ? `+${decimal(data.ganancia_grasa_kg)} kg`
               : "Sin cambios"}
+          {conPlazo && (
+            <Nota>
+              Del {decimal(data.grasa_estimada)} al {decimal(data.grasa_objetivo)} %
+            </Nota>
+          )}
         </Dato>
         <Dato nombre="Músculo">
           {data.ganancia_muscular_kg > 0
             ? `+${decimal(data.ganancia_muscular_kg)} kg`
             : "Sin cambios"}
         </Dato>
-        <Dato nombre="Ritmo">{ritmo > 0 ? `${entero(ritmo)} g/semana` : "Peso estable"}</Dato>
+        <Dato nombre="Ritmo">
+          {ritmo > 0 ? `${entero(ritmo)} g/semana` : "Peso estable"}
+          {conPlazo && <Nota>Mínimo {data.semanas_minimas} semanas</Nota>}
+        </Dato>
       </dl>
     </div>
   );
@@ -76,6 +84,11 @@ export function Dato({ nombre, children }: { nombre: React.ReactNode; children: 
       </dd>
     </div>
   );
+}
+
+/** Aclaración pequeña bajo un dato. */
+export function Nota({ children }: { children: React.ReactNode }) {
+  return <span className="block font-body text-xs font-normal text-ink/75">{children}</span>;
 }
 
 export function Alternativa({ ajuste: a }: { ajuste: AjusteRecomendado }) {

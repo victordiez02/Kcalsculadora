@@ -9,7 +9,7 @@ import { Explicacion } from "@/components/Explicacion";
 import { ImcBar } from "@/components/ImcBar";
 import { MacrosCard } from "@/components/MacrosCard";
 import { Pantalla, Titulo } from "@/components/Pantalla";
-import { Dato, ResumenPlan } from "@/components/ResumenPlan";
+import { Dato, Nota, ResumenPlan } from "@/components/ResumenPlan";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -117,7 +117,7 @@ export function Plan({ data, entrada, revelar, onRevelado, tieneMenu, onSeguir }
 
         <AvisoPrincipal data={data} />
 
-        <div className="grid flex-1 gap-5 lg:grid-cols-12 lg:grid-rows-[1.15fr_1fr]">
+        <div className="grid flex-1 gap-4 alto:gap-5 lg:grid-cols-12 lg:grid-rows-[1.15fr_1fr]">
           {revelar ? (
             <div className="lg:col-span-7" />
           ) : (
@@ -145,9 +145,7 @@ export function Plan({ data, entrada, revelar, onRevelado, tieneMenu, onSeguir }
               <dl className="grid grid-cols-3 gap-3">
                 <Dato nombre="IMC">
                   {decimal(data.imc)}
-                  <span className="block font-body text-xs font-normal text-ink/75">
-                    {data.imc_categoria}
-                  </span>
+                  <Nota>{data.imc_categoria}</Nota>
                 </Dato>
                 <Dato
                   nombre={
@@ -162,9 +160,7 @@ export function Plan({ data, entrada, revelar, onRevelado, tieneMenu, onSeguir }
                   }
                 >
                   {decimal(data.grasa_estimada)} %
-                  <span className="block font-body text-xs font-normal text-ink/75">
-                    {data.grasa_es_estimada ? "estimada" : "medida"}
-                  </span>
+                  <Nota>{data.grasa_es_estimada ? "estimada" : "medida"}</Nota>
                 </Dato>
                 <Dato
                   nombre={
@@ -265,18 +261,28 @@ function PanelCalorias({ data }: { data: CalculoOutput }) {
           transition={{ duration: 0.8, delay: 0.35, ease: [0.2, 0.7, 0.3, 1] }}
         />
         {[
-          { nombre: "En reposo", valor: tmb },
-          { nombre: "Con tu actividad", valor: get },
+          {
+            nombre: "En reposo (TMB)",
+            valor: tmb,
+            ayuda: "Tasa metabólica basal: lo que gasta tu cuerpo en reposo absoluto.",
+          },
+          {
+            nombre: "Con actividad (GET)",
+            valor: get,
+            ayuda: `Gasto energético total: tu TMB multiplicada por tu factor de actividad (×${data.factor_actividad.toLocaleString("es-ES", { maximumFractionDigits: 3 })}).`,
+          },
         ].map((m) => (
           <div
             key={m.nombre}
             className="absolute -bottom-1.5 -top-1.5 w-0.5 bg-panel-ink"
             style={{ left: x(m.valor) }}
           >
-            <p className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap text-center text-xs leading-tight text-panel-ink/85">
-              {m.nombre}
+            <div className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap text-center text-xs leading-tight text-panel-ink/85">
+              <span className="flex items-center gap-1">
+                {m.nombre} <Ayuda sobre={m.nombre}>{m.ayuda}</Ayuda>
+              </span>
               <span className="block font-mono text-panel-ink">{entero(m.valor)}</span>
-            </p>
+            </div>
           </div>
         ))}
       </div>
