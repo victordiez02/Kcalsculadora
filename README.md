@@ -41,6 +41,17 @@ Given a user's weight, height, age, sex, training level and objective, the appli
 - Safety limits: no deficit below 1200/1500 kcal (women/men), for minors, or when underweight.
 - Contextual warnings when the selected objective may not be appropriate for the user's body composition.
 
+### Weekly menu (mock)
+
+The flow is Data → Plan → Kitchen → Menu. The kitchen step asks five questions
+(supermarket, meals, variety, allergies and tastes) and the menu step shows the
+week, with its shopping list and a PDF download.
+
+**The AI is not connected yet**: the app always returns the same sample week
+([`semana-ejemplo.json`](frontend/src/datos/semana-ejemplo.json)) and ignores the
+answers. To connect it, replace `generarSemana` in
+[`dieta.ts`](frontend/src/api/dieta.ts).
+
 All formulas, constants and thresholds are centralized in:
 
 ```text
@@ -71,9 +82,12 @@ backend/app/
 └── main.py
 
 frontend/src/
-├── App.tsx             # form and results
-├── components/         # UI components
-├── api.ts
+├── App.tsx             # state and navigation between screens
+├── pantallas/          # one component per screen
+├── components/         # kitchen tickets, charts and shadcn/ui primitives
+├── api/                # plan.ts (real) and dieta.ts (mock)
+├── datos/              # sample week
+├── lib/                # shopping list, PDF, profile, routes and theme
 ├── types.ts
 └── constants.ts
 ```
