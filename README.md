@@ -5,8 +5,8 @@
 <h1 align="center">Kcalsculadora</h1>
 
 <p align="center">
-  Nutrition planning platform for cutting, recomposition and bulking phases.<br/>
-  Calculates calories, macronutrients, target weight and estimated phase duration based on body composition, training level and fitness goals.
+  From your data to your menu: calculates calories and macros and turns them into<br/>
+  a week of dishes, with exact weights and a shopping list.
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white" />
   <img src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white" />
   <img src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Tailwind-3-38BDF8?logo=tailwindcss&logoColor=white" />
+  <img src="https://img.shields.io/badge/Tailwind-4-38BDF8?logo=tailwindcss&logoColor=white" />
   <img src="https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi&logoColor=white" />
   <img src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white" />
 </p>
@@ -40,6 +40,12 @@ Given a user's weight, height, age, sex, training level and objective, the appli
 - Phase duration, final weight and body composition from the energy balance (7700 kcal/kg). Cuts are split into phases of up to 16 weeks or 10% of body weight.
 - Safety limits: no deficit below 1200/1500 kcal (women/men), for minors, or when underweight.
 - Contextual warnings when the selected objective may not be appropriate for the user's body composition.
+
+### Weekly menu (mock)
+
+The flow is Data → Numbers → Kitchen → Week. Users pick supermarket, meals per day, variety, allergies and tastes, then browse the menu, swap dishes, tick off the shopping list and save it all as a PDF (through the browser's print dialog).
+
+**The AI is not connected yet**: dishes come from a sample catalogue (`frontend/src/datos/platos.ts`) and the supermarket does not change the products. Weights are computed to match the user's macros. To plug in the real API, replace `generarSemana` in `frontend/src/api/dieta.ts`.
 
 All formulas, constants and thresholds are centralized in:
 
@@ -71,11 +77,13 @@ backend/app/
 └── main.py
 
 frontend/src/
-├── App.tsx             # form and results
-├── components/         # UI components
-├── api.ts
-├── types.ts
-└── constants.ts
+├── App.tsx             # state and navigation between screens
+├── pantallas/          # one file per screen
+├── components/         # illustrated plate, charts, PDF and shadcn/ui primitives
+├── datos/              # sample foods and dishes
+├── lib/dieta.ts        # picks dishes, adjusts weights and adds up the shopping
+├── api/                # calculation (real) and diet (mock)
+└── types.ts · constants.ts
 ```
 
 FastAPI automatically exposes interactive API documentation through Swagger UI at:

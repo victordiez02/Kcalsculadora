@@ -5,9 +5,8 @@
 <h1 align="center">Kcalsculadora</h1>
 
 <p align="center">
-  Calculadora nutricional para definición, recomposición y volumen.<br/>
-  Calorías, macros, peso objetivo y duración de etapa a partir de
-  composición corporal, nivel y objetivo.
+  De tus datos a tu menú: calcula calorías y macros y los convierte en una<br/>
+  semana de platos, con los gramos exactos y la lista de la compra.
 </p>
 
 <p align="center">
@@ -20,7 +19,7 @@
   <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white" />
   <img src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white" />
   <img src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Tailwind-3-38BDF8?logo=tailwindcss&logoColor=white" />
+  <img src="https://img.shields.io/badge/Tailwind-4-38BDF8?logo=tailwindcss&logoColor=white" />
   <img src="https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi&logoColor=white" />
   <img src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white" />
 </p>
@@ -46,6 +45,17 @@ Calcula, a partir de peso, altura, edad, sexo, nivel y objetivo:
 - Avisos cuando la combinación no tiene mucho sentido (p. ej. volumen
   partiendo de grasa alta o definición con grasa muy baja).
 
+### El menú semanal (mock)
+
+El recorrido es Datos → Números → Cocina → Semana. En Cocina se eligen súper,
+comidas al día, variedad, alergias y gustos; en Semana se ve el menú, se cambian
+platos, se tacha la compra y se guarda todo en PDF (con el diálogo de imprimir del navegador).
+
+**La IA todavía no está conectada**: los platos salen de un catálogo de ejemplo
+([`platos.ts`](frontend/src/datos/platos.ts)) y el supermercado aún no cambia los
+productos. Los gramos sí se calculan para cuadrar con los macros. Para conectar la
+API real solo hay que cambiar `generarSemana` en [`dieta.ts`](frontend/src/api/dieta.ts).
+
 Todas las fórmulas, multiplicadores y umbrales están en un solo sitio:
 [`backend/app/constants.py`](backend/app/constants.py).
 
@@ -60,9 +70,13 @@ backend/app/
 └── main.py
 
 frontend/src/
-├── App.tsx             # formulario + resultados
-├── components/         # tarjetas, banners, primitives shadcn/ui
-├── api.ts · types.ts · constants.ts
+├── App.tsx             # estado y navegación entre pantallas
+├── pantallas/          # Inicio, Datos, Numeros, Cocina, Preparando, Semana
+├── components/         # plato ilustrado, gráficos, PDF y primitives shadcn/ui
+├── datos/              # alimentos y platos de ejemplo
+├── lib/dieta.ts        # elige platos, ajusta gramos y suma la compra
+├── api/                # cálculo (real) y dieta (mock)
+└── types.ts · constants.ts
 ```
 
 La lista completa de endpoints con sus esquemas está en `/docs` (Swagger UI
