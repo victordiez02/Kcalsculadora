@@ -1,44 +1,58 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { AvisoPrincipal, Consejos } from "@/components/Avisos";
 import { ResumenPlan } from "@/components/ResumenPlan";
 import { crearResultado } from "@/test/fixtures";
 import { renderUi } from "@/test/render";
+import userEvent from "@testing-library/user-event";
 
 describe("ResumenPlan", () => {
-  it("resume el plan y el ritmo semanal", () => {
-    renderUi(<ResumenPlan data={crearResultado()} pesoActual={70} />);
+  it("resume el camino y el ritmo semanal", () => {
+    const { container } = renderUi(<ResumenPlan data={crearResultado()} pesoActual={70} />);
 
-    expect(screen.getByText("59.11 kg")).toBeInTheDocument();
-    expect(screen.getByText("20.7 sem")).toBeInTheDocument();
-    expect(screen.getByText("−367 kcal")).toBeInTheDocument();
-    expect(screen.getByText("Pérdida de grasa")).toBeInTheDocument();
-    expect(screen.getByText(/g\/semana/)).toHaveTextContent("526 g/semana");
-    expect(screen.queryByText("Ajuste recomendado")).not.toBeInTheDocument();
+    expect(container).toHaveTextContent("Hoy70kg");
+    expect(container).toHaveTextContent("En 20,7 semanas59,1kg");
+    expect(container).toHaveTextContent("Grasa−10,9 kg");
+    expect(container).toHaveTextContent("Músculo+1,7 kg");
+    expect(container).toHaveTextContent("526 g/semana");
   });
 
-  it.each([
-    ["aumentar", "+375 kcal"],
-    ["mantener", "±375 kcal"],
-  ] as const)("usa el signo correcto al %s", (tipo_ajuste, texto) => {
-    const data = crearResultado({ tipo_ajuste, ajuste_calorico: 375 });
-
-    renderUi(<ResumenPlan data={data} pesoActual={70} />);
-
-    expect(screen.getByText(texto)).toBeInTheDocument();
-  });
-
-  it("indica que no hay duración cuando no se puede calcular", () => {
+  it("indica que no hay plazo cuando no se puede calcular", () => {
     const data = crearResultado({ semanas_necesarias: null, perdida_grasa_kg: 0 });
 
-    renderUi(<ResumenPlan data={data} pesoActual={70} />);
+    const { container } = renderUi(<ResumenPlan data={data} pesoActual={70} />);
 
-    expect(screen.getByText("—")).toBeInTheDocument();
-    expect(screen.queryByText("Pérdida de grasa")).not.toBeInTheDocument();
+    expect(container).toHaveTextContent("Sin plazo");
+    expect(container).toHaveTextContent("GrasaSin pérdida");
     expect(screen.queryByText(/g\/semana/)).not.toBeInTheDocument();
   });
+});
 
-  it("muestra el ajuste recomendado", () => {
+describe("avisos del plan", () => {
+  it("deja a la vista solo el más grave y guarda todos en los consejos", async () => {
+    const data = crearResultado({
+      avisos: [
+        { nivel: "info", mensaje: "Un consejo" },
+        { nivel: "danger", mensaje: "Un peligro" },
+      ],
+    });
+    renderUi(
+      <>
+        <AvisoPrincipal data={data} />
+        <Consejos data={data} />
+      </>,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Un peligro");
+    expect(screen.queryByText("Un consejo")).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Consejos" }));
+
+    expect(screen.getByRole("dialog")).toHaveTextContent("Un consejo");
+    expect(screen.getByRole("dialog")).toHaveTextContent("Un peligro");
+  });
+
+  it("muestra el ajuste recomendado", async () => {
     const data = crearResultado({
       ajuste_recomendado: {
         calorias: 2216,
@@ -49,11 +63,17 @@ describe("ResumenPlan", () => {
         motivo: "Se suaviza el déficit.",
       },
     });
+    renderUi(<Consejos data={data} />);
 
-    renderUi(<ResumenPlan data={data} pesoActual={70} />);
+    await userEvent.click(screen.getByRole("button", { name: "Ajuste recomendado" }));
 
-    expect(screen.getByText("Ajuste recomendado")).toBeInTheDocument();
     expect(screen.getByText("Se suaviza el déficit.")).toBeInTheDocument();
-    expect(screen.getByText("2216 kcal/día")).toBeInTheDocument();
+    expect(screen.getByText("2.216 kcal")).toBeInTheDocument();
+  });
+
+  it("no ofrece consejos si no hay ninguno", () => {
+    renderUi(<Consejos data={crearResultado()} />);
+
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });

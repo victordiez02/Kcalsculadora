@@ -1,88 +1,68 @@
-import { Card } from "@/components/ui/card";
+import { motion } from "motion/react";
+
+import { entero } from "@/lib/formato";
+import { cn } from "@/lib/utils";
 import type { Macros } from "@/types";
 
-interface Props {
-  macros: Macros;
-  calorias: number;
+const MACROS = [
+  { id: "proteinas", nombre: "Proteínas", letra: "P", kcal: 4, tono: "bg-proteinas" },
+  { id: "grasas", nombre: "Grasas", letra: "G", kcal: 9, tono: "bg-grasas" },
+  { id: "carbohidratos", nombre: "Carbohidratos", letra: "C", kcal: 4, tono: "bg-carbohidratos" },
+] as const;
+
+/** Reparto de un día o de un plato: el ancho de cada tramo son sus calorías. */
+export function BarraMacros({ macros, className }: { macros: Macros; className?: string }) {
+  return (
+    <div aria-hidden className={cn("flex h-3 overflow-hidden", className)}>
+      {MACROS.map((m) => (
+        <motion.div
+          key={m.id}
+          initial={{ flexGrow: 0.001 }}
+          animate={{ flexGrow: Math.max(macros[m.id] * m.kcal, 0.001) }}
+          transition={{ duration: 0.6, ease: [0.2, 0.7, 0.3, 1] }}
+          className={cn("basis-0", m.tono)}
+        />
+      ))}
+    </div>
+  );
 }
 
-export function MacrosCard({ macros, calorias }: Props) {
-  const kcalProt = macros.proteinas * 4;
-  const kcalGra = macros.grasas * 9;
-  const kcalCarb = macros.carbohidratos * 4;
-  const total = Math.max(kcalProt + kcalGra + kcalCarb, 1);
-
-  const items = [
-    {
-      label: "Proteínas",
-      g: macros.proteinas,
-      kcal: kcalProt,
-      color: "#B05542",
-      mark: "P",
-    },
-    {
-      label: "Grasas",
-      g: macros.grasas,
-      kcal: kcalGra,
-      color: "#D4A852",
-      mark: "G",
-    },
-    {
-      label: "Carbohidratos",
-      g: macros.carbohidratos,
-      kcal: kcalCarb,
-      color: "#4C8059",
-      mark: "C",
-    },
-  ];
-
+export function MacrosCard({ macros }: { macros: Macros }) {
+  const total = Math.max(
+    MACROS.reduce((s, m) => s + macros[m.id] * m.kcal, 0),
+    1,
+  );
   return (
-    <Card className="p-5">
-      <div className="flex items-baseline justify-between mb-4">
-        <h3 className="font-display text-xl font-semibold">Macronutrientes</h3>
-        <span className="font-mono text-xs uppercase tracking-wider text-ink/60">
-          {Math.round(calorias)} kcal/día
-        </span>
-      </div>
-
-      <div className="flex h-3 border-2 border-ink mb-4">
-        {items.map((it) => (
-          <div
-            key={it.label}
-            style={{
-              width: `${(it.kcal / total) * 100}%`,
-              background: it.color,
-            }}
-            className="border-r-2 border-ink last:border-r-0"
-          />
-        ))}
-      </div>
-
-      <ul className="space-y-3">
-        {items.map((it) => (
-          <li key={it.label} className="flex items-center gap-4">
-            <div
-              className="w-9 h-9 border-2 border-ink flex items-center justify-center font-display text-lg font-semibold text-white"
-              style={{ background: it.color }}
-            >
-              {it.mark}
-            </div>
-            <div className="flex-1">
-              <div className="font-mono text-xs uppercase tracking-wider text-ink/60">
-                {it.label}
-              </div>
-              <div className="flex items-baseline gap-3">
-                <span className="font-display text-2xl font-semibold">{it.g.toFixed(1)}</span>
-                <span className="font-mono text-xs text-ink/60">g/día</span>
-                <span className="font-mono text-xs text-ink/40">· {Math.round(it.kcal)} kcal</span>
-              </div>
-            </div>
-            <div className="font-mono text-sm text-ink/70 tabular-nums">
-              {Math.round((it.kcal / total) * 100)}%
-            </div>
-          </li>
-        ))}
+    <>
+      <BarraMacros macros={macros} className="h-5 border-2 border-ink" />
+      <ul className="mt-4 grid flex-1 content-center gap-3">
+        {MACROS.map((m) => {
+          const kcal = macros[m.id] * m.kcal;
+          return (
+            <li key={m.id} className="flex items-center gap-3">
+              <span
+                aria-hidden
+                className={cn(
+                  "flex h-9 w-9 shrink-0 items-center justify-center border-2 border-ink font-display text-lg font-semibold",
+                  m.tono,
+                  m.id === "grasas" ? "text-[#1a1815]" : "text-white",
+                )}
+              >
+                {m.letra}
+              </span>
+              <span className="flex-1 text-sm">{m.nombre}</span>
+              <span className="font-mono text-xs text-ink/65">
+                <span className="hidden sm:inline">{entero(kcal)} kcal, </span>
+                {Math.round((kcal / total) * 100)}%
+              </span>
+              <span className="w-[4.5rem] text-right font-display text-2xl font-semibold tabular-nums">
+                {entero(macros[m.id])}
+                <span className="ml-1 font-mono text-xs font-normal text-ink/65">g</span>
+              </span>
+            </li>
+          );
+        })}
       </ul>
-    </Card>
+    </>
   );
 }

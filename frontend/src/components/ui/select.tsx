@@ -15,8 +15,8 @@ const SelectTrigger = React.forwardRef<
     ref={ref}
     className={cn(
       "flex w-full items-center justify-between bg-sand/50 border-2 border-ink px-3 py-2.5",
-      "font-mono text-base min-h-[44px] text-left",
-      "focus:outline-none focus:bg-surface",
+      "font-mono text-sm min-h-[46px] text-left",
+      "focus:outline-none focus:bg-surface focus-visible:ring-2 focus-visible:ring-ember",
       "data-[placeholder]:text-ink/50",
       "disabled:cursor-not-allowed disabled:opacity-60",
       className,

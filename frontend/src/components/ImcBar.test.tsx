@@ -21,6 +21,6 @@ describe("ImcBar", () => {
   it("no saca el marcador de la barra con IMC extremos", () => {
     renderUi(<ImcBar imc={60} />);
 
-    expect(screen.getByLabelText("IMC actual 60.00").style.left).toBe("calc(100% - 1.5px)");
+    expect(screen.getByLabelText("IMC actual 60.00").style.left).toBe("calc(100% - 3px)");
   });
 });

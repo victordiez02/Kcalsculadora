@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { calcular } from "@/api";
+import { calcular } from "@/api/plan";
 import { crearResultado, entrada, respuestaJson } from "@/test/fixtures";
 
 const fetchMock = vi.fn<typeof fetch>();

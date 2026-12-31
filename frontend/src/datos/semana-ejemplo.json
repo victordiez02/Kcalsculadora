@@ -1,0 +1,285 @@
+{
+  "menus": [
+    {
+      "dias": ["Lunes"], "kcal": 2190.8, "macros": {"proteinas":141.6,"grasas":63,"carbohidratos":264.8},
+      "comidas": [
+        {
+          "nombre": "Desayuno", "plato": "Skyr con avena y frutos rojos", "kcal": 462.5, "macros": {"proteinas":30.5,"grasas":13.2,"carbohidratos":55.6},
+          "productos": [
+            {"ingrediente":"Skyr natural","seccion":"Huevos y lácteos","cantidad_g":175,"kcal":108.2,"proteinas":19.3,"grasas":0.4,"carbohidratos":7},
+            {"ingrediente":"Copos de avena","seccion":"Despensa","cantidad_g":65,"kcal":230.8,"proteinas":8.5,"grasas":4.6,"carbohidratos":39},
+            {"ingrediente":"Frutos rojos","seccion":"Fruta y verdura","cantidad_g":110,"kcal":42.7,"proteinas":0.9,"grasas":0.4,"carbohidratos":8.8},
+            {"ingrediente":"Nueces","seccion":"Despensa","cantidad_g":12,"kcal":80.8,"proteinas":1.8,"grasas":7.8,"carbohidratos":0.8}
+          ]
+        },
+        {
+          "nombre": "Comida", "plato": "Salmón con arroz y brócoli", "kcal": 799.6, "macros": {"proteinas":44,"grasas":21.1,"carbohidratos":108.4},
+          "productos": [
+            {"ingrediente":"Salmón","seccion":"Carne y pescado","cantidad_g":150,"kcal":295.5,"proteinas":30,"grasas":19.5,"carbohidratos":0},
+            {"ingrediente":"Arroz","seccion":"Despensa","cantidad_g":130,"kcal":450.2,"proteinas":9.1,"grasas":0.9,"carbohidratos":101.4},
+            {"ingrediente":"Brócoli","seccion":"Fruta y verdura","cantidad_g":175,"kcal":53.9,"proteinas":4.9,"grasas":0.7,"carbohidratos":7}
+          ]
+        },
+        {
+          "nombre": "Merienda", "plato": "Tostadas con pavo y tomate", "kcal": 292.2, "macros": {"proteinas":19.6,"grasas":7.3,"carbohidratos":37.1},
+          "productos": [
+            {"ingrediente":"Pan integral","seccion":"Despensa","cantidad_g":80,"kcal":191.2,"proteinas":8,"grasas":2.4,"carbohidratos":34.4},
+            {"ingrediente":"Pechuga de pavo","seccion":"Carne y pescado","cantidad_g":45,"kcal":49.3,"proteinas":10.8,"grasas":0.7,"carbohidratos":0},
+            {"ingrediente":"Tomate cherry","seccion":"Fruta y verdura","cantidad_g":90,"kcal":15.7,"proteinas":0.8,"grasas":0.2,"carbohidratos":2.7},
+            {"ingrediente":"Aceite de oliva","seccion":"Despensa","cantidad_g":4,"kcal":36,"proteinas":0,"grasas":4,"carbohidratos":0}
+          ]
+        },
+        {
+          "nombre": "Cena", "plato": "Revuelto de espinacas con pan", "kcal": 636.5, "macros": {"proteinas":47.5,"grasas":21.4,"carbohidratos":63.7},
+          "productos": [
+            {"ingrediente":"Huevo","seccion":"Huevos y lácteos","cantidad_g":165,"unidades":3,"kcal":235.6,"proteinas":20.6,"grasas":16.5,"carbohidratos":1.2},
+            {"ingrediente":"Espinacas","seccion":"Fruta y verdura","cantidad_g":120,"kcal":25,"proteinas":3.5,"grasas":0.5,"carbohidratos":1.7},
+            {"ingrediente":"Pan integral","seccion":"Despensa","cantidad_g":140,"kcal":334.6,"proteinas":14,"grasas":4.2,"carbohidratos":60.2},
+            {"ingrediente":"Claras de huevo","seccion":"Huevos y lácteos","cantidad_g":85,"kcal":41.3,"proteinas":9.4,"grasas":0.2,"carbohidratos":0.6}
+          ]
+        }
+      ]
+    },
+    {
+      "dias": ["Martes"], "kcal": 2164.6, "macros": {"proteinas":139.7,"grasas":61.7,"carbohidratos":263.2},
+      "comidas": [
+        {
+          "nombre": "Desayuno", "plato": "Tostadas con aguacate y huevo", "kcal": 490.9, "macros": {"proteinas":26,"grasas":21.2,"carbohidratos":49.5},
+          "productos": [
+            {"ingrediente":"Pan integral","seccion":"Despensa","cantidad_g":105,"kcal":251,"proteinas":10.5,"grasas":3.2,"carbohidratos":45.2},
+            {"ingrediente":"Huevo","seccion":"Huevos y lácteos","cantidad_g":110,"unidades":2,"kcal":157.1,"proteinas":13.8,"grasas":11,"carbohidratos":0.8},
+            {"ingrediente":"Aguacate","seccion":"Fruta y verdura","cantidad_g":45,"kcal":68,"proteinas":0.9,"grasas":6.8,"carbohidratos":0.9},
+            {"ingrediente":"Tomate cherry","seccion":"Fruta y verdura","cantidad_g":85,"kcal":14.8,"proteinas":0.8,"grasas":0.2,"carbohidratos":2.6}
+          ]
+        },
+        {
+          "nombre": "Comida", "plato": "Pollo a la plancha con arroz y pimiento", "kcal": 783.9, "macros": {"proteinas":49.7,"grasas":16.7,"carbohidratos":108.7},
+          "productos": [
+            {"ingrediente":"Pechuga de pollo","seccion":"Carne y pescado","cantidad_g":170,"kcal":187,"proteinas":39.1,"grasas":3.4,"carbohidratos":0},
+            {"ingrediente":"Arroz","seccion":"Despensa","cantidad_g":130,"kcal":450.2,"proteinas":9.1,"grasas":0.9,"carbohidratos":101.4},
+            {"ingrediente":"Pimiento rojo","seccion":"Fruta y verdura","cantidad_g":145,"kcal":38.7,"proteinas":1.5,"grasas":0.4,"carbohidratos":7.3},
+            {"ingrediente":"Aceite de oliva","seccion":"Despensa","cantidad_g":12,"kcal":108,"proteinas":0,"grasas":12,"carbohidratos":0}
+          ]
+        },
+        {
+          "nombre": "Merienda", "plato": "Tortitas de maíz con pavo y aguacate", "kcal": 271, "macros": {"proteinas":20.8,"grasas":7.3,"carbohidratos":30.5},
+          "productos": [
+            {"ingrediente":"Tortitas de maíz","seccion":"Despensa","cantidad_g":35,"kcal":131.1,"proteinas":2.8,"grasas":0.9,"carbohidratos":28},
+            {"ingrediente":"Pechuga de pavo","seccion":"Carne y pescado","cantidad_g":70,"kcal":76.6,"proteinas":16.8,"grasas":1,"carbohidratos":0},
+            {"ingrediente":"Aguacate","seccion":"Fruta y verdura","cantidad_g":35,"kcal":52.9,"proteinas":0.7,"grasas":5.3,"carbohidratos":0.7},
+            {"ingrediente":"Tomate cherry","seccion":"Fruta y verdura","cantidad_g":60,"kcal":10.4,"proteinas":0.5,"grasas":0.1,"carbohidratos":1.8}
+          ]
+        },
+        {
+          "nombre": "Cena", "plato": "Ternera con patata y judías verdes", "kcal": 618.8, "macros": {"proteinas":43.2,"grasas":16.5,"carbohidratos":74.5},
+          "productos": [
+            {"ingrediente":"Ternera magra","seccion":"Carne y pescado","cantidad_g":155,"kcal":200,"proteinas":32.6,"grasas":7.8,"carbohidratos":0},
+            {"ingrediente":"Patata","seccion":"Fruta y verdura","cantidad_g":400,"kcal":307.6,"proteinas":8,"grasas":0.4,"carbohidratos":68},
+            {"ingrediente":"Judías verdes","seccion":"Fruta y verdura","cantidad_g":145,"kcal":39.2,"proteinas":2.6,"grasas":0.3,"carbohidratos":6.5},
+            {"ingrediente":"Aceite de oliva","seccion":"Despensa","cantidad_g":8,"kcal":72,"proteinas":0,"grasas":8,"carbohidratos":0}
+          ]
+        }
+      ]
+    },
+    {
+      "dias": ["Miércoles"], "kcal": 2174.4, "macros": {"proteinas":139.6,"grasas":62,"carbohidratos":265},
+      "comidas": [
+        {
+          "nombre": "Desayuno", "plato": "Gachas de avena con plátano", "kcal": 481.7, "macros": {"proteinas":27,"grasas":10.7,"carbohidratos":69.6},
+          "productos": [
+            {"ingrediente":"Copos de avena","seccion":"Despensa","cantidad_g":65,"kcal":230.8,"proteinas":8.5,"grasas":4.6,"carbohidratos":39},
+            {"ingrediente":"Plátano","seccion":"Fruta y verdura","cantidad_g":115,"kcal":104.8,"proteinas":1.3,"grasas":0.3,"carbohidratos":24.2},
+            {"ingrediente":"Skyr natural","seccion":"Huevos y lácteos","cantidad_g":135,"kcal":83.4,"proteinas":14.9,"grasas":0.3,"carbohidratos":5.4},
+            {"ingrediente":"Almendras","seccion":"Despensa","cantidad_g":11,"kcal":62.7,"proteinas":2.3,"grasas":5.5,"carbohidratos":1}
+          ]
+        },
+        {
+          "nombre": "Comida", "plato": "Lentejas estofadas con verduras", "kcal": 755.9, "macros": {"proteinas":38.5,"grasas":17.7,"carbohidratos":110.8},
+          "productos": [
+            {"ingrediente":"Lentejas","seccion":"Despensa","cantidad_g":140,"kcal":444.5,"proteinas":33.6,"grasas":2.1,"carbohidratos":72.8},
+            {"ingrediente":"Zanahoria","seccion":"Fruta y verdura","cantidad_g":100,"kcal":33.4,"proteinas":0.9,"grasas":0.2,"carbohidratos":7},
+            {"ingrediente":"Pimiento rojo","seccion":"Fruta y verdura","cantidad_g":75,"kcal":20,"proteinas":0.8,"grasas":0.2,"carbohidratos":3.8},
+            {"ingrediente":"Patata","seccion":"Fruta y verdura","cantidad_g":160,"kcal":123,"proteinas":3.2,"grasas":0.2,"carbohidratos":27.2},
+            {"ingrediente":"Aceite de oliva","seccion":"Despensa","cantidad_g":15,"kcal":135,"proteinas":0,"grasas":15,"carbohidratos":0}
+          ]
+        },
+        {
+          "nombre": "Merienda", "plato": "Yogur griego con manzana y nueces", "kcal": 298.5, "macros": {"proteinas":13.9,"grasas":16.7,"carbohidratos":23.1},
+          "productos": [
+            {"ingrediente":"Yogur griego","seccion":"Huevos y lácteos","cantidad_g":200,"kcal":170,"proteinas":12,"grasas":10,"carbohidratos":8},
+            {"ingrediente":"Manzana","seccion":"Fruta y verdura","cantidad_g":120,"kcal":61.2,"proteinas":0.4,"grasas":0.2,"carbohidratos":14.4},
+            {"ingrediente":"Nueces","seccion":"Despensa","cantidad_g":10,"kcal":67.3,"proteinas":1.5,"grasas":6.5,"carbohidratos":0.7}
+          ]
+        },
+        {
+          "nombre": "Cena", "plato": "Cuscús con pollo y calabacín", "kcal": 638.3, "macros": {"proteinas":60.2,"grasas":16.9,"carbohidratos":61.5},
+          "productos": [
+            {"ingrediente":"Cuscús","seccion":"Despensa","cantidad_g":80,"kcal":281.2,"proteinas":10,"grasas":1.2,"carbohidratos":57.6},
+            {"ingrediente":"Pechuga de pollo","seccion":"Carne y pescado","cantidad_g":210,"kcal":231,"proteinas":48.3,"grasas":4.2,"carbohidratos":0},
+            {"ingrediente":"Calabacín","seccion":"Fruta y verdura","cantidad_g":155,"kcal":27.1,"proteinas":1.9,"grasas":0.5,"carbohidratos":3.9},
+            {"ingrediente":"Aceite de oliva","seccion":"Despensa","cantidad_g":11,"kcal":99,"proteinas":0,"grasas":11,"carbohidratos":0}
+          ]
+        }
+      ]
+    },
+    {
+      "dias": ["Jueves"], "kcal": 2171.5, "macros": {"proteinas":139.2,"grasas":61.8,"carbohidratos":264.9},
+      "comidas": [
+        {
+          "nombre": "Desayuno", "plato": "Quinoa templada con plátano y frutos rojos", "kcal": 449.1, "macros": {"proteinas":14,"grasas":5.9,"carbohidratos":85},
+          "productos": [
+            {"ingrediente":"Quinoa","seccion":"Despensa","cantidad_g":85,"kcal":304.3,"proteinas":11.9,"grasas":5.1,"carbohidratos":52.7},
+            {"ingrediente":"Plátano","seccion":"Fruta y verdura","cantidad_g":110,"kcal":100.2,"proteinas":1.2,"grasas":0.3,"carbohidratos":23.1},
+            {"ingrediente":"Frutos rojos","seccion":"Fruta y verdura","cantidad_g":115,"kcal":44.6,"proteinas":0.9,"grasas":0.5,"carbohidratos":9.2}
+          ]
+        },
+        {
+          "nombre": "Comida", "plato": "Macarrones con atún y tomate", "kcal": 737.4, "macros": {"proteinas":63.8,"grasas":24.8,"carbohidratos":65},
+          "productos": [
+            {"ingrediente":"Macarrones integrales","seccion":"Despensa","cantidad_g":90,"kcal":304.7,"proteinas":11.7,"grasas":2.3,"carbohidratos":59.4},
+            {"ingrediente":"Atún al natural","seccion":"Despensa","cantidad_g":210,"kcal":220.5,"proteinas":50.4,"grasas":2.1,"carbohidratos":0},
+            {"ingrediente":"Tomate cherry","seccion":"Fruta y verdura","cantidad_g":185,"kcal":32.2,"proteinas":1.7,"grasas":0.4,"carbohidratos":5.6},
+            {"ingrediente":"Aceite de oliva","seccion":"Despensa","cantidad_g":20,"kcal":180,"proteinas":0,"grasas":20,"carbohidratos":0}
+          ]
+        },
+        {
+          "nombre": "Merienda", "plato": "Queso batido con frutos rojos", "kcal": 262.1, "macros": {"proteinas":25.5,"grasas":2.8,"carbohidratos":33.9},
+          "productos": [
+            {"ingrediente":"Queso fresco batido","seccion":"Huevos y lácteos","cantidad_g":265,"kcal":126.7,"proteinas":21.2,"grasas":0.5,"carbohidratos":9.3},
+            {"ingrediente":"Frutos rojos","seccion":"Fruta y verdura","cantidad_g":120,"kcal":46.6,"proteinas":1,"grasas":0.5,"carbohidratos":9.6},
+            {"ingrediente":"Copos de avena","seccion":"Despensa","cantidad_g":25,"kcal":88.8,"proteinas":3.3,"grasas":1.8,"carbohidratos":15}
+          ]
+        },
+        {
+          "nombre": "Cena", "plato": "Garbanzos con espinacas", "kcal": 722.9, "macros": {"proteinas":35.9,"grasas":28.3,"carbohidratos":81},
+          "productos": [
+            {"ingrediente":"Garbanzos cocidos","seccion":"Despensa","cantidad_g":380,"kcal":511.1,"proteinas":30.4,"grasas":9.5,"carbohidratos":76},
+            {"ingrediente":"Espinacas","seccion":"Fruta y verdura","cantidad_g":160,"kcal":33.3,"proteinas":4.6,"grasas":0.6,"carbohidratos":2.2},
+            {"ingrediente":"Tomate cherry","seccion":"Fruta y verdura","cantidad_g":95,"kcal":16.5,"proteinas":0.9,"grasas":0.2,"carbohidratos":2.8},
+            {"ingrediente":"Aceite de oliva","seccion":"Despensa","cantidad_g":18,"kcal":162,"proteinas":0,"grasas":18,"carbohidratos":0}
+          ]
+        }
+      ]
+    },
+    {
+      "dias": ["Viernes"], "kcal": 2186.9, "macros": {"proteinas":140.8,"grasas":62.4,"carbohidratos":265.8},
+      "comidas": [
+        {
+          "nombre": "Desayuno", "plato": "Skyr con avena y frutos rojos", "kcal": 480.4, "macros": {"proteinas":34.8,"grasas":12.6,"carbohidratos":57.2},
+          "productos": [
+            {"ingrediente":"Skyr natural","seccion":"Huevos y lácteos","cantidad_g":215,"kcal":132.9,"proteinas":23.7,"grasas":0.4,"carbohidratos":8.6},
+            {"ingrediente":"Copos de avena","seccion":"Despensa","cantidad_g":65,"kcal":230.8,"proteinas":8.5,"grasas":4.6,"carbohidratos":39},
+            {"ingrediente":"Frutos rojos","seccion":"Fruta y verdura","cantidad_g":110,"kcal":42.7,"proteinas":0.9,"grasas":0.4,"carbohidratos":8.8},
+            {"ingrediente":"Nueces","seccion":"Despensa","cantidad_g":11,"kcal":74,"proteinas":1.7,"grasas":7.2,"carbohidratos":0.8}
+          ]
+        },
+        {
+          "nombre": "Comida", "plato": "Quinoa con gambas y aguacate", "kcal": 790.3, "macros": {"proteinas":57.1,"grasas":21.7,"carbohidratos":91.8},
+          "productos": [
+            {"ingrediente":"Gambas peladas","seccion":"Carne y pescado","cantidad_g":175,"kcal":155.8,"proteinas":35,"grasas":1.8,"carbohidratos":0},
+            {"ingrediente":"Quinoa","seccion":"Despensa","cantidad_g":140,"kcal":501.2,"proteinas":19.6,"grasas":8.4,"carbohidratos":86.8},
+            {"ingrediente":"Aguacate","seccion":"Fruta y verdura","cantidad_g":75,"kcal":113.3,"proteinas":1.5,"grasas":11.3,"carbohidratos":1.5},
+            {"ingrediente":"Tomate cherry","seccion":"Fruta y verdura","cantidad_g":115,"kcal":20,"proteinas":1,"grasas":0.2,"carbohidratos":3.5}
+          ]
+        },
+        {
+          "nombre": "Merienda", "plato": "Plátano con almendras", "kcal": 305.3, "macros": {"proteinas":6.5,"grasas":10.6,"carbohidratos":45.9},
+          "productos": [
+            {"ingrediente":"Plátano","seccion":"Fruta y verdura","cantidad_g":210,"kcal":191.3,"proteinas":2.3,"grasas":0.6,"carbohidratos":44.1},
+            {"ingrediente":"Almendras","seccion":"Despensa","cantidad_g":20,"kcal":114,"proteinas":4.2,"grasas":10,"carbohidratos":1.8}
+          ]
+        },
+        {
+          "nombre": "Cena", "plato": "Merluza al horno con patata", "kcal": 610.9, "macros": {"proteinas":42.4,"grasas":17.5,"carbohidratos":70.9},
+          "productos": [
+            {"ingrediente":"Merluza","seccion":"Carne y pescado","cantidad_g":190,"kcal":154.9,"proteinas":32.3,"grasas":2.8,"carbohidratos":0},
+            {"ingrediente":"Patata","seccion":"Fruta y verdura","cantidad_g":380,"kcal":292.2,"proteinas":7.6,"grasas":0.4,"carbohidratos":64.6},
+            {"ingrediente":"Judías verdes","seccion":"Fruta y verdura","cantidad_g":140,"kcal":37.8,"proteinas":2.5,"grasas":0.3,"carbohidratos":6.3},
+            {"ingrediente":"Aceite de oliva","seccion":"Despensa","cantidad_g":14,"kcal":126,"proteinas":0,"grasas":14,"carbohidratos":0}
+          ]
+        }
+      ]
+    },
+    {
+      "dias": ["Sábado"], "kcal": 2161.7, "macros": {"proteinas":138.8,"grasas":61,"carbohidratos":264.9},
+      "comidas": [
+        {
+          "nombre": "Desayuno", "plato": "Tostadas con aguacate y huevo", "kcal": 507.1, "macros": {"proteinas":26.9,"grasas":20.7,"carbohidratos":53.6},
+          "productos": [
+            {"ingrediente":"Pan integral","seccion":"Despensa","cantidad_g":115,"kcal":274.8,"proteinas":11.5,"grasas":3.5,"carbohidratos":49.4},
+            {"ingrediente":"Huevo","seccion":"Huevos y lácteos","cantidad_g":110,"unidades":2,"kcal":157.1,"proteinas":13.8,"grasas":11,"carbohidratos":0.8},
+            {"ingrediente":"Aguacate","seccion":"Fruta y verdura","cantidad_g":40,"kcal":60.4,"proteinas":0.8,"grasas":6,"carbohidratos":0.8},
+            {"ingrediente":"Tomate cherry","seccion":"Fruta y verdura","cantidad_g":85,"kcal":14.8,"proteinas":0.8,"grasas":0.2,"carbohidratos":2.6}
+          ]
+        },
+        {
+          "nombre": "Comida", "plato": "Pavo con boniato asado y brócoli", "kcal": 803.7, "macros": {"proteinas":61.8,"grasas":15.3,"carbohidratos":104.8},
+          "productos": [
+            {"ingrediente":"Pechuga de pavo","seccion":"Carne y pescado","cantidad_g":205,"kcal":224.5,"proteinas":49.2,"grasas":3.1,"carbohidratos":0},
+            {"ingrediente":"Boniato","seccion":"Fruta y verdura","cantidad_g":490,"kcal":427.8,"proteinas":7.8,"grasas":0.5,"carbohidratos":98},
+            {"ingrediente":"Brócoli","seccion":"Fruta y verdura","cantidad_g":170,"kcal":52.4,"proteinas":4.8,"grasas":0.7,"carbohidratos":6.8},
+            {"ingrediente":"Aceite de oliva","seccion":"Despensa","cantidad_g":11,"kcal":99,"proteinas":0,"grasas":11,"carbohidratos":0}
+          ]
+        },
+        {
+          "nombre": "Merienda", "plato": "Hummus con zanahoria y tortitas", "kcal": 279.5, "macros": {"proteinas":7.3,"grasas":9.1,"carbohidratos":42},
+          "productos": [
+            {"ingrediente":"Hummus","seccion":"Despensa","cantidad_g":50,"kcal":110,"proteinas":3.5,"grasas":8,"carbohidratos":6},
+            {"ingrediente":"Zanahoria","seccion":"Fruta y verdura","cantidad_g":115,"kcal":38.4,"proteinas":1,"grasas":0.2,"carbohidratos":8},
+            {"ingrediente":"Tortitas de maíz","seccion":"Despensa","cantidad_g":35,"kcal":131.1,"proteinas":2.8,"grasas":0.9,"carbohidratos":28}
+          ]
+        },
+        {
+          "nombre": "Cena", "plato": "Tortilla de calabacín con pan", "kcal": 571.4, "macros": {"proteinas":42.8,"grasas":15.9,"carbohidratos":64.5},
+          "productos": [
+            {"ingrediente":"Huevo","seccion":"Huevos y lácteos","cantidad_g":110,"unidades":2,"kcal":157.1,"proteinas":13.8,"grasas":11,"carbohidratos":0.8},
+            {"ingrediente":"Claras de huevo","seccion":"Huevos y lácteos","cantidad_g":120,"kcal":58.3,"proteinas":13.2,"grasas":0.2,"carbohidratos":0.8},
+            {"ingrediente":"Calabacín","seccion":"Fruta y verdura","cantidad_g":190,"kcal":33.3,"proteinas":2.3,"grasas":0.6,"carbohidratos":4.8},
+            {"ingrediente":"Pan integral","seccion":"Despensa","cantidad_g":135,"kcal":322.7,"proteinas":13.5,"grasas":4.1,"carbohidratos":58.1}
+          ]
+        }
+      ]
+    },
+    {
+      "dias": ["Domingo"], "kcal": 2172, "macros": {"proteinas":139.7,"grasas":61,"carbohidratos":266.1},
+      "comidas": [
+        {
+          "nombre": "Desayuno", "plato": "Gachas de avena con plátano", "kcal": 518.4, "macros": {"proteinas":25.3,"grasas":13.3,"carbohidratos":74.5},
+          "productos": [
+            {"ingrediente":"Copos de avena","seccion":"Despensa","cantidad_g":75,"kcal":266.3,"proteinas":9.8,"grasas":5.3,"carbohidratos":45},
+            {"ingrediente":"Plátano","seccion":"Fruta y verdura","cantidad_g":115,"kcal":104.8,"proteinas":1.3,"grasas":0.3,"carbohidratos":24.2},
+            {"ingrediente":"Skyr natural","seccion":"Huevos y lácteos","cantidad_g":100,"kcal":61.8,"proteinas":11,"grasas":0.2,"carbohidratos":4},
+            {"ingrediente":"Almendras","seccion":"Despensa","cantidad_g":15,"kcal":85.5,"proteinas":3.2,"grasas":7.5,"carbohidratos":1.3}
+          ]
+        },
+        {
+          "nombre": "Comida", "plato": "Tofu dorado con arroz y verduras", "kcal": 806.8, "macros": {"proteinas":55.8,"grasas":27.3,"carbohidratos":84.6},
+          "productos": [
+            {"ingrediente":"Tofu firme","seccion":"Despensa","cantidad_g":325,"kcal":442,"proteinas":45.5,"grasas":26,"carbohidratos":6.5},
+            {"ingrediente":"Arroz","seccion":"Despensa","cantidad_g":85,"kcal":294.4,"proteinas":6,"grasas":0.6,"carbohidratos":66.3},
+            {"ingrediente":"Zanahoria","seccion":"Fruta y verdura","cantidad_g":100,"kcal":33.4,"proteinas":0.9,"grasas":0.2,"carbohidratos":7},
+            {"ingrediente":"Brócoli","seccion":"Fruta y verdura","cantidad_g":120,"kcal":37,"proteinas":3.4,"grasas":0.5,"carbohidratos":4.8}
+          ]
+        },
+        {
+          "nombre": "Merienda", "plato": "Naranja, manzana y frutos rojos", "kcal": 225.2, "macros": {"proteinas":3.2,"grasas":0.9,"carbohidratos":50.9},
+          "productos": [
+            {"ingrediente":"Naranja","seccion":"Fruta y verdura","cantidad_g":210,"kcal":85.1,"proteinas":1.9,"grasas":0.2,"carbohidratos":18.9},
+            {"ingrediente":"Manzana","seccion":"Fruta y verdura","cantidad_g":210,"kcal":107.1,"proteinas":0.6,"grasas":0.4,"carbohidratos":25.2},
+            {"ingrediente":"Frutos rojos","seccion":"Fruta y verdura","cantidad_g":85,"kcal":33,"proteinas":0.7,"grasas":0.3,"carbohidratos":6.8}
+          ]
+        },
+        {
+          "nombre": "Cena", "plato": "Ensalada de pollo, garbanzos y feta", "kcal": 621.6, "macros": {"proteinas":55.4,"grasas":19.5,"carbohidratos":56.1},
+          "productos": [
+            {"ingrediente":"Pechuga de pollo","seccion":"Carne y pescado","cantidad_g":105,"kcal":115.5,"proteinas":24.2,"grasas":2.1,"carbohidratos":0},
+            {"ingrediente":"Garbanzos cocidos","seccion":"Despensa","cantidad_g":255,"kcal":343,"proteinas":20.4,"grasas":6.4,"carbohidratos":51},
+            {"ingrediente":"Espinacas","seccion":"Fruta y verdura","cantidad_g":80,"kcal":16.6,"proteinas":2.3,"grasas":0.3,"carbohidratos":1.1},
+            {"ingrediente":"Queso feta","seccion":"Huevos y lácteos","cantidad_g":50,"kcal":126.5,"proteinas":7.5,"grasas":10.5,"carbohidratos":0.5},
+            {"ingrediente":"Tomate cherry","seccion":"Fruta y verdura","cantidad_g":115,"kcal":20,"proteinas":1,"grasas":0.2,"carbohidratos":3.5}
+          ]
+        }
+      ]
+    }
+  ]
+}

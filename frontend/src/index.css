@@ -11,6 +11,13 @@
   --ochre: 200 158 88;
   --clay: 184 88 64;
   --sky: 92 140 172;
+  /* Panel del resultado: oscuro en los dos temas. */
+  --panel: 58 49 40;
+  --panel-ink: 240 230 215;
+  /* La comanda es papel de verdad: no cambia de color con el tema. */
+  --papel: 255 250 240;
+  --papel-borde: 58 49 40;
+  --papel-sombra: 58 49 40;
 
   /* Mobile safe-area */
   --sai-top: env(safe-area-inset-top);
@@ -26,6 +33,11 @@
   --ochre: 226 184 116;
   --clay: 204 110 88;
   --sky: 128 172 200;
+  --panel: 20 16 12;
+  --panel-ink: 240 230 215;
+  --papel: 240 230 212;
+  --papel-borde: 20 16 12;
+  --papel-sombra: 226 110 64;
 }
 
 html,
@@ -75,6 +87,12 @@ input[type="number"] {
   }
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 /* Botones más cómodos a tocar */
 button,
 [role="button"] {
@@ -102,47 +120,28 @@ button,
   }
 }
 
-/* Slider nativo con estética notch (usado para "Ritmo del cambio"). */
-.kcals-range {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 6px;
-  background: rgb(var(--ink) / 0.15);
-  border: 2px solid rgb(var(--ink));
-  border-radius: 0;
+/* Comanda: papel cortado en zigzag. El borde y la sombra siguen el recorte. */
+.papel {
+  filter: drop-shadow(1.5px 0 0 rgb(var(--papel-borde)))
+    drop-shadow(-1.5px 0 0 rgb(var(--papel-borde))) drop-shadow(0 1.5px 0 rgb(var(--papel-borde)))
+    drop-shadow(0 -1.5px 0 rgb(var(--papel-borde))) drop-shadow(4px 4px 0 rgb(var(--papel-sombra)));
 }
-.kcals-range:focus {
-  outline: 2px solid rgb(var(--ember));
-  outline-offset: 2px;
+.papel > div {
+  --d: 7px;
+  background: rgb(var(--papel));
+  color: rgb(58 49 40);
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--d))
+      51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom /
+      calc(2 * var(--d)) 51% repeat-x;
 }
-.kcals-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  background: rgb(var(--ember));
-  border: 2px solid rgb(var(--ink));
-  border-radius: 0;
-  cursor: pointer;
-  margin-top: -10px;
-  box-shadow: 2px 2px 0 0 rgb(var(--ink));
-  transition: transform 0.1s ease;
-}
-.kcals-range::-webkit-slider-thumb:active {
-  transform: translate(2px, 2px);
-  box-shadow: none;
-}
-.kcals-range::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  background: rgb(var(--ember));
-  border: 2px solid rgb(var(--ink));
-  border-radius: 0;
-  cursor: pointer;
-  box-shadow: 2px 2px 0 0 rgb(var(--ink));
-}
-.kcals-range::-moz-range-track {
-  height: 6px;
-  background: rgb(var(--ink) / 0.15);
-  border-radius: 0;
+
+/* Puntos que unen el concepto con su cantidad, como en un recibo. */
+.guia {
+  flex: 1;
+  min-width: 12px;
+  height: 2px;
+  background: radial-gradient(circle, currentColor 1px, transparent 1.2px) 0 0 / 6px 2px repeat-x;
+  opacity: 0.35;
 }
