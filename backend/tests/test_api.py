@@ -12,6 +12,13 @@ from .conftest import ORIGEN_PERMITIDO
 client = TestClient(app)
 
 
+def test_la_raiz_lleva_a_la_documentacion():
+    respuesta = client.get("/", follow_redirects=False)
+
+    assert respuesta.status_code == 307
+    assert respuesta.headers["location"] == "/docs"
+
+
 def test_health():
     assert client.get("/health").json() == {"status": "ok"}
 

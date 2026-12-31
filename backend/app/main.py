@@ -7,7 +7,7 @@ import os
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from starlette.requests import Request
 
 from . import constants
@@ -48,6 +48,12 @@ async def _validation_handler(_: Request, exc: RequestValidationError) -> JSONRe
         for e in exc.errors()
     ]
     return JSONResponse(status_code=422, content={"detalle": mensajes})
+
+
+@app.get("/", include_in_schema=False)
+def raiz() -> RedirectResponse:
+    """La URL principal de la API lleva a su documentación."""
+    return RedirectResponse("/docs")
 
 
 @app.get("/health", tags=["meta"])
