@@ -46,6 +46,17 @@ Calcula, a partir de peso, altura, edad, sexo, nivel y objetivo:
 - Avisos cuando la combinación no tiene mucho sentido (p. ej. volumen
   partiendo de grasa alta o definición con grasa muy baja).
 
+### El menú semanal (mock)
+
+El recorrido es Datos → Plan → Cocina → Menú. En Cocina se responden cinco
+preguntas (súper, comidas, variedad, alergias y gustos) y en Menú aparece la
+semana, con la lista de la compra y la descarga en PDF.
+
+**La IA todavía no está conectada**: siempre se devuelve la misma semana de ejemplo
+([`semana-ejemplo.json`](frontend/src/datos/semana-ejemplo.json)), sin tener en
+cuenta las respuestas. Para conectarla hay que cambiar `generarSemana` en
+[`dieta.ts`](frontend/src/api/dieta.ts).
+
 Todas las fórmulas, multiplicadores y umbrales están en un solo sitio:
 [`backend/app/constants.py`](backend/app/constants.py).
 
@@ -60,9 +71,13 @@ backend/app/
 └── main.py
 
 frontend/src/
-├── App.tsx             # formulario + resultados
-├── components/         # tarjetas, banners, primitives shadcn/ui
-├── api.ts · types.ts · constants.ts
+├── App.tsx             # estado y navegación entre pantallas
+├── pantallas/          # Portada, Datos, Plan, Cocina, Preparando y Menu
+├── components/         # comandas, gráficos y primitives shadcn/ui
+├── api/                # plan.ts (real) y dieta.ts (mock)
+├── datos/              # semana de ejemplo
+├── lib/                # compra, PDF, perfil, rutas y tema
+└── types.ts · constants.ts
 ```
 
 La lista completa de endpoints con sus esquemas está en `/docs` (Swagger UI
