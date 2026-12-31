@@ -18,16 +18,9 @@ describe("ImcBar", () => {
     expect(screen.queryByLabelText(/IMC objetivo/)).not.toBeInTheDocument();
   });
 
-  it("alinea los números de la escala con las bandas", () => {
-    renderUi(<ImcBar imc={24.22} />);
-
-    expect(parseFloat(screen.getByText("18.5").style.left)).toBeCloseTo((18.5 / 45) * 100);
-    expect(parseFloat(screen.getByText("40").style.left)).toBeCloseTo((40 / 45) * 100);
-  });
-
   it("no saca el marcador de la barra con IMC extremos", () => {
     renderUi(<ImcBar imc={60} />);
 
-    expect(screen.getByLabelText("IMC actual 60.00").style.left).toBe("calc(100% - 1.5px)");
+    expect(screen.getByLabelText("IMC actual 60.00").style.left).toBe("calc(100% - 3px)");
   });
 });

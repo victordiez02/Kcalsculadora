@@ -16,9 +16,9 @@ export const NIVELES = [
 ] as const;
 
 export const OBJETIVOS = [
-  { id: "mant", label: "Recomposición" },
-  { id: "def", label: "Definición" },
-  { id: "vol", label: "Volumen" },
+  { id: "mant", label: "Recomposición", hint: "ganar músculo y perder grasa" },
+  { id: "def", label: "Definición", hint: "perder grasa" },
+  { id: "vol", label: "Volumen", hint: "ganar músculo" },
 ] as const;
 
 export const ENFOQUES_RECOMP = [
@@ -28,11 +28,11 @@ export const ENFOQUES_RECOMP = [
 ] as const;
 
 export const AGRESIVIDADES = [
-  { id: "muy_baja", label: "muy baja", dot: "◌" },
-  { id: "baja", label: "baja", dot: "○" },
-  { id: "moderada", label: "moderada", dot: "◐" },
-  { id: "alta", label: "alta", dot: "●" },
-  { id: "muy_alta", label: "muy alta", dot: "◉" },
+  { id: "muy_baja", label: "muy baja" },
+  { id: "baja", label: "baja" },
+  { id: "moderada", label: "moderada" },
+  { id: "alta", label: "alta" },
+  { id: "muy_alta", label: "muy alta" },
 ] as const;
 
 /** Déficit y superávit en % del GET (mínimo y máximo), como en el backend. */
@@ -81,3 +81,36 @@ export const IMC_BANDAS = [
   { tope: 40, label: "Obesidad II", color: "#CC8258" },
   { tope: 45, label: "Obesidad III", color: "#B85542" },
 ] as const;
+
+export const SUPERMERCADOS = [
+  { id: "mercadona", label: "Mercadona" },
+  { id: "carrefour", label: "Carrefour" },
+  { id: "lidl", label: "Lidl" },
+  { id: "dia", label: "Dia" },
+] as const;
+
+export const NUM_COMIDAS = [
+  { id: "3", label: "3", hint: "desayuno, comida y cena" },
+  { id: "4", label: "4", hint: "con merienda" },
+  { id: "5", label: "5", hint: "con media mañana y merienda" },
+] as const;
+
+export const VARIEDADES = [
+  { id: "baja", label: "Poco", hint: "2 menús que se alternan" },
+  { id: "media", label: "Lo justo", hint: "4 menús repartidos" },
+  { id: "alta", label: "Cada día", hint: "7 menús distintos" },
+] as const;
+
+export const INTOLERANCIAS = [
+  { id: "gluten", label: "Gluten" },
+  { id: "lactosa", label: "Lácteos" },
+  { id: "frutos_secos", label: "Frutos secos" },
+  { id: "huevo", label: "Huevo" },
+  { id: "pescado", label: "Pescado" },
+  { id: "marisco", label: "Marisco" },
+  { id: "soja", label: "Soja" },
+  { id: "sesamo", label: "Sésamo" },
+] as const;
+
+export const SUGERENCIAS_EVITAR = ["atún", "brócoli", "espinacas", "legumbres", "tofu", "ternera"];
+export const SUGERENCIAS_FAVORITOS = ["pollo", "salmón", "huevo", "arroz", "aguacate", "avena"];

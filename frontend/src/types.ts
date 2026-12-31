@@ -103,3 +103,63 @@ export interface Detalle {
   perdida_max_etapa: number;
   semanas_max_def: number;
 }
+
+/* Menú semanal. Mismos nombres que la API de dietas (rama feat-diet). */
+
+export type Supermercado = "mercadona" | "carrefour" | "lidl" | "dia";
+export type Variedad = "baja" | "media" | "alta";
+export type Intolerancia =
+  | "gluten"
+  | "lactosa"
+  | "frutos_secos"
+  | "huevo"
+  | "pescado"
+  | "marisco"
+  | "soja"
+  | "sesamo";
+
+export interface PreferenciasDieta {
+  supermercado: Supermercado;
+  num_comidas: 3 | 4 | 5;
+  variedad: Variedad;
+  intolerancias: Intolerancia[];
+  evitar: string[];
+  favoritos: string[];
+}
+
+export interface DietaInput extends PreferenciasDieta {
+  kcal_objetivo: number;
+  macros_objetivo: Macros;
+  objetivo: Objetivo;
+}
+
+export type Seccion = "Fruta y verdura" | "Carne y pescado" | "Huevos y lácteos" | "Despensa";
+
+export interface ProductoMenu extends Macros {
+  ingrediente: string;
+  seccion: Seccion;
+  cantidad_g: number;
+  /** Solo en lo que se cuenta por piezas, como los huevos. */
+  unidades?: number;
+  kcal: number;
+}
+
+export interface ComidaMenu {
+  /** Momento del día: «Desayuno», «Cena»… */
+  nombre: string;
+  plato: string;
+  productos: ProductoMenu[];
+  kcal: number;
+  macros: Macros;
+}
+
+export interface MenuDia {
+  dias: string[];
+  comidas: ComidaMenu[];
+  kcal: number;
+  macros: Macros;
+}
+
+export interface SemanaMenu {
+  menus: MenuDia[];
+}

@@ -13,7 +13,7 @@ const Checkbox = React.forwardRef<
     className={cn(
       "h-5 w-5 shrink-0 border-2 border-ink bg-surface",
       "data-[state=checked]:bg-ember data-[state=checked]:text-white",
-      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-sand",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-sand",
       "disabled:cursor-not-allowed disabled:opacity-60",
       className,
     )}

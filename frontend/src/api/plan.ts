@@ -1,4 +1,4 @@
-import type { CalculoInput, CalculoOutput } from "./types";
+import type { CalculoInput, CalculoOutput } from "@/types";
 
 // En Vercel apunta a la API; en local se usa el proxy de Vite.
 const BASE_URL = import.meta.env.VITE_API_URL || "/api";
