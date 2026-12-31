@@ -27,13 +27,13 @@ function SelloIA({ className }: { className?: string }) {
 }
 
 /** Impresora que va escribiendo platos: enseña lo que hará la IA antes de pulsar. */
-function Impresora() {
+function Impresora({ parada }: { parada: boolean }) {
   const [n, setN] = useState(0);
   useEffect(() => {
-    if (sinMovimiento()) return;
+    if (parada || sinMovimiento()) return;
     const reloj = setInterval(() => setN((x) => (x + 1) % ejemplo.menus.length), CAMBIO_MS);
     return () => clearInterval(reloj);
-  }, []);
+  }, [parada]);
   const { dias, comidas } = ejemplo.menus[n];
 
   return (
@@ -78,20 +78,26 @@ function Impresora() {
 export function TarjetaIA({
   titulo,
   detalle,
+  proximamente = false,
   onClick,
 }: {
   titulo: string;
   detalle: string;
+  /** Todavía no disponible: se ve lo que hará, pero no se puede pulsar. */
+  proximamente?: boolean;
   onClick: () => void;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label={titulo}
+      disabled={proximamente}
+      aria-label={proximamente ? `${titulo}. Próximamente` : titulo}
       className={cn(
-        "group flex h-full min-h-[190px] w-full gap-4 overflow-hidden border-2 border-ink bg-[#C2512A] pl-4 pr-3 text-left text-white shadow-notchSm sm:pl-5 sm:shadow-notch",
-        "transition-[transform,box-shadow] active:translate-x-1 active:translate-y-1 active:shadow-none",
+        "group flex h-full min-h-[190px] w-full gap-4 overflow-hidden border-2 pl-4 pr-3 text-left sm:pl-5",
+        proximamente
+          ? "cursor-not-allowed border-dashed border-ember bg-ember/15 text-ink"
+          : "border-ink bg-[#C2512A] text-white shadow-notchSm transition-[transform,box-shadow] active:translate-x-1 active:translate-y-1 active:shadow-none sm:shadow-notch",
         "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ochre",
       )}
     >
@@ -101,13 +107,21 @@ export function TarjetaIA({
           {titulo}
         </span>
         <span className="mt-2 text-sm leading-snug">{detalle}</span>
-        <ArrowRight
-          size={26}
-          aria-hidden
-          className="mt-auto transition-transform duration-300 group-hover:translate-x-2"
-        />
+        {proximamente ? (
+          <span className="mt-auto pt-3">
+            <span className="inline-block -rotate-3 border-2 border-current px-2.5 py-1 font-mono text-sm font-medium uppercase tracking-wider text-[#a8431f] dark:text-ember">
+              Próximamente
+            </span>
+          </span>
+        ) : (
+          <ArrowRight
+            size={26}
+            aria-hidden
+            className="mt-auto transition-transform duration-300 group-hover:translate-x-2"
+          />
+        )}
       </span>
-      <Impresora />
+      <Impresora parada={proximamente} />
     </button>
   );
 }

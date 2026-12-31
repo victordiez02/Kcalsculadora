@@ -49,7 +49,8 @@ week, with its shopping list and a PDF download.
 
 **The AI is not connected yet**: the app always returns the same sample week
 ([`semana-ejemplo.json`](frontend/src/datos/semana-ejemplo.json)) and ignores the
-answers. To connect it, replace `generarSemana` in
+answers. That is why the AI card is shown as "coming soon": to try the mock,
+set `VITE_IA_ACTIVA=true` in `frontend/.env`. To connect it, replace `generarSemana` in
 [`dieta.ts`](frontend/src/api/dieta.ts).
 
 All formulas, constants and thresholds are centralized in:

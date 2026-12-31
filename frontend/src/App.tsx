@@ -6,6 +6,7 @@ import { calcular } from "@/api/plan";
 import { Cabecera } from "@/components/Cabecera";
 import { ACTIVIDADES_HELMS, ACTIVIDADES_MIFFLIN } from "@/constants";
 import { borrar, guardar, leer } from "@/lib/almacen";
+import { iaActiva } from "@/lib/ia";
 import { aEntrada, PERFIL_INICIAL, validar, type Perfil } from "@/lib/perfil";
 import { useRuta, type Ruta } from "@/lib/use-ruta";
 import { useTheme } from "@/lib/use-theme";
@@ -82,11 +83,17 @@ export default function App() {
     inicio: true,
     datos: true,
     plan: calculo !== null,
-    cocina: calculo !== null,
-    menu: semana !== null,
+    cocina: iaActiva() && calculo !== null,
+    menu: iaActiva() && semana !== null,
   };
   // Un enlace a un paso sin datos lleva al último que sí se puede ver.
-  const ruta = disponibles[pedida] ? pedida : calculo ? "cocina" : "datos";
+  const ruta = disponibles[pedida]
+    ? pedida
+    : disponibles.cocina
+      ? "cocina"
+      : disponibles.plan
+        ? "plan"
+        : "datos";
   const preparando = paso !== null;
 
   useEffect(() => guardar(CLAVE_PERFIL, perfil), [perfil]);
@@ -212,7 +219,7 @@ export default function App() {
             <>
               {ruta === "inicio" && (
                 <Portada
-                  tieneMenu={semana !== null}
+                  tieneMenu={disponibles.menu}
                   onEmpezar={() => ir("datos")}
                   onVerMenu={() => ir("menu")}
                 />
@@ -233,7 +240,7 @@ export default function App() {
                   entrada={calculo.entrada}
                   revelar={revelar}
                   onRevelado={terminarRevelado}
-                  tieneMenu={semana !== null}
+                  tieneMenu={disponibles.menu}
                   onSeguir={() => (semana ? ir("menu") : irACocina())}
                 />
               )}

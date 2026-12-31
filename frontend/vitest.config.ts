@@ -9,7 +9,7 @@ export default mergeConfig(
       environment: "jsdom",
       setupFiles: "./src/test/setup.ts",
       // Los tests no deben depender de lo que haya en frontend/.env.
-      env: { VITE_API_URL: "" },
+      env: { VITE_API_URL: "", VITE_IA_ACTIVA: "true" },
     },
   }),
 );

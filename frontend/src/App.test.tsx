@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as dieta from "@/api/dieta";
 import * as api from "@/api/plan";
@@ -256,5 +256,31 @@ describe("cocina y menú", () => {
     await otra.usuario.click(screen.getByRole("tab", { name: "Compra" }));
 
     expect(screen.getByRole("checkbox", { name: /Salmón/ })).toBeChecked();
+  });
+});
+
+describe("con la IA en «Próximamente»", () => {
+  beforeEach(() => vi.stubEnv("VITE_IA_ACTIVA", ""));
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("enseña la tarjeta desactivada y cierra la cocina y el menú", async () => {
+    const { pulsar } = await montar();
+    await pulsar("Calcular");
+
+    expect(
+      await screen.findByRole("button", { name: "Que la IA prepare tu menú. Próximamente" }),
+    ).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Cocina" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Menú" })).toBeDisabled();
+  });
+
+  it("un enlace directo a la cocina lleva al plan", async () => {
+    const primera = await montar();
+    await primera.pulsar("Calcular");
+    primera.unmount();
+
+    await montar("#/cocina");
+
+    expect(await screen.findByRole("heading", { name: /Tu plan de/ })).toBeInTheDocument();
   });
 });

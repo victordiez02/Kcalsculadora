@@ -8,6 +8,7 @@ import { Pantalla } from "@/components/Pantalla";
 import { Button } from "@/components/ui/button";
 import ejemplo from "@/datos/semana-ejemplo.json";
 import { entero } from "@/lib/formato";
+import { iaActiva } from "@/lib/ia";
 import type { SemanaMenu } from "@/types";
 
 const MUESTRA = (ejemplo as SemanaMenu).menus[1];
@@ -30,8 +31,9 @@ export function Portada({ tieneMenu, onEmpezar, onVerMenu }: Props) {
             De tus calorías a la mesa.
           </p>
           <p className="mt-3 max-w-[46ch] leading-relaxed text-ink/80">
-            Calculamos cuánto necesitas comer y la IA lo convierte en una semana de platos: con los
-            gramos de cada ingrediente, la lista de la compra y un PDF para la nevera.
+            {iaActiva()
+              ? "Calculamos cuánto necesitas comer y la IA lo convierte en una semana de platos: con los gramos de cada ingrediente, la lista de la compra y un PDF para la nevera."
+              : "Calculamos cuánto necesitas comer, con tus calorías y macros. Próximamente, la IA lo convertirá en una semana de platos con la lista de la compra y un PDF para la nevera."}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Button onClick={tieneMenu ? onVerMenu : onEmpezar}>

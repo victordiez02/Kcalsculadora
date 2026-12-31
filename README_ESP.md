@@ -54,7 +54,9 @@ semana, con la lista de la compra y la descarga en PDF.
 
 **La IA todavía no está conectada**: siempre se devuelve la misma semana de ejemplo
 ([`semana-ejemplo.json`](frontend/src/datos/semana-ejemplo.json)), sin tener en
-cuenta las respuestas. Para conectarla hay que cambiar `generarSemana` en
+cuenta las respuestas. Por eso la tarjeta de la IA
+aparece como «Próximamente»: para probar el mock, define `VITE_IA_ACTIVA=true` en
+`frontend/.env`. Para conectarla hay que cambiar `generarSemana` en
 [`dieta.ts`](frontend/src/api/dieta.ts).
 
 Todas las fórmulas, multiplicadores y umbrales están en un solo sitio:

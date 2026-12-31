@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/dialog";
 import { OBJETIVOS } from "@/constants";
 import { decimal, entero, minuscula, sinMovimiento } from "@/lib/formato";
+import { iaActiva } from "@/lib/ia";
 import { cn } from "@/lib/utils";
 import type { CalculoInput, CalculoOutput } from "@/types";
 
@@ -179,6 +180,7 @@ export function Plan({ data, entrada, revelar, onRevelado, tieneMenu, onSeguir }
                   ? "Tu semana, la compra y el PDF."
                   : `Una semana de platos para tus ${entero(data.calorias_recomendadas)} kcal.`
               }
+              proximamente={!iaActiva()}
               onClick={onSeguir}
             />
           </motion.div>
