@@ -1,106 +1,84 @@
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { Card } from "@/components/ui/card";
 import { IMC_BANDAS } from "@/constants";
+import { num } from "@/lib/formato";
+import { cn } from "@/lib/utils";
 
 interface Props {
   imc: number;
   imcObjetivo?: number | null;
 }
 
-const SCALE_MAX = 45;
+const MIN = 14;
+const MAX = 45;
 
-function clamp(v: number) {
-  return Math.min(Math.max(v, 0), SCALE_MAX);
-}
+const posicion = (v: number) => ((Math.min(Math.max(v, MIN), MAX) - MIN) / (MAX - MIN)) * 100;
 
 export function ImcBar({ imc, imcObjetivo }: Props) {
-  const pctActual = (clamp(imc) / SCALE_MAX) * 100;
-  const showObjetivo =
+  const conObjetivo =
     imcObjetivo != null && Number.isFinite(imcObjetivo) && Math.abs(imcObjetivo - imc) >= 0.05;
-  const pctObjetivo = showObjetivo ? (clamp(imcObjetivo) / SCALE_MAX) * 100 : 0;
+  const banda = IMC_BANDAS.find((b) => imc < b.tope) ?? IMC_BANDAS[IMC_BANDAS.length - 1];
 
   return (
-    <Card className="p-5">
-      <div className="flex items-baseline justify-between mb-3">
-        <h3 className="font-display text-xl font-semibold">Índice de masa corporal</h3>
-        <div className="font-mono text-sm uppercase tracking-wider text-ink/60">
-          IMC = <span className="text-ink font-medium">{imc.toFixed(2)}</span>
-        </div>
-      </div>
+    <div>
+      <h3 className="text-lg font-bold">
+        IMC de {num(imc)}: {banda.label.toLowerCase()}
+      </h3>
+      <p className="mt-1 text-muted-foreground">
+        Relaciona peso y altura, sin distinguir músculo de grasa.
+        {conObjetivo && ` Al terminar la etapa sería de ${num(imcObjetivo)}.`}
+      </p>
 
-      <div className="relative h-12 border-2 border-ink flex">
-        {IMC_BANDAS.map((b, i) => {
-          const prev = i === 0 ? 0 : IMC_BANDAS[i - 1].tope;
-          const width = ((b.tope - prev) / SCALE_MAX) * 100;
-          return (
-            <div
-              key={b.label}
-              className="relative h-full border-r border-ink/40 last:border-r-0 flex items-center justify-center"
-              style={{ width: `${width}%`, background: b.color }}
-            >
-              <span
-                className="text-[10px] font-mono uppercase tracking-wider px-1 text-center leading-tight"
-                style={{ color: "rgb(26 24 21 / 0.8)" }}
-              >
-                {b.label}
-              </span>
-            </div>
-          );
-        })}
-
-        {showObjetivo && (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <div
-                className="absolute top-[-8px] bottom-[-8px] w-[3px] bg-ember cursor-help"
-                style={{ left: `calc(${pctObjetivo}% - 1.5px)` }}
-                aria-label={`IMC objetivo ${imcObjetivo!.toFixed(2)}`}
-              >
-                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 bg-ember" />
-              </div>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">Objetivo · IMC {imcObjetivo!.toFixed(2)}</TooltipContent>
-          </Tooltip>
+      <div className="relative mt-5 flex h-4 gap-0.5">
+        {IMC_BANDAS.map((b, i) => (
+          <div
+            key={b.label}
+            title={b.label}
+            className={cn(
+              "h-full",
+              i === 0 && "rounded-l-full",
+              i === IMC_BANDAS.length - 1 && "rounded-r-full",
+            )}
+            style={{
+              width: `${posicion(b.tope) - (i === 0 ? 0 : posicion(IMC_BANDAS[i - 1].tope))}%`,
+              background: b.color,
+            }}
+          />
+        ))}
+        {conObjetivo && (
+          <span
+            role="img"
+            aria-label={`IMC objetivo ${num(imcObjetivo)}`}
+            className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-foreground bg-yema"
+            style={{ left: `${posicion(imcObjetivo)}%` }}
+          />
         )}
-
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <div
-              className="absolute top-[-8px] bottom-[-8px] w-[3px] bg-ink ring-1 ring-sand cursor-help"
-              style={{ left: `calc(${pctActual}% - 1.5px)` }}
-              aria-label={`IMC actual ${imc.toFixed(2)}`}
-            >
-              <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 bg-ink ring-1 ring-sand" />
-            </div>
-          </TooltipTrigger>
-          <TooltipContent side="top">Actual · IMC {imc.toFixed(2)}</TooltipContent>
-        </Tooltip>
+        <span
+          role="img"
+          aria-label={`IMC actual ${num(imc)}`}
+          className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-card bg-foreground"
+          style={{ left: `${posicion(imc)}%` }}
+        />
       </div>
-
-      <div className="relative mt-2 h-4 font-mono text-[10px] text-ink/50">
-        <span className="absolute left-0">0</span>
+      <div className="relative mt-2 h-5 text-sm text-muted-foreground tabular-nums">
         {IMC_BANDAS.slice(0, -1).map((b) => (
           <span
             key={b.tope}
             className="absolute -translate-x-1/2"
-            style={{ left: `${(b.tope / SCALE_MAX) * 100}%` }}
+            style={{ left: `${posicion(b.tope)}%` }}
           >
-            {b.tope}
+            {num(b.tope)}
           </span>
         ))}
-        <span className="absolute right-0">{SCALE_MAX}+</span>
       </div>
-
-      {showObjetivo && (
-        <div className="mt-3 flex items-center gap-4 font-mono text-[10px] uppercase tracking-wider text-ink/60">
-          <span className="flex items-center gap-1.5">
-            <span className="inline-block w-3 h-[3px] bg-ink" /> actual
+      {conObjetivo && (
+        <p className="mt-2 flex gap-5 text-sm">
+          <span className="flex items-center gap-2">
+            <span className="size-3 rounded-full bg-foreground" /> Ahora
           </span>
-          <span className="flex items-center gap-1.5">
-            <span className="inline-block w-3 h-[3px] bg-ember" /> objetivo
+          <span className="flex items-center gap-2">
+            <span className="size-3 rounded-full border-2 border-foreground bg-yema" /> Al terminar
           </span>
-        </div>
+        </p>
       )}
-    </Card>
+    </div>
   );
 }

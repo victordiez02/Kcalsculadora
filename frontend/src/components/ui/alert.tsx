@@ -4,33 +4,29 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const alertVariants = cva(
-  "relative w-full border-2 px-3 sm:px-4 py-3 flex items-start gap-3 [&>svg]:shrink-0 [&>svg]:mt-0.5",
+  "flex w-full items-start gap-3 rounded-xl bg-card px-4 py-3.5 [&>svg]:mt-px [&>svg]:shrink-0",
   {
     variants: {
       variant: {
-        info: "bg-sky/10 border-sky text-sky",
-        warning: "bg-ochre/15 border-ochre text-clay",
-        danger: "bg-ember/15 border-ember text-ember",
+        info: "[&>svg]:text-info",
+        warning: "bg-accent [&>svg]:text-aviso",
+        danger: "border-2 border-destructive [&>svg]:text-destructive",
       },
     },
     defaultVariants: { variant: "info" },
   },
 );
 
-const Alert = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof alertVariants>
->(({ className, variant, ...props }, ref) => (
-  <div ref={ref} role="alert" className={cn(alertVariants({ variant }), className)} {...props} />
-));
-Alert.displayName = "Alert";
+function Alert({
+  className,
+  variant,
+  ...props
+}: React.ComponentProps<"div"> & VariantProps<typeof alertVariants>) {
+  return <div role="alert" className={cn(alertVariants({ variant }), className)} {...props} />;
+}
 
-const AlertDescription = React.forwardRef<
-  HTMLParagraphElement,
-  React.HTMLAttributes<HTMLParagraphElement>
->(({ className, ...props }, ref) => (
-  <p ref={ref} className={cn("text-sm leading-snug text-ink", className)} {...props} />
-));
-AlertDescription.displayName = "AlertDescription";
+function AlertDescription({ className, ...props }: React.ComponentProps<"p">) {
+  return <p className={cn("max-w-[100ch] text-[0.95rem] leading-snug", className)} {...props} />;
+}
 
 export { Alert, AlertDescription };

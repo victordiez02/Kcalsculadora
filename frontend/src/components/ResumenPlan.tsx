@@ -1,4 +1,4 @@
-import { Card } from "@/components/ui/card";
+import { entero, num } from "@/lib/formato";
 import type { CalculoOutput } from "@/types";
 
 interface Props {
@@ -6,108 +6,83 @@ interface Props {
   pesoActual: number;
 }
 
+const SIGNO = { reducir: "−", aumentar: "+", mantener: "±" } as const;
+
 export function ResumenPlan({ data, pesoActual }: Props) {
-  const { ajuste_recomendado: ar } = data;
+  const { ajuste_recomendado: ar, semanas_necesarias: semanas } = data;
   return (
-    <Card className="p-6 relative">
-      <span className="absolute -top-3 left-5 bg-sand px-3 font-mono text-[10px] uppercase tracking-[0.25em] text-ink/60">
-        resumen del plan
-      </span>
-
-      <div className="grid grid-cols-2 gap-6 mb-5">
-        <Stat
-          label="Peso al terminar"
-          value={`${data.peso_objetivo} kg`}
-          hint={`actual: ${pesoActual} kg`}
-        />
-        <Stat
-          label="Duración estimada"
-          value={data.semanas_necesarias != null ? `${data.semanas_necesarias} sem` : "—"}
-          hint={
-            data.semanas_necesarias == null
-              ? "sin cambio de peso previsto"
-              : `mínimo recomendado: ${data.semanas_minimas} sem`
-          }
-        />
-        <Stat
-          label="Ajuste calórico"
-          value={`${data.tipo_ajuste === "reducir" ? "−" : data.tipo_ajuste === "aumentar" ? "+" : "±"}${data.ajuste_calorico} kcal`}
-          hint="kcal/día respecto al GET"
-        />
-        <Stat
-          label="Ganancia muscular"
-          value={`${data.ganancia_muscular_kg} kg`}
-          hint="estimada en el periodo"
-        />
-        {data.perdida_grasa_kg > 0 && (
-          <Stat
-            label="Pérdida de grasa"
-            value={`${data.perdida_grasa_kg} kg`}
-            hint="estimada en el periodo"
-          />
-        )}
-        {data.ganancia_grasa_kg > 0 && (
-          <Stat
-            label="Grasa ganada"
-            value={`${data.ganancia_grasa_kg} kg`}
-            hint="estimada en el periodo"
-          />
-        )}
-      </div>
-
-      {data.semanas_necesarias != null && (
-        <p className="text-sm leading-relaxed text-ink/80 border-t-2 border-ink/10 pt-4">
-          Se planifica un cambio de{" "}
-          <strong>{Math.abs(pesoActual - data.peso_objetivo).toFixed(1)} kg</strong> en{" "}
-          <strong>{data.semanas_necesarias} semanas</strong> (
-          {Math.round(Math.abs(data.detalle.cambio_semanal_kg) * 1000)} g/semana), hasta un{" "}
-          <strong>{data.grasa_objetivo}% de grasa corporal</strong>.
+    <div>
+      {semanas != null ? (
+        <>
+          <div className="flex items-end justify-between gap-4">
+            <Extremo titulo="Hoy" peso={pesoActual} />
+            <Extremo titulo="Al terminar" peso={data.peso_objetivo} derecha />
+          </div>
+          <div className="mt-4 flex items-center gap-3" aria-hidden>
+            <span className="size-4 rounded-full bg-foreground" />
+            <span className="h-1 grow rounded-full bg-border" />
+            <span className="rounded-full bg-yema px-4 py-1.5 font-semibold text-yema-tinta">
+              {num(semanas)} semanas
+            </span>
+            <span className="h-1 grow rounded-full bg-border" />
+            <span className="size-4 rounded-full border-4 border-foreground bg-yema" />
+          </div>
+          <p className="mt-5 max-w-[65ch] text-lg leading-relaxed">
+            Un cambio de {num(Math.abs(pesoActual - data.peso_objetivo))} kg en {num(semanas)}{" "}
+            semanas, a unos {entero(Math.abs(data.detalle.cambio_semanal_kg) * 1000)} g por semana.
+            Terminarías con un {num(data.grasa_objetivo)} % de grasa corporal.
+          </p>
+        </>
+      ) : (
+        <p className="text-lg leading-relaxed">
+          Sin cambio de peso previsto: te mantienes en {num(data.peso_objetivo, 2)} kg.
         </p>
       )}
 
+      <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t pt-6 sm:grid-cols-3">
+        <Dato
+          label="Frente a tu gasto"
+          valor={`${SIGNO[data.tipo_ajuste]}${entero(data.ajuste_calorico)} kcal`}
+        />
+        <Dato label="Músculo ganado" valor={`${num(data.ganancia_muscular_kg)} kg`} />
+        {data.perdida_grasa_kg > 0 && (
+          <Dato label="Grasa perdida" valor={`${num(data.perdida_grasa_kg)} kg`} />
+        )}
+        {data.ganancia_grasa_kg > 0 && (
+          <Dato label="Grasa ganada" valor={`${num(data.ganancia_grasa_kg)} kg`} />
+        )}
+      </dl>
+
       {ar && (
-        <div className="mt-5 border-2 border-ochre bg-ochre/10 p-4">
-          <h4 className="font-display text-lg font-semibold mb-1">Ajuste recomendado</h4>
-          <p className="text-sm mb-3">{ar.motivo}</p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm font-mono">
-            <div>
-              <div className="text-[10px] uppercase tracking-wider text-ink/60">Calorías</div>
-              <div className="text-base font-semibold">{ar.calorias} kcal/día</div>
-            </div>
-            <div>
-              <div className="text-[10px] uppercase tracking-wider text-ink/60">Δ vs GET</div>
-              <div className="text-base font-semibold">±{ar.delta_kcal_dia} kcal</div>
-            </div>
-            <div>
-              <div className="text-[10px] uppercase tracking-wider text-ink/60">Mín. semanas</div>
-              <div className="text-base font-semibold">{ar.semanas_minimas}</div>
-            </div>
-            <div>
-              <div className="text-[10px] uppercase tracking-wider text-ink/60">Ritmo</div>
-              <div className="text-base font-semibold">{ar.gramos_por_semana} g/sem</div>
-            </div>
-          </div>
-          <div className="mt-3 grid grid-cols-3 gap-3 text-xs font-mono">
-            <div>P · {ar.macros.proteinas} g</div>
-            <div>G · {ar.macros.grasas} g</div>
-            <div>C · {ar.macros.carbohidratos} g</div>
-          </div>
-        </div>
+        <section className="mt-7 rounded-xl bg-accent p-5">
+          <h3 className="text-lg font-bold">Una versión más suave</h3>
+          <p className="mt-1 max-w-[70ch]">{ar.motivo}</p>
+          <p className="mt-3 max-w-[70ch] tabular-nums">
+            <strong>{entero(ar.calorias)} kcal al día</strong> durante al menos {ar.semanas_minimas}{" "}
+            semanas, a {entero(ar.gramos_por_semana)} g por semana: {num(ar.macros.proteinas)} g de
+            proteínas, {num(ar.macros.grasas)} g de grasas y {num(ar.macros.carbohidratos)} g de
+            carbohidratos.
+          </p>
+        </section>
       )}
-    </Card>
+    </div>
   );
 }
 
-function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
+function Extremo({ titulo, peso, derecha }: { titulo: string; peso: number; derecha?: boolean }) {
+  return (
+    <div className={derecha ? "text-right" : undefined}>
+      <div className="text-muted-foreground">{titulo}</div>
+      <div className="font-display text-3xl sm:text-5xl">{num(peso)} kg</div>
+    </div>
+  );
+}
+
+function Dato({ label, valor }: { label: string; valor: string }) {
   return (
     <div>
-      <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/60 mb-1">
-        {label}
-      </div>
-      <div className="font-display font-semibold text-ink leading-none tabular-nums text-3xl">
-        {value}
-      </div>
-      {hint && <div className="font-mono text-xs text-ink/50 mt-1">{hint}</div>}
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="mt-0.5 text-xl font-bold tabular-nums">{valor}</dd>
     </div>
   );
 }

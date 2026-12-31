@@ -19,6 +19,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   window.localStorage.clear();
+  window.history.replaceState(null, "", "/");
   document.documentElement.classList.remove("dark");
   vi.useRealTimers();
   vi.restoreAllMocks();

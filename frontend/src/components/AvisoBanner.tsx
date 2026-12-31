@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { AlertTriangle, Info, XCircle, type LucideIcon } from "lucide-react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -13,11 +12,9 @@ const ICONS: Record<Aviso["nivel"], LucideIcon> = {
 export function AvisoBanner({ aviso }: { aviso: Aviso }) {
   const Icon = ICONS[aviso.nivel];
   return (
-    <motion.div initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }}>
-      <Alert variant={aviso.nivel}>
-        <Icon size={22} />
-        <AlertDescription>{aviso.mensaje}</AlertDescription>
-      </Alert>
-    </motion.div>
+    <Alert variant={aviso.nivel}>
+      <Icon size={20} aria-hidden />
+      <AlertDescription>{aviso.mensaje}</AlertDescription>
+    </Alert>
   );
 }

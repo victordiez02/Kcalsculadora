@@ -7,14 +7,14 @@ import { renderUi } from "@/test/render";
 
 describe("ResumenPlan", () => {
   it("resume el plan y el ritmo semanal", () => {
-    renderUi(<ResumenPlan data={crearResultado()} pesoActual={70} />);
+    const { container } = renderUi(<ResumenPlan data={crearResultado()} pesoActual={70} />);
 
-    expect(screen.getByText("63.52 kg")).toBeInTheDocument();
-    expect(screen.getByText("16 sem")).toBeInTheDocument();
+    expect(screen.getByText("70 kg")).toBeInTheDocument();
+    expect(screen.getByText("63,5 kg")).toBeInTheDocument();
     expect(screen.getByText("−446 kcal")).toBeInTheDocument();
-    expect(screen.getByText("Pérdida de grasa")).toBeInTheDocument();
-    expect(screen.getByText(/g\/semana/)).toHaveTextContent("405 g/semana");
-    expect(screen.queryByText("Ajuste recomendado")).not.toBeInTheDocument();
+    expect(screen.getByText("Grasa perdida")).toBeInTheDocument();
+    expect(container).toHaveTextContent("6,5 kg en 16 semanas, a unos 405 g por semana");
+    expect(screen.queryByText("Una versión más suave")).not.toBeInTheDocument();
   });
 
   it.each([
@@ -29,14 +29,17 @@ describe("ResumenPlan", () => {
   });
 
   it("indica que no hay duración cuando no se puede calcular", () => {
-    const data = crearResultado({ semanas_necesarias: null, perdida_grasa_kg: 0 });
+    const data = crearResultado({
+      semanas_necesarias: null,
+      perdida_grasa_kg: 0,
+      peso_objetivo: 70,
+    });
 
-    renderUi(<ResumenPlan data={data} pesoActual={70} />);
+    const { container } = renderUi(<ResumenPlan data={data} pesoActual={70} />);
 
-    expect(screen.getByText("—")).toBeInTheDocument();
-    expect(screen.getByText("sin cambio de peso previsto")).toBeInTheDocument();
-    expect(screen.queryByText("Pérdida de grasa")).not.toBeInTheDocument();
-    expect(screen.queryByText(/g\/semana/)).not.toBeInTheDocument();
+    expect(container).toHaveTextContent("Sin cambio de peso previsto: te mantienes en 70 kg");
+    expect(screen.queryByText("Grasa perdida")).not.toBeInTheDocument();
+    expect(container).not.toHaveTextContent("por semana");
   });
 
   it("muestra la grasa ganada en volumen", () => {
@@ -45,7 +48,7 @@ describe("ResumenPlan", () => {
     renderUi(<ResumenPlan data={data} pesoActual={70} />);
 
     expect(screen.getByText("Grasa ganada")).toBeInTheDocument();
-    expect(screen.getByText("1.9 kg")).toBeInTheDocument();
+    expect(screen.getByText("1,9 kg")).toBeInTheDocument();
   });
 
   it("muestra el ajuste recomendado", () => {
@@ -62,8 +65,8 @@ describe("ResumenPlan", () => {
 
     renderUi(<ResumenPlan data={data} pesoActual={70} />);
 
-    expect(screen.getByText("Ajuste recomendado")).toBeInTheDocument();
+    expect(screen.getByText("Una versión más suave")).toBeInTheDocument();
     expect(screen.getByText("Se suaviza el déficit.")).toBeInTheDocument();
-    expect(screen.getByText("2216 kcal/día")).toBeInTheDocument();
+    expect(screen.getByText("2216 kcal al día")).toBeInTheDocument();
   });
 });

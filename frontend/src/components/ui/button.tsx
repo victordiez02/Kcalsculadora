@@ -1,29 +1,26 @@
 import * as React from "react";
-import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
+import { Slot } from "radix-ui";
 
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 border-2 border-ink transition select-none " +
-    "active:translate-x-[2px] active:translate-y-[2px] active:shadow-none " +
-    "disabled:opacity-60 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0 " +
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-sand",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap select-none " +
+    "transition-[background-color,color,scale] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-55 " +
+    "[&_svg]:shrink-0 [&_svg]:size-[1.15em]",
   {
     variants: {
       variant: {
-        primary:
-          "bg-ember text-white hover:bg-clay font-display font-semibold shadow-notchSm sm:shadow-notch",
-        ghost:
-          "bg-surface text-ink hover:bg-sand font-mono uppercase tracking-wider shadow-notchSm",
-        segment: "bg-surface text-ink hover:bg-sand/60 font-mono uppercase tracking-wider border-0",
-        segmentActiveDark: "bg-ink text-sand font-mono uppercase tracking-wider border-0",
-        segmentActiveEmber: "bg-ember text-white font-mono uppercase tracking-wider border-0",
+        primary: "bg-primary text-primary-foreground hover:bg-primary/88",
+        yema: "bg-yema text-yema-tinta hover:bg-[#ffd769]",
+        outline: "border-2 border-control bg-transparent hover:bg-muted",
+        ghost: "hover:bg-muted",
       },
       size: {
-        md: "px-5 py-3 text-base sm:text-lg min-h-[48px]",
-        sm: "px-4 py-2.5 text-sm min-h-[44px]",
-        seg: "py-2.5 px-1 text-xs sm:text-sm min-h-[44px]",
+        lg: "min-h-14 px-7 text-lg",
+        md: "min-h-11 px-5 text-base",
+        sm: "min-h-10 px-4 text-sm",
+        icon: "size-11 text-lg",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },
@@ -36,11 +33,10 @@ interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button";
-    return (
-      <Comp ref={ref} className={cn(buttonVariants({ variant, size }), className)} {...props} />
-    );
+  ({ className, variant, size, asChild = false, type = "button", ...props }, ref) => {
+    const clases = cn(buttonVariants({ variant, size }), className);
+    if (asChild) return <Slot.Root ref={ref} className={clases} {...props} />;
+    return <button ref={ref} type={type} className={clases} {...props} />;
   },
 );
 Button.displayName = "Button";

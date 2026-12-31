@@ -1,88 +1,67 @@
-import { Card } from "@/components/ui/card";
+import { motion } from "motion/react";
+
+import { entero, num } from "@/lib/formato";
+import { cn } from "@/lib/utils";
 import type { Macros } from "@/types";
+
+const FILAS = [
+  { id: "proteinas", label: "Proteínas", kcalPorGramo: 4, color: "bg-proteinas" },
+  { id: "grasas", label: "Grasas", kcalPorGramo: 9, color: "bg-grasas" },
+  { id: "carbohidratos", label: "Carbohidratos", kcalPorGramo: 4, color: "bg-carbohidratos" },
+] as const;
 
 interface Props {
   macros: Macros;
-  calorias: number;
+  /** Con objetivo, las barras indican cuánto se cumple; sin él, el reparto. */
+  objetivo?: Macros;
+  sobrePanel?: boolean;
 }
 
-export function MacrosCard({ macros, calorias }: Props) {
-  const kcalProt = macros.proteinas * 4;
-  const kcalGra = macros.grasas * 9;
-  const kcalCarb = macros.carbohidratos * 4;
-  const total = Math.max(kcalProt + kcalGra + kcalCarb, 1);
-
-  const items = [
-    {
-      label: "Proteínas",
-      g: macros.proteinas,
-      kcal: kcalProt,
-      color: "#B05542",
-      mark: "P",
-    },
-    {
-      label: "Grasas",
-      g: macros.grasas,
-      kcal: kcalGra,
-      color: "#D4A852",
-      mark: "G",
-    },
-    {
-      label: "Carbohidratos",
-      g: macros.carbohidratos,
-      kcal: kcalCarb,
-      color: "#4C8059",
-      mark: "C",
-    },
-  ];
+export function MacrosCard({ macros, objetivo, sobrePanel }: Props) {
+  const total = Math.max(
+    FILAS.reduce((s, f) => s + macros[f.id] * f.kcalPorGramo, 0),
+    1,
+  );
+  const suave = sobrePanel ? "text-panel-suave" : "text-muted-foreground";
 
   return (
-    <Card className="p-5">
-      <div className="flex items-baseline justify-between mb-4">
-        <h3 className="font-display text-xl font-semibold">Macronutrientes</h3>
-        <span className="font-mono text-xs uppercase tracking-wider text-ink/60">
-          {Math.round(calorias)} kcal/día
-        </span>
-      </div>
-
-      <div className="flex h-3 border-2 border-ink mb-4">
-        {items.map((it) => (
-          <div
-            key={it.label}
-            style={{
-              width: `${(it.kcal / total) * 100}%`,
-              background: it.color,
-            }}
-            className="border-r-2 border-ink last:border-r-0"
-          />
-        ))}
-      </div>
-
-      <ul className="space-y-3">
-        {items.map((it) => (
-          <li key={it.label} className="flex items-center gap-4">
-            <div
-              className="w-9 h-9 border-2 border-ink flex items-center justify-center font-display text-lg font-semibold text-white"
-              style={{ background: it.color }}
-            >
-              {it.mark}
+    <ul className="space-y-4">
+      {FILAS.map(({ id, label, kcalPorGramo, color }) => {
+        const kcal = macros[id] * kcalPorGramo;
+        const pct = objetivo
+          ? (macros[id] / Math.max(objetivo[id], 1)) * 100
+          : (kcal / total) * 100;
+        return (
+          <li key={id}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+              <span className="font-semibold">{label}</span>
+              <span className={cn("text-sm tabular-nums", suave)}>
+                {objetivo
+                  ? `${entero(macros[id])} de ${entero(objetivo[id])} g`
+                  : `${entero(kcal)} kcal, ${entero(pct)} %`}
+              </span>
             </div>
-            <div className="flex-1">
-              <div className="font-mono text-xs uppercase tracking-wider text-ink/60">
-                {it.label}
+            <div className="mt-1.5 flex items-center gap-4">
+              {!objetivo && (
+                <span className="w-24 shrink-0 font-display text-2xl">{num(macros[id])} g</span>
+              )}
+              <div
+                className={cn(
+                  "h-2.5 grow overflow-hidden rounded-full",
+                  sobrePanel ? "bg-white/15" : "bg-muted",
+                )}
+              >
+                <motion.div
+                  className={cn("h-full rounded-full", color)}
+                  initial={false}
+                  animate={{ width: `${Math.min(pct, 100)}%` }}
+                  transition={{ type: "spring", stiffness: 120, damping: 20 }}
+                />
               </div>
-              <div className="flex items-baseline gap-3">
-                <span className="font-display text-2xl font-semibold">{it.g.toFixed(1)}</span>
-                <span className="font-mono text-xs text-ink/60">g/día</span>
-                <span className="font-mono text-xs text-ink/40">· {Math.round(it.kcal)} kcal</span>
-              </div>
-            </div>
-            <div className="font-mono text-sm text-ink/70 tabular-nums">
-              {Math.round((it.kcal / total) * 100)}%
             </div>
           </li>
-        ))}
-      </ul>
-    </Card>
+        );
+      })}
+    </ul>
   );
 }

@@ -5,8 +5,8 @@
  */
 
 export const SEXOS = [
-  { id: "M", label: "Masculino" },
-  { id: "F", label: "Femenino" },
+  { id: "M", label: "Hombre" },
+  { id: "F", label: "Mujer" },
 ] as const;
 
 export const NIVELES = [
@@ -16,9 +16,13 @@ export const NIVELES = [
 ] as const;
 
 export const OBJETIVOS = [
-  { id: "mant", label: "Recomposición" },
-  { id: "def", label: "Definición" },
-  { id: "vol", label: "Volumen" },
+  { id: "def", label: "Definición", hint: "Perder grasa conservando el músculo" },
+  {
+    id: "mant",
+    label: "Recomposición",
+    hint: "Ganar músculo y perder grasa a la vez, más despacio",
+  },
+  { id: "vol", label: "Volumen", hint: "Ganar músculo aceptando algo de grasa" },
 ] as const;
 
 export const ENFOQUES_RECOMP = [
@@ -28,11 +32,11 @@ export const ENFOQUES_RECOMP = [
 ] as const;
 
 export const AGRESIVIDADES = [
-  { id: "muy_baja", label: "muy baja", dot: "◌" },
-  { id: "baja", label: "baja", dot: "○" },
-  { id: "moderada", label: "moderada", dot: "◐" },
-  { id: "alta", label: "alta", dot: "●" },
-  { id: "muy_alta", label: "muy alta", dot: "◉" },
+  { id: "muy_baja", label: "muy baja" },
+  { id: "baja", label: "baja" },
+  { id: "moderada", label: "moderada" },
+  { id: "alta", label: "alta" },
+  { id: "muy_alta", label: "muy alta" },
 ] as const;
 
 /** Déficit y superávit en % del GET (mínimo y máximo), como en el backend. */
@@ -81,3 +85,36 @@ export const IMC_BANDAS = [
   { tope: 40, label: "Obesidad II", color: "#CC8258" },
   { tope: 45, label: "Obesidad III", color: "#B85542" },
 ] as const;
+
+export const SUPERMERCADOS = [
+  { id: "mercadona", label: "Mercadona" },
+  { id: "carrefour", label: "Carrefour" },
+  { id: "lidl", label: "Lidl" },
+  { id: "dia", label: "Dia" },
+] as const;
+
+export const NUM_COMIDAS = [
+  { id: "3", label: "3 comidas", hint: "desayuno, comida y cena" },
+  { id: "4", label: "4 comidas", hint: "añade merienda" },
+  { id: "5", label: "5 comidas", hint: "añade media mañana y merienda" },
+] as const;
+
+export const VARIEDADES = [
+  { id: "baja", label: "Cocinar poco", hint: "2 menús que se alternan" },
+  { id: "media", label: "Término medio", hint: "4 menús repartidos" },
+  { id: "alta", label: "Cada día distinto", hint: "7 menús diferentes" },
+] as const;
+
+export const INTOLERANCIAS = [
+  { id: "gluten", label: "Gluten" },
+  { id: "lactosa", label: "Lácteos" },
+  { id: "frutos_secos", label: "Frutos secos" },
+  { id: "huevo", label: "Huevo" },
+  { id: "pescado", label: "Pescado" },
+  { id: "marisco", label: "Marisco" },
+  { id: "soja", label: "Soja" },
+  { id: "sesamo", label: "Sésamo" },
+] as const;
+
+export const SUGERENCIAS_EVITAR = ["atún", "brócoli", "espinacas", "legumbres", "tofu", "ternera"];
+export const SUGERENCIAS_FAVORITOS = ["pollo", "salmón", "huevo", "arroz", "aguacate", "avena"];

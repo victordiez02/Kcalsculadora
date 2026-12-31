@@ -72,7 +72,7 @@ describe("Explicacion", () => {
     const { container } = renderExplicacion(data, "mant");
 
     expect(container).toHaveTextContent("250 kcal/día (tope)");
-    expect(container).toHaveTextContent("2545.9 − 250 = 2296 kcal/día");
+    expect(container).toHaveTextContent("2545,9 − 250 = 2296 kcal/día");
   });
 
   it("explica el mínimo de calorías cuando recorta el déficit", () => {
@@ -99,9 +99,9 @@ describe("Explicacion", () => {
   it("explica la duración y el peso final a partir del déficit", () => {
     const { container } = renderExplicacion(base, "def");
 
-    expect(container).toHaveTextContent("= 70 − 52.5 / 0.88 = 10.34 kg");
-    expect(container).toHaveTextContent("= 70 − 446 × 7 × 16 / 7700 = 63.52 kg");
-    expect(container).toHaveTextContent("Grasa = cambio de peso − músculo = −7.51 kg");
+    expect(container).toHaveTextContent("= 70 − 52,5 / 0,88 = 10,34 kg");
+    expect(container).toHaveTextContent("= 70 − 446 × 7 × 16 / 7700 = 63,52 kg");
+    expect(container).toHaveTextContent("Grasa = cambio de peso − músculo = −7,51 kg");
   });
 
   it("no muestra una proyección si no hay etapa que planificar", () => {
@@ -118,7 +118,9 @@ describe("Explicacion", () => {
   it("no muestra la fórmula de grasa si la ha introducido el usuario", () => {
     const { container } = renderExplicacion(base, "def");
 
-    expect(screen.getByText("% de grasa corporal")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "2. % de grasa corporal", hidden: true }),
+    ).toBeInTheDocument();
     expect(container).toHaveTextContent("Se usa directamente");
     expect(container).not.toHaveTextContent("Deurenberg");
   });

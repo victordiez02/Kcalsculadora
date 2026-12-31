@@ -1,148 +1,176 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* Paleta de mercado: berenjena, yema, tomate y arándano. */
 :root {
   color-scheme: light;
-  --sand: 234 224 207;
-  --ink: 58 49 40;
-  --surface: 248 240 225;
-  --ember: 210 94 52;
-  --ochre: 200 158 88;
-  --clay: 184 88 64;
-  --sky: 92 140 172;
-
-  /* Mobile safe-area */
-  --sai-top: env(safe-area-inset-top);
-  --sai-bottom: env(safe-area-inset-bottom);
+  --background: #f6f3f7;
+  --foreground: #32143a;
+  --card: #ffffff;
+  --muted: #ece5ee;
+  --muted-foreground: #6b5272;
+  --border: #d9cddd;
+  --control: #927a99;
+  --primary: #3d1747;
+  --primary-foreground: #ffffff;
+  --accent: #fff0c2;
+  --ring: #5468c9;
+  --destructive: #b92a18;
+  --aviso: #8a5a00;
+  --info: #3f52b0;
+  /* Panel oscuro con el resultado y campo de color de la portada. */
+  --panel: #3d1747;
+  --panel-suave: #cdb7d3;
+  --portada: #ffc93c;
+  --portada-tinta: #32143a;
+  /* Un color fijo por macro en toda la aplicación. */
+  --proteinas: #d93a26;
+  --grasas: #e0a100;
+  --carbohidratos: #5468c9;
 }
 
 .dark {
   color-scheme: dark;
-  --sand: 36 30 24;
-  --ink: 240 230 215;
-  --surface: 58 49 40;
-  --ember: 226 110 64;
-  --ochre: 226 184 116;
-  --clay: 204 110 88;
-  --sky: 128 172 200;
+  --background: #1d0c23;
+  --foreground: #f7eef9;
+  --card: #2b1533;
+  --muted: #38203f;
+  --muted-foreground: #c0abc7;
+  --border: #4b3054;
+  --control: #8f7698;
+  --primary: #ffc93c;
+  --primary-foreground: #32143a;
+  --accent: #4a3420;
+  --ring: #a3b0ff;
+  --destructive: #ff8d7b;
+  --aviso: #ffc93c;
+  --info: #a9b5ff;
+  --panel: #38183f;
+  --portada: #38183f;
+  --portada-tinta: #fff3cf;
+  --proteinas: #e8563f;
+  --grasas: #cc9716;
+  --carbohidratos: #7284e8;
 }
 
-html,
-body,
-#root {
-  height: 100%;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-control: var(--control);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-aviso: var(--aviso);
+  --color-info: var(--info);
+  --color-panel: var(--panel);
+  --color-panel-suave: var(--panel-suave);
+  --color-portada: var(--portada);
+  --color-portada-tinta: var(--portada-tinta);
+  --color-proteinas: var(--proteinas);
+  --color-grasas: var(--grasas);
+  --color-carbohidratos: var(--carbohidratos);
+  --color-yema: #ffc93c;
+  --color-yema-tinta: #32143a;
+
+  --font-display: "Caprasimo", "Cooper Black", Georgia, serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-}
-
-body {
-  @apply bg-sand text-ink font-body antialiased;
-  background-image: radial-gradient(rgb(var(--ink) / 0.06) 1px, transparent 1px);
-  background-size: 22px 22px;
-  background-position: 0 0;
-  overscroll-behavior-y: contain;
-  padding-top: var(--sai-top);
-  padding-bottom: var(--sai-bottom);
-}
-
-/* Inputs nativos pulidos en móvil */
-input,
-button,
-select,
-textarea {
-  font: inherit;
-}
-
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-input[type="number"] {
-  -moz-appearance: textfield;
-}
-
-/* iOS Safari hace zoom al focus si la fuente <16px */
-@media (max-width: 640px) {
-  input,
-  select,
-  textarea {
-    font-size: 16px;
-  }
-}
-
-/* Botones más cómodos a tocar */
-button,
-[role="button"] {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Scrollbar discreto (adaptado a tema) */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-thumb {
-  background: rgb(var(--ink) / 0.25);
-  border-radius: 0;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--ink) / 0.45);
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer base {
   * {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
+
+  p {
+    @apply text-pretty;
+  }
+
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Los títulos reciben el foco al cambiar de pantalla, sin marcarlo. */
+  h1:focus {
+    outline: none;
+  }
+
+  input[type="number"] {
+    appearance: textfield;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-/* Slider nativo con estética notch (usado para "Ritmo del cambio"). */
-.kcals-range {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 6px;
-  background: rgb(var(--ink) / 0.15);
-  border: 2px solid rgb(var(--ink));
-  border-radius: 0;
+@page {
+  size: A4;
+  margin: 14mm;
 }
-.kcals-range:focus {
-  outline: 2px solid rgb(var(--ember));
-  outline-offset: 2px;
-}
-.kcals-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  background: rgb(var(--ember));
-  border: 2px solid rgb(var(--ink));
-  border-radius: 0;
-  cursor: pointer;
-  margin-top: -10px;
-  box-shadow: 2px 2px 0 0 rgb(var(--ink));
-  transition: transform 0.1s ease;
-}
-.kcals-range::-webkit-slider-thumb:active {
-  transform: translate(2px, 2px);
-  box-shadow: none;
-}
-.kcals-range::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  background: rgb(var(--ember));
-  border: 2px solid rgb(var(--ink));
-  border-radius: 0;
-  cursor: pointer;
-  box-shadow: 2px 2px 0 0 rgb(var(--ink));
-}
-.kcals-range::-moz-range-track {
-  height: 6px;
-  background: rgb(var(--ink) / 0.15);
-  border-radius: 0;
+
+@media print {
+  :root,
+  .dark {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #32143a;
+    --muted: #ece5ee;
+    --muted-foreground: #6b5272;
+    --border: #d9cddd;
+    --proteinas: #d93a26;
+    --grasas: #e0a100;
+    --carbohidratos: #5468c9;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
 }
