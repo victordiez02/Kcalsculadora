@@ -1,4 +1,17 @@
 {
   // index.css usa las directivas @tailwind y @apply de Tailwind.
-  "css.lint.unknownAtRules": "ignore"
+  "css.lint.unknownAtRules": "ignore",
+
+  // El editor abre la raíz del repo: aquí se le indica dónde están el código Python y sus
+  // librerías (ruta de Windows y de Linux/macOS), para que no dependa del intérprete elegido.
+  "basedpyright.analysis.extraPaths": [
+    "backend",
+    "backend/.venv/Lib/site-packages",
+    "backend/.venv/lib/python3.13/site-packages"
+  ],
+  "python.analysis.extraPaths": [
+    "backend",
+    "backend/.venv/Lib/site-packages",
+    "backend/.venv/lib/python3.13/site-packages"
+  ]
 }
