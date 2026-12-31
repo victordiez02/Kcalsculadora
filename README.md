@@ -5,110 +5,109 @@
 <h1 align="center">Kcalsculadora</h1>
 
 <p align="center">
-  How much to eat to cut, build muscle or recomp.<br/>
-  Fill in your details and get your plan right away, no sign-up.
+  Cuánto comer para definir, ganar músculo o recomponer.<br/>
+  Rellenas tus datos y tienes tu plan al momento, sin registro.
 </p>
 
 <p align="center">
-  <a href="https://kcalsculadora.vercel.app/"><img src="https://img.shields.io/badge/Open%20the%20app-d25e34?style=for-the-badge" alt="Open the app"></a>
+  <a href="https://kcalsculadora.vercel.app/"><img src="https://img.shields.io/badge/Abrir%20la%20app-d25e34?style=for-the-badge" alt="Abrir la app"></a>
   &nbsp;
-  <a href="https://kcalsculadora-backend.vercel.app/docs"><img src="https://img.shields.io/badge/See%20the%20API-3b3129?style=for-the-badge" alt="See the API"></a>
+  <a href="https://kcalsculadora-backend.vercel.app/docs"><img src="https://img.shields.io/badge/Ver%20la%20API-3b3129?style=for-the-badge" alt="Ver la API"></a>
 </p>
 
 <p align="center">
-  <a href="README_ESP.md">Español</a> · <b>English</b><br/>
-  <sub>The app itself is in Spanish.</sub>
+  <b>Español</b> · <a href="README_ENG.md">English</a>
 </p>
 
 <p align="center">
   <a href="https://kcalsculadora.vercel.app/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/capturas/plan-oscuro.png">
-      <img src="docs/capturas/plan-claro.png" alt="Plan screen: daily calories, macros, phase length and body composition" width="100%">
+      <img src="docs/capturas/plan-claro.png" alt="Pantalla del plan: calorías al día, macros, duración de la etapa y composición corporal" width="100%">
     </picture>
   </a>
 </p>
 
-## How it works
+## Cómo funciona
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/capturas/datos-oscuro.png">
-        <img src="docs/capturas/datos-claro.png" alt="Form with body data, training and goal">
+        <img src="docs/capturas/datos-claro.png" alt="Ficha con los datos del cuerpo, el entrenamiento y el objetivo">
       </picture>
-      <p align="center"><b>Fill in your details</b><br/>Body, training and goal.</p>
+      <p align="center"><b>Rellenas tu ficha</b><br/>Cuerpo, entrenamiento y objetivo.</p>
     </td>
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/capturas/calculo-oscuro.png">
-        <img src="docs/capturas/calculo-claro.png" alt="Step-by-step breakdown of each calculation">
+        <img src="docs/capturas/calculo-claro.png" alt="Explicación paso a paso de cada cálculo">
       </picture>
-      <p align="center"><b>Check the maths</b><br/>Every result, with its formula and your numbers.</p>
+      <p align="center"><b>Revisas las cuentas</b><br/>Cada resultado, con su fórmula y tus números.</p>
     </td>
   </tr>
 </table>
 
 ```mermaid
 flowchart LR
-    A["Your details"] --> B["What you burn<br/>rest × activity"]
-    B --> C["Your calories<br/>based on your goal"]
-    C --> D["Your macros"]
-    C --> E["Duration and<br/>final weight"]
+    A["Tu ficha"] --> B["Lo que gastas<br/>reposo × actividad"]
+    B --> C["Tus calorías<br/>según el objetivo"]
+    C --> D["Tus macros"]
+    C --> E["Duración y<br/>peso final"]
     style C fill:#d25e34,stroke:#3b3129,color:#fff
 ```
 
-## What you get
+## Qué te llevas
 
-| In your plan            | What you see                                                           |
-| ----------------------- | ---------------------------------------------------------------------- |
-| **Calories and macros** | Daily kcal and grams of protein, fat and carbs.                        |
-| **Your path**           | How many weeks the phase lasts and where you end up.                   |
-| **Your body today**     | BMI, body fat (estimated if you don't know it) and lean mass.          |
-| **Safe limits**         | A deficit never takes you below 1200 kcal (women) or 1500 (men), and is never applied to minors or if underweight. |
+| En tu plan            | Qué ves                                                                     |
+| --------------------- | --------------------------------------------------------------------------- |
+| **Calorías y macros** | Kcal al día y gramos de proteína, grasa y carbohidratos.                    |
+| **Tu camino**         | Cuántas semanas dura la etapa y cómo la terminas.                           |
+| **Tu cuerpo hoy**     | IMC, % de grasa (estimado si no lo sabes) y masa magra.                     |
+| **Límites seguros**   | El déficit nunca te baja de 1200 kcal (mujer) o 1500 (hombre), y no se aplica a menores ni con bajo peso. |
 
-> **Coming soon:** AI will turn your plan into a week of meals, with its shopping list.
+> **Próximamente:** una IA convertirá tu plan en una semana de platos, con su lista de la compra.
 
-The formulas come from Mifflin-St Jeor, Deurenberg and Eric Helms. Every value
-lives in [`constants.py`](backend/app/constants.py).
+Las fórmulas son las de Mifflin-St Jeor, Deurenberg y Eric Helms. Todos los
+valores están en [`constants.py`](backend/app/constants.py).
 
-## Under the hood
+## Por dentro
 
-A **React + TypeScript** web app that calls a **Python (FastAPI)** API, both
-deployed on Vercel.
+Una web en **React + TypeScript** que consulta una API en **Python (FastAPI)**,
+las dos publicadas en Vercel.
 
 <details>
-<summary><b>Run it locally</b></summary>
+<summary><b>Ejecutarlo en local</b></summary>
 <br/>
 
-You need Python 3.13, Node 24, pnpm 9+ (`corepack enable`) and GNU Make. From the root:
+Necesitas Python 3.13, Node 24, pnpm 9+ (`corepack enable`) y GNU Make. Desde la raíz:
 
 ```bash
-make entorno   # install the dependencies
-make back      # API at http://localhost:8000
-make front     # web app at http://localhost:5173 (in another terminal)
+make entorno   # instala las dependencias
+make back      # API en http://localhost:8000
+make front     # web en http://localhost:5173 (en otra terminal)
 ```
 
-No `.env` file is needed. To check the code: `make test`, `make lint` and `make format`.
+No hace falta ningún `.env`. Para comprobar el código: `make test`, `make lint` y `make format`.
 
 </details>
 
 <details>
-<summary><b>Deploy it</b></summary>
+<summary><b>Publicarlo</b></summary>
 <br/>
 
-Two Vercel projects from this repository:
+Son dos proyectos de Vercel sobre este repositorio:
 
-| Root directory | Environment variable                                |
-| -------------- | --------------------------------------------------- |
-| `frontend/`    | `VITE_API_URL`: public URL of the API               |
-| `backend/`     | `ALLOWED_ORIGINS`: web origins, separated by commas |
+| Directorio raíz | Variable de entorno                                  |
+| --------------- | ---------------------------------------------------- |
+| `frontend/`     | `VITE_API_URL`: URL pública de la API                |
+| `backend/`      | `ALLOWED_ORIGINS`: orígenes web, separados por comas |
 
 </details>
 
 ---
 
 <p align="center">
-  Made by <a href="https://github.com/victordiez02">Víctor Díez</a> · <a href="LICENSE.txt">License</a>
+  Hecho por <a href="https://github.com/victordiez02">Víctor Díez</a> · <a href="LICENSE.txt">Licencia</a>
 </p>
