@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ChefHat } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
+import { BotonIA } from "@/components/BotonIA";
 import { Corte, Linea, Papel, Riel } from "@/components/Comanda";
 import { Eleccion } from "@/components/Eleccion";
 import { ListaAlimentos } from "@/components/ListaAlimentos";
@@ -198,7 +199,7 @@ export function Cocina({ kcal, macros, prefs, onCambiar, onGenerar, error, paso,
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             )}
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap-reverse items-center justify-between gap-3">
               <Button
                 variant="ghost"
                 className="text-sm"
@@ -208,9 +209,7 @@ export function Cocina({ kcal, macros, prefs, onCambiar, onGenerar, error, paso,
                 <ArrowLeft size={18} /> Atrás
               </Button>
               {ultima ? (
-                <Button key="crear" onClick={onGenerar}>
-                  <ChefHat size={22} /> Crear mi menú
-                </Button>
+                <BotonIA onClick={onGenerar}>Crear mi menú</BotonIA>
               ) : (
                 <Button key="siguiente" onClick={() => irA(paso + 1)}>
                   Siguiente <ArrowRight size={20} />

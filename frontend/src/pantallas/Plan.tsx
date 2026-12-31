@@ -1,9 +1,10 @@
 import { useEffect } from "react";
-import { ArrowRight, ChefHat, FunctionSquare } from "lucide-react";
+import { FunctionSquare } from "lucide-react";
 import { LayoutGroup, motion } from "motion/react";
 
 import { AvisoPrincipal, Consejos } from "@/components/Avisos";
 import { Ayuda } from "@/components/Ayuda";
+import { TarjetaIA } from "@/components/BotonIA";
 import { Contador } from "@/components/Contador";
 import { Explicacion } from "@/components/Explicacion";
 import { ImcBar } from "@/components/ImcBar";
@@ -101,30 +102,19 @@ export function Plan({ data, entrada, revelar, onRevelado, tieneMenu, onSeguir }
                 </DialogBody>
               </DialogContent>
             </Dialog>
-            <Button size="sm" className="flex-1 text-base" onClick={onSeguir}>
-              {tieneMenu ? (
-                <>
-                  Ver mi menú <ArrowRight size={18} />
-                </>
-              ) : (
-                <>
-                  <ChefHat size={20} /> Convertirlo en menú
-                </>
-              )}
-            </Button>
           </div>
         </div>
 
         <AvisoPrincipal data={data} />
 
-        <div className="grid flex-1 gap-4 alto:gap-5 lg:grid-cols-12 lg:grid-rows-[1.15fr_1fr]">
+        <div className="grid flex-1 gap-4 alto:gap-5 lg:grid-cols-12 lg:grid-rows-[1.15fr_1fr] alto:grid-rows-[1fr_1fr]">
           {revelar ? (
-            <div className="lg:col-span-7" />
+            <div className="order-first lg:order-none lg:col-span-7" />
           ) : (
             <motion.div
               layoutId="panel"
               transition={{ duration: 0.6, ease: [0.3, 0, 0.1, 1] }}
-              className="z-10 border-2 border-ink bg-panel text-panel-ink shadow-notchSm sm:shadow-notch lg:col-span-7"
+              className="order-first z-10 lg:order-none border-2 border-ink bg-panel text-panel-ink shadow-notchSm sm:shadow-notch lg:col-span-7"
             >
               <PanelCalorias data={data} />
             </motion.div>
@@ -136,11 +126,11 @@ export function Plan({ data, entrada, revelar, onRevelado, tieneMenu, onSeguir }
           <Pieza
             orden={2}
             titulo={esPrimeraEtapa(data, imcObjetivo) ? "Tu camino: primera etapa" : "Tu camino"}
-            className="lg:col-span-7"
+            className="lg:col-span-4"
           >
             <ResumenPlan data={data} pesoActual={entrada.peso} />
           </Pieza>
-          <Pieza orden={3} titulo="Tu cuerpo hoy" className="lg:col-span-5">
+          <Pieza orden={3} titulo="Tu cuerpo hoy" className="lg:col-span-4">
             <div className="flex flex-1 flex-col justify-between gap-4">
               <dl className="grid grid-cols-3 gap-3">
                 <Dato nombre="IMC">
@@ -176,6 +166,22 @@ export function Plan({ data, entrada, revelar, onRevelado, tieneMenu, onSeguir }
               <ImcBar imc={data.imc} imcObjetivo={imcObjetivo} />
             </div>
           </Pieza>
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.45, ease: [0.2, 0.7, 0.3, 1] }}
+            className="order-first lg:order-none lg:col-span-4"
+          >
+            <TarjetaIA
+              titulo={tieneMenu ? "Ver el menú que hizo la IA" : "Que la IA prepare tu menú"}
+              detalle={
+                tieneMenu
+                  ? "Tu semana, la compra y el PDF."
+                  : `Una semana de platos para tus ${entero(data.calorias_recomendadas)} kcal.`
+              }
+              onClick={onSeguir}
+            />
+          </motion.div>
         </div>
       </Pantalla>
     </LayoutGroup>

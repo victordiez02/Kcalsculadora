@@ -29,7 +29,10 @@ export function ImcBar({ imc, imcObjetivo }: Props) {
               background: b.color,
             }}
           >
-            {b.label}
+            <span className="lg:hidden xl:inline">{b.label}</span>
+            <span className="hidden lg:inline xl:hidden" aria-hidden>
+              {b.label.replace("Obesidad", "Ob.").replace("Sobrepeso", "Sobre")}
+            </span>
           </div>
         ))}
         {objetivo !== null && (

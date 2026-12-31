@@ -55,7 +55,13 @@ export function ResumenPlan({ data, pesoActual }: { data: CalculoOutput; pesoAct
             : "Sin cambios"}
         </Dato>
         <Dato nombre="Ritmo">
-          {ritmo > 0 ? `${entero(ritmo)} g/semana` : "Peso estable"}
+          {ritmo > 0 ? (
+            <span className="whitespace-nowrap">
+              {entero(ritmo)} <span className="font-body text-xs font-normal">g/semana</span>
+            </span>
+          ) : (
+            "Peso estable"
+          )}
           {conPlazo && <Nota>Mínimo {data.semanas_minimas} semanas</Nota>}
         </Dato>
       </dl>

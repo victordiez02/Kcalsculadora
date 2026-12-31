@@ -170,9 +170,9 @@ describe("cocina y menú", () => {
   async function hastaElMenu() {
     const app = await montar();
     await app.pulsar("Calcular");
-    await app.pulsar("Convertirlo en menú");
+    await app.pulsar("Que la IA prepare tu menú");
     for (let i = 0; i < 4; i++) await app.pulsar("Siguiente");
-    await app.pulsar("Crear mi menú");
+    await app.pulsar(/Crear mi menú/);
     await screen.findByRole("heading", { name: "Tu semana" });
     return app;
   }
@@ -180,7 +180,7 @@ describe("cocina y menú", () => {
   it("recorre las preguntas y las apunta en el pedido", async () => {
     const { usuario, pulsar } = await montar();
     await pulsar("Calcular");
-    await pulsar("Convertirlo en menú");
+    await pulsar("Que la IA prepare tu menú");
     const pedido = screen.getByRole("complementary", { name: "Tu pedido" });
 
     await usuario.click(screen.getByRole("radio", { name: "Lidl" }));
@@ -213,9 +213,9 @@ describe("cocina y menú", () => {
       });
     const { pulsar } = await montar();
     await pulsar("Calcular");
-    await pulsar("Convertirlo en menú");
+    await pulsar("Que la IA prepare tu menú");
     for (let i = 0; i < 4; i++) await pulsar("Siguiente");
-    await pulsar("Crear mi menú");
+    await pulsar(/Crear mi menú/);
 
     await pulsar("Cancelar");
 
@@ -223,7 +223,7 @@ describe("cocina y menú", () => {
       await screen.findByRole("heading", { name: "¿Qué te gusta y qué no?" }),
     ).toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    await pulsar("Crear mi menú");
+    await pulsar(/Crear mi menú/);
     expect(await screen.findByRole("heading", { name: "Tu semana" })).toBeInTheDocument();
     expect(generar).toHaveBeenCalledTimes(2);
   });
