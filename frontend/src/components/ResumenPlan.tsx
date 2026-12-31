@@ -35,6 +35,7 @@ export function ResumenPlan({ data, pesoActual }: { data: CalculoOutput; pesoAct
       <dl className="mt-3 grid grid-cols-3 gap-3 border-t-2 border-ink/15 pt-3">
         <Dato nombre="Grasa">
           {data.perdida_grasa_kg > 0 ? `−${decimal(data.perdida_grasa_kg)} kg` : "Sin pérdida"}
+          <Nota>Meta: {decimal(data.grasa_objetivo)} % corporal</Nota>
         </Dato>
         <Dato nombre="Músculo">
           {data.ganancia_muscular_kg > 0
@@ -43,6 +44,7 @@ export function ResumenPlan({ data, pesoActual }: { data: CalculoOutput; pesoAct
         </Dato>
         <Dato nombre="Ritmo">
           {conPlazo ? `${entero((diferencia * 1000) / semanas)} g/semana` : "Sin plazo"}
+          {data.semanas_minimas > 0 && <Nota>Mínimo {data.semanas_minimas} semanas</Nota>}
         </Dato>
       </dl>
     </div>
@@ -70,6 +72,11 @@ export function Dato({ nombre, children }: { nombre: React.ReactNode; children: 
       </dd>
     </div>
   );
+}
+
+/** Aclaración pequeña bajo un dato. */
+export function Nota({ children }: { children: React.ReactNode }) {
+  return <span className="block font-body text-xs font-normal text-ink/75">{children}</span>;
 }
 
 export function Alternativa({ ajuste: a }: { ajuste: AjusteRecomendado }) {

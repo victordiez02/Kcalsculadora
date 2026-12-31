@@ -205,6 +205,7 @@ export function Datos({ perfil: p, onCambiar, onCalcular, onReiniciar, cargando,
                       items={ENFOQUES_RECOMP.map((e) => ({
                         id: e.id,
                         label: e.label,
+                        hint: e.hint,
                         icon: ICONO_ENFOQUE[e.id],
                       }))}
                     />

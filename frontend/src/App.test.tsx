@@ -63,6 +63,8 @@ describe("datos y plan", () => {
     });
     expect(await screen.findByRole("heading", { name: "Calorías al día" })).toBeInTheDocument();
     expect(screen.getByText("2.179")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /TMB/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /GET/ })).toBeInTheDocument();
   });
 
   it("envía los datos que introduce el usuario", async () => {

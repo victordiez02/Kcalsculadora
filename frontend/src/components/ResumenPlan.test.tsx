@@ -15,7 +15,8 @@ describe("ResumenPlan", () => {
     expect(container).toHaveTextContent("En 20,7 semanas59,1kg");
     expect(container).toHaveTextContent("Grasa−10,9 kg");
     expect(container).toHaveTextContent("Músculo+1,7 kg");
-    expect(container).toHaveTextContent("526 g/semana");
+    expect(container).toHaveTextContent("Meta: 10 % corporal");
+    expect(container).toHaveTextContent("526 g/semanaMínimo 10 semanas");
   });
 
   it("indica que no hay plazo cuando no se puede calcular", () => {
