@@ -1,167 +1,114 @@
 <p align="center">
-  <img src="frontend/public/logo.svg" alt="Kcalsculadora" width="100" />
+  <img src="frontend/public/logo.svg" alt="" width="88" />
 </p>
 
 <h1 align="center">Kcalsculadora</h1>
 
 <p align="center">
-  Nutrition planning platform for cutting, recomposition and bulking phases.<br/>
-  Calculates calories, macronutrients, target weight and estimated phase duration based on body composition, training level and fitness goals.
+  How much to eat to cut, build muscle or recomp.<br/>
+  Fill in your details and get your plan right away, no sign-up.
 </p>
 
 <p align="center">
-  <a href="https://kcalsculadora.vercel.app/"><img src="https://img.shields.io/badge/Open%20App-e46c44?style=for-the-badge" alt="Open App"></a>
+  <a href="https://kcalsculadora.vercel.app/"><img src="https://img.shields.io/badge/Open%20the%20app-d25e34?style=for-the-badge" alt="Open the app"></a>
   &nbsp;
-  <a href="https://kcalsculadora-backend.vercel.app/docs"><img src="https://img.shields.io/badge/API%20Docs-1f2937?style=for-the-badge" alt="API Docs"></a>
+  <a href="https://kcalsculadora-backend.vercel.app/docs"><img src="https://img.shields.io/badge/See%20the%20API-3b3129?style=for-the-badge" alt="See the API"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white" />
-  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Tailwind-3-38BDF8?logo=tailwindcss&logoColor=white" />
-  <img src="https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white" />
+  <a href="README_ESP.md">Español</a> · <b>English</b><br/>
+  <sub>The app itself is in Spanish.</sub>
 </p>
 
----
+<p align="center">
+  <a href="https://kcalsculadora.vercel.app/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/capturas/plan-oscuro.png">
+      <img src="docs/capturas/plan-claro.png" alt="Plan screen: daily calories, macros, phase length and body composition" width="100%">
+    </picture>
+  </a>
+</p>
 
-## Overview
+## How it works
 
-Kcalsculadora is a full-stack web application built with React, TypeScript and FastAPI.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/capturas/datos-oscuro.png">
+        <img src="docs/capturas/datos-claro.png" alt="Form with body data, training and goal">
+      </picture>
+      <p align="center"><b>Fill in your details</b><br/>Body, training and goal.</p>
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/capturas/calculo-oscuro.png">
+        <img src="docs/capturas/calculo-claro.png" alt="Step-by-step breakdown of each calculation">
+      </picture>
+      <p align="center"><b>Check the maths</b><br/>Every result, with its formula and your numbers.</p>
+    </td>
+  </tr>
+</table>
 
-The project translates established nutrition and body composition formulas into modular and testable backend components exposed through a single aggregation endpoint (`/plan`). The frontend consumes this endpoint and presents a complete nutrition plan based on the user's profile and goals.
-
-Given a user's weight, height, age, sex, training level and objective, the application calculates:
-
-- Body fat percentage using the Deurenberg equation (including an adjusted variant for users over 36 years old).
-- Basal Metabolic Rate (Mifflin-St Jeor) and Total Daily Energy Expenditure adjusted by activity level.
-- Daily calorie and macronutrient targets.
-- Phase duration, final weight and body composition from the energy balance (7700 kcal/kg). Cuts are split into phases of up to 16 weeks or 10% of body weight.
-- Safety limits: no deficit below 1200/1500 kcal (women/men), for minors, or when underweight.
-- Contextual warnings when the selected objective may not be appropriate for the user's body composition.
-
-### Weekly menu (mock)
-
-The flow is Data → Plan → Kitchen → Menu. The kitchen step asks five questions
-(supermarket, meals, variety, allergies and tastes) and the menu step shows the
-week, with its shopping list and a PDF download.
-
-**The AI is not connected yet**: the app always returns the same sample week
-([`semana-ejemplo.json`](frontend/src/datos/semana-ejemplo.json)) and ignores the
-answers. That is why the AI card is shown as "coming soon": to try the mock,
-set `VITE_IA_ACTIVA=true` in `frontend/.env`. To connect it, replace `generarSemana` in
-[`dieta.ts`](frontend/src/api/dieta.ts).
-
-All formulas, constants and thresholds are centralized in:
-
-```text
-backend/app/constants.py
+```mermaid
+flowchart LR
+    A["Your details"] --> B["What you burn<br/>rest × activity"]
+    B --> C["Your calories<br/>based on your goal"]
+    C --> D["Your macros"]
+    C --> E["Duration and<br/>final weight"]
+    style C fill:#d25e34,stroke:#3b3129,color:#fff
 ```
 
----
+## What you get
 
-## Key Features
+| In your plan            | What you see                                                           |
+| ----------------------- | ---------------------------------------------------------------------- |
+| **Calories and macros** | Daily kcal and grams of protein, fat and carbs.                        |
+| **Your path**           | How many weeks the phase lasts and where you end up.                   |
+| **Your body today**     | BMI, body fat (estimated if you don't know it) and lean mass.          |
+| **Safe limits**         | A deficit never takes you below 1200 kcal (women) or 1500 (men), and is never applied to minors or if underweight. |
 
-- Full-stack architecture using React, TypeScript and FastAPI.
-- Modular backend design with atomic calculation services.
-- Centralized business rules and nutrition formulas.
-- Single aggregation endpoint for complete nutrition planning.
-- Input validation through Pydantic schemas.
-- Interactive frontend for data entry and result visualization.
+> **Coming soon:** AI will turn your plan into a week of meals, with its shopping list.
 
----
+The formulas come from Mifflin-St Jeor, Deurenberg and Eric Helms. Every value
+lives in [`constants.py`](backend/app/constants.py).
 
-## Architecture
+## Under the hood
 
-```text
-backend/app/
-├── constants.py        # formulas, multipliers and thresholds
-├── schemas.py          # Pydantic models
-├── core/               # calculation modules and plan orchestrator
-├── routers/            # atomic endpoints and aggregated /plan endpoint
-└── main.py
+A **React + TypeScript** web app that calls a **Python (FastAPI)** API, both
+deployed on Vercel.
 
-frontend/src/
-├── App.tsx             # state and navigation between screens
-├── pantallas/          # one component per screen
-├── components/         # kitchen tickets, charts and shadcn/ui primitives
-├── api/                # plan.ts (real) and dieta.ts (mock)
-├── datos/              # sample week
-├── lib/                # shopping list, PDF, profile, routes and theme
-├── types.ts
-└── constants.ts
-```
+<details>
+<summary><b>Run it locally</b></summary>
+<br/>
 
-FastAPI automatically exposes interactive API documentation through Swagger UI at:
-
-```text
-/docs
-```
-
----
-
-## Local Development
-
-Requirements:
-
-- Python 3.13
-- Node.js 24
-- pnpm 9+ (`corepack enable`)
-- GNU Make
-
-All commands run from the project root:
+You need Python 3.13, Node 24, pnpm 9+ (`corepack enable`) and GNU Make. From the root:
 
 ```bash
-make entorno   # install and sync backend and frontend dependencies
+make entorno   # install the dependencies
 make back      # API at http://localhost:8000
 make front     # web app at http://localhost:5173 (in another terminal)
 ```
 
-The Vite dev server proxies `/api/*` to the local backend, so no `.env` file is needed.
+No `.env` file is needed. To check the code: `make test`, `make lint` and `make format`.
 
----
+</details>
 
-## Deployment
+<details>
+<summary><b>Deploy it</b></summary>
+<br/>
 
 Two Vercel projects from this repository:
 
-| Project  | Root directory | Environment variable                                 |
-| -------- | -------------- | ---------------------------------------------------- |
-| Frontend | `frontend/`    | `VITE_API_URL`: public URL of the API                |
-| Backend  | `backend/`     | `ALLOWED_ORIGINS`: web origins, separated by commas |
+| Root directory | Environment variable                                |
+| -------------- | --------------------------------------------------- |
+| `frontend/`    | `VITE_API_URL`: public URL of the API               |
+| `backend/`     | `ALLOWED_ORIGINS`: web origins, separated by commas |
 
-Vercel installs the backend dependencies from `backend/pyproject.toml`.
-
----
-
-## Code Quality
-
-```bash
-make test      # pytest + Vitest
-make lint      # ruff, Pyright, ESLint, Prettier and TypeScript checks
-make format    # ruff format + Prettier
-```
-
-Each of these accepts `back` or `front` to run only one side, e.g. `make test front`.
-
-GitHub Actions runs two pipelines ([backend](.github/workflows/backend.yml) and
-[frontend](.github/workflows/frontend.yml)) with tests, formatting and type checks
-on every branch. Vercel only releases to production when both test jobs pass.
+</details>
 
 ---
 
-## Tech Stack
-
-| Layer | Technologies |
-|---------|---------|
-| Frontend | React 18, TypeScript, Vite, Tailwind CSS |
-| Backend | Python 3.13, FastAPI, Pydantic |
-| Validation | Pydantic |
-| Deployment | Static Hosting + FastAPI Backend |
-
----
-
-## License
-
-See `LICENSE.txt`.
+<p align="center">
+  Made by <a href="https://github.com/victordiez02">Víctor Díez</a> · <a href="LICENSE.txt">License</a>
+</p>
